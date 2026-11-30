@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 3 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 3 in Action</h1>
+<p class="sub">Identify Beliefs Through Guided Discovery &middot; about 5 minutes</p>
+<div class="note">A dramatized third session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="daniel.jpg" class="on" data-k="main" alt="The counselor leans forward and gestures gently as Daniel, a graduate student, listens thoughtfully">
+<div class="cap" id="cap">Guideline 3: Identify Beliefs Through Guided Discovery</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="296" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Open questions about meaning: &ldquo;What went through your mind?&rdquo; and &ldquo;What would that say about you?&rdquo;</li>
+<li>Using the client&rsquo;s own words, never supplying a label.</li>
+<li>Checking understanding before moving on.</li>
+<li>Exploring an exception without turning it into a debate.</li>
+<li>Noticing what part of the belief may be true.</li>
+<li>Letting the client reach his own conclusion.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 3: Identify Beliefs Through Guided Discovery. Beliefs are best found with curiosity, not labels. In this scene, Daniel, a twenty-eight-year-old graduate student, is in his third session. Last week he froze during a class presentation. Listen to how the counselor helps Daniel find the belief underneath, without telling him what it is.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[friendly]</i> Daniel, you said last week was hard. Walk me through what happened.</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[tense]</i> I had a presentation in my seminar. About two minutes in, my professor asked a question I couldn't answer. My mind went blank. I just stood there. Then I sort of mumbled through the rest and sat down.</p>
+<p class="cou"><b>Counselor:</b> When your mind went blank, standing up there, what went through your mind?</p>
+<p class="lin"><b>Daniel:</b> That everyone could see I didn't know what I was talking about.</p>
+<p class="cou"><b>Counselor:</b> Everyone could see you didn't know. And if that were true, what would it mean?</p>
+<p class="lin"><b>Daniel:</b> That I don't belong in the program.</p>
+<p class="cou"><b>Counselor:</b> And if you didn't belong in the program?</p>
+<p class="lin"><b>Daniel:</b> Then I've wasted my parents' sacrifices. They came here with nothing. They worked two jobs so I could do this.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[gently]</i> And what would that say about you?</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[long pause]</i> ... That I'm a disappointment.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's stop for a moment. The counselor asked the same kind of question four times: What would that mean? What would that say about you? Each answer went one layer deeper, from “everyone could see” to “I'm a disappointment.” Now think about who said those words. <i class="dir">[long pause]</i> Daniel said every one of them. The counselor didn't supply a single label.</p>
+<p class="cou"><b>Counselor:</b> Let me make sure I've understood. When you went blank, the thought was, “Everyone can see I don't know this.” Underneath that was, “I don't belong here,” and underneath that, “I'm a disappointment to my parents.” Have I understood that correctly?</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[slowly]</i> ... Yeah. I've never said it like that. But yeah.</p>
+<p class="cou"><b>Counselor:</b> How long have you been carrying “I'm a disappointment”?</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[small, rueful laugh]</i> Forever? If I got an A-minus, my dad would ask what happened to the other points. He was joking. Mostly.</p>
+<p class="cou"><b>Counselor:</b> Mostly.</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[pause]</i> ... Mostly.</p>
+<p class="nar"><b>Narrator:</b> Notice what the counselor did not say. She didn't say, “That's a cognitive distortion,” or “That's irrational,” or “Your father was wrong.” She used Daniel's own words, checked her understanding, and let him make the connection to his history himself. A belief a client discovers is one he can examine. A belief someone pins on him is one he'll defend.</p>
+<p class="cou"><b>Counselor:</b> I'm curious about something. In that seminar, has anyone else ever been stumped by a question?</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[thinking]</i> ... Actually, yes. Last month a second-year student couldn't answer the same professor. He just said, “That's a good question. Let me get back to you.”</p>
+<p class="cou"><b>Counselor:</b> What did you think of him when that happened?</p>
+<p class="lin"><b>Daniel:</b> Honestly? Nothing. I thought it was a hard question.</p>
+<p class="cou"><b>Counselor:</b> You thought nothing of it for him. What do you make of that?</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[pause]</i> ... I guess I hold myself to a different standard. Like I'm not allowed to not know something.</p>
+<p class="cou"><b>Counselor:</b> That sounds important. Is there any part of “I'm a disappointment” that feels true to you?</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[pause]</i> ... I did freeze. That part's true. I wasn't as prepared as I should have been.</p>
+<p class="cou"><b>Counselor:</b> So there's something real there: you'd like to prepare differently. And there's something much bigger, “I'm a disappointment,” that seems to go a lot further than one presentation.</p>
+<p class="lin"><b>Daniel:</b> <i class="dir">[slowly]</i> Yeah. One bad presentation doesn't make me a disappointment. ... It just feels like it does.</p>
+<p class="nar"><b>Narrator:</b> This is guided discovery at work. The counselor asked about an exception, but she didn't use it to win a debate. She also asked whether any part of the belief felt true, and Daniel found the honest part: he could prepare better. A belief can be partly true, overgeneralized, and understandable given a person's history, all at once. And notice who reached the conclusion. “One bad presentation doesn't make me a disappointment” came from Daniel, not the counselor.</p>
+<p class="cou"><b>Counselor:</b> That gap between what you know and what you feel is exactly what we can work on. This week, would you be willing to notice when “I'm a disappointment” shows up, and jot down what was happening at the time?</p>
+<p class="lin"><b>Daniel:</b> I can do that.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor asked open questions about meaning: “What went through your mind?” and “What would that say about you?” She used Daniel's own words and never rushed to call the belief irrational or false. She checked her understanding. She explored an exception without turning it into an argument. She considered that the belief might be partly true and understandable given his history. And she let Daniel reach his own conclusion. Now that the belief is out in the open, the next step, examining it together, belongs to Guideline 4. As Proverbs 20:5 says, “The intentions of a man's heart are deep waters, but a man of understanding draws them out.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01],['part3.mp3',270.002]],TOTAL=296.59;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
