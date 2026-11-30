@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 4 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 4 in Action</h1>
+<p class="sub">Challenge Beliefs Without Confrontation &middot; about 5 minutes</p>
+<div class="note">A dramatized fourth session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="angela.jpg" class="on" data-k="main" alt="Angela, a new client, sits with arms crossed and a guarded expression while the counselor listens calmly">
+<div class="cap" id="cap">Guideline 4: Challenge Beliefs Without Confrontation</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="278" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Validating the feeling before examining the thought.</li>
+<li>Asking permission before a challenge.</li>
+<li>Socratic questions instead of argument: &ldquo;What experiences led you to that conclusion?&rdquo;</li>
+<li>Noticing when the client agrees just to please, and inviting an honest answer.</li>
+<li>Aiming for a balanced belief, not the opposite one.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 4: Challenge Beliefs Without Confrontation. Challenging false beliefs is central to Belief Counseling. But the counselor guides an examination; she is not trying to win an argument. In this scene, Angela, a thirty-eight-year-old office manager, is in her fourth session. Three months ago, her closest friend shared something Angela had told her in confidence. Since then, Angela has pulled away from almost everyone. In earlier sessions, she and the counselor found the belief underneath: “Nobody can be trusted.”</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[firm, a little bitter]</i> I'm done letting people in. Every time I open up, I get burned. Nobody can be trusted. That's just the truth.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[calm]</i> After what happened with your friend, it makes sense that you feel that way. That was a real betrayal. ... Would it be helpful to look at that thought together, “Nobody can be trusted”? We don't have to if you're not ready.</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[pause]</i> ... I guess. Sure.</p>
+<p class="nar"><b>Narrator:</b> Notice two things already. First, the counselor validated the feeling before examining the thought. The hurt is real, and she said so. Second, she asked permission. A challenge the client agrees to feels like teamwork. A challenge forced on her feels like an attack.</p>
+<p class="cou"><b>Counselor:</b> What experiences have led you to that conclusion?</p>
+<p class="lin"><b>Angela:</b> Well, there's Denise, obviously. And in college a roommate stole from me. And my ex-husband lied to me for two years.</p>
+<p class="cou"><b>Counselor:</b> Three people who really did break your trust. That's a lot of hurt. ... Can I ask you something different? Who has kept a confidence for you?</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[pause]</i> ... My sister, I suppose. She's never told anyone anything.</p>
+<p class="cou"><b>Counselor:</b> Anyone else?</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[reluctant]</i> My neighbor, Mrs. Patterson. She watched my house when I was in the hospital. She had my keys for two weeks. Everything was exactly where I left it.</p>
+<p class="cou"><b>Counselor:</b> So we have some people who broke your trust, and some who kept it. How does that fit with “nobody can be trusted”?</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[quickly]</i> Okay, okay. You're right. Some people can be trusted. I get it.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's pause here. Angela just agreed. Many counselors would take that as success and move on. But listen to how she said it. <i class="dir">[long pause]</i> What would you do next?</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[gently]</i> You agreed pretty quickly just now. I want to make sure I'm not talking you into something. Does it actually feel true to you, or does it feel like the right answer to give me?</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[long pause, then a small laugh]</i> ... Honestly? It feels like the right answer. In my head I know my sister's safe. But my stomach still says don't trust anyone.</p>
+<p class="cou"><b>Counselor:</b> Thank you for telling me that. That's much more useful than agreeing with me.</p>
+<p class="nar"><b>Narrator:</b> This is the power difference at work. Clients often agree with a counselor to please her, or to end an uncomfortable moment. The counselor noticed and named it, without blaming Angela. A belief that is only agreed with does not change anything. A belief that is honestly examined can.</p>
+<p class="cou"><b>Counselor:</b> If we were looking for a statement that fits all your experiences, the ones who hurt you and the ones who didn't, what might it sound like?</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[thinking]</i> ... Not “everyone can be trusted.” That's not true either.</p>
+<p class="cou"><b>Counselor:</b> No, it isn't.</p>
+<p class="lin"><b>Angela:</b> Maybe ... “Some people can be trusted, and some can't.”</p>
+<p class="cou"><b>Counselor:</b> And how would you tell the difference?</p>
+<p class="lin"><b>Angela:</b> <i class="dir">[slowly]</i> I guess by watching how they handle small things before I tell them big things. Denise always gossiped about other people. I just didn't think she'd do it to me.</p>
+<p class="cou"><b>Counselor:</b> So there were signs, and you're learning to read them. How does this sound: “Some people are trustworthy and some are not, and I can learn to tell the difference”?</p>
+<p class="lin"><b>Angela:</b> ... That one I can believe.</p>
+<p class="nar"><b>Narrator:</b> Notice that the counselor did not try to replace “Nobody can be trusted” with its opposite, “Everyone can be trusted.” That would be just as false, and for someone who has been hurt, it could even be dangerous. The goal is a balanced belief: one that fits all the evidence and that the client can honestly hold.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor validated Angela's hurt before examining the belief. She asked permission. She used questions, not arguments: What led you to that conclusion? Who has kept your trust? She did not use sarcasm or suggest Angela should know better. She noticed when Angela agreed too quickly and invited her honest answer instead. And she helped Angela reach a balanced belief rather than the opposite one. As Ephesians 4:15 says, “Speaking the truth in love, we will in all things grow up into Christ Himself, who is the head.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01],['part3.mp3',270.002]],TOTAL=278.6;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
