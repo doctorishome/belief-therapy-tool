@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 10 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 10 in Action</h1>
+<p class="sub">Monitor Outcomes and Repair Missteps &middot; about 4 minutes</p>
+<div class="note">A dramatized ninth session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="carlos.jpg" class="on" data-k="main" alt="The counselor, holding a questionnaire on a clipboard, looks up at Carlos, who leans forward looking hesitant">
+<div class="cap" id="cap">Guideline 10: Monitor Outcomes and Repair Missteps</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="239" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Using a measure like the PHQ-9, read alongside the client’s story.</li>
+<li>Looking for change in daily life, not just agreement.</li>
+<li>Bringing up her own misstep and repairing it, without excuses.</li>
+<li>Asking what else isn’t helping, and adjusting.</li>
+<li>Treating a setback as information, not failure.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 10: Monitor Outcomes and Repair Missteps. Real progress shows up in daily life, not just in what a client says in the counselor's office. In this scene, Carlos, a fifty-one-year-old mechanic, is in his ninth session for depression. Each month, the counselor asks him to fill out the PHQ-9, a short depression questionnaire. Listen to how she uses the score, and to what she does about a mistake she made last week.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[friendly]</i> Carlos, thanks for filling out the questionnaire. Your score today is eleven. When we started, it was nineteen. What do you make of that?</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[thoughtful]</i> I guess I'm better. I'm sleeping more. I'm back at work full-time.</p>
+<p class="cou"><b>Counselor:</b> That's a real change. What else is different? Are there situations you handle differently now?</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[pause]</i> ... Last week my boss chewed me out for a mistake on a transmission. Before, I'd have gone home and not talked to anybody for two days. This time I told my wife about it, and we went for a walk.</p>
+<p class="cou"><b>Counselor:</b> So instead of shutting down, you reached out.</p>
+<p class="lin"><b>Carlos:</b> Yeah. I guess I did.</p>
+<p class="nar"><b>Narrator:</b> Notice that the counselor didn't stop at the number. A score from nineteen to eleven is good news. But she asked what had changed in Carlos's actual life: how he handles criticism, and whether he turns toward people or away from them. That is where real progress shows.</p>
+<p class="cou"><b>Counselor:</b> Carlos, I want to ask you about last week, too. At the end of our session, I suggested a verse, and you got very quiet. I've been thinking about that. Did something I said not sit right with you?</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[hesitant]</i> ... I didn't want to say anything.</p>
+<p class="cou"><b>Counselor:</b> I'd really like to know. It helps me do a better job for you.</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[pause]</i> ... You read, “Rejoice in the Lord always.” And I thought, I can't even get out of bed some days, and now I'm supposed to rejoice? It felt like I was failing again.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's pause. The counselor made a misstep, and the client was too polite to say so. What should she do now? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[sincerely]</i> Thank you for telling me. You're right. That verse came at the wrong time, and it sounded like one more thing you were falling short on. I'm sorry. That wasn't what I meant, but I can see how it landed.</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[surprised]</i> ... I didn't expect you to apologize.</p>
+<p class="cou"><b>Counselor:</b> When something I do doesn't help, I want to know, so I can fix it. Is there anything else we're doing that doesn't seem helpful?</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[thinking]</i> ... Honestly, the thought records. Writing everything down. I'm a mechanic, not a writer.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[lightly]</i> That's helpful to know. Would it work better to talk them through, or use your phone to record a quick voice note?</p>
+<p class="lin"><b>Carlos:</b> A voice note. I could do that in the truck.</p>
+<p class="nar"><b>Narrator:</b> This is repair. The counselor brought up the misstep herself, instead of waiting for Carlos to mention it. She acknowledged it plainly, without excuses, and invited his honest view. Then she went further and asked what else wasn't working. Clients often won't say so unless they're asked directly.</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[hesitant]</i> There's one more thing. Sunday was bad. I don't know why. I stayed in bed most of the day.</p>
+<p class="cou"><b>Counselor:</b> I'm glad you told me. What was going on Saturday night or Sunday morning?</p>
+<p class="lin"><b>Carlos:</b> <i class="dir">[thinking]</i> ... It was the anniversary of my brother's death. I didn't even realize until now.</p>
+<p class="cou"><b>Counselor:</b> So that bad day may have been telling us something important, about grief we haven't talked about yet. A setback like that doesn't mean counseling isn't working. It tells us where to look next.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor tracked Carlos's progress with a validated measure, the PHQ-9, and read the score alongside his story. She looked for change in daily life, not just agreement with new beliefs. She brought up her own misstep, acknowledged it, and repaired the relationship. She asked what else wasn't helping and adjusted. And she treated a setback as information, not as failure. As Matthew 7:16 says, “By their fruit you will recognize them.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01]],TOTAL=239.96;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
