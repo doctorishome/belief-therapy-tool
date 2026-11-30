@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 8 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 8 in Action</h1>
+<p class="sub">Respect Autonomy, Culture, and Differences &middot; about 4 minutes</p>
+<div class="note">A dramatized second session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="mei.jpg" class="on" data-k="main" alt="The counselor holds a mug of tea and listens as Mei, a nursing student, leans forward looking torn and worried">
+<div class="cap" id="cap">Guideline 8: Respect Autonomy, Culture, and Differences</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="239" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Not imposing the counselor’s own values or family norms.</li>
+<li>Not assuming what the client believes from her background.</li>
+<li>Noticing when religious language has been used to control.</li>
+<li>Letting the client decide whether faith is part of counseling.</li>
+<li>Using plain, respectful words instead of clinical labels.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 8: Respect Autonomy, Culture, and Differences. Clients bring their own values, culture, family background, and history with faith. Our role is to help them think clearly, not to make them like us. In this scene, Mei, a twenty-four-year-old nursing student, is in her second session. Her parents want her to leave school and help run the family restaurant, as her older brother did. She feels torn and guilty.</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[anxious]</i> My parents gave up everything to come here. My dad works fourteen hours a day. And I'm leaving them to run it alone. In our family, that's ... you just don't do that.</p>
+<p class="cou"><b>Counselor:</b> It sounds like family loyalty is really important to you.</p>
+<p class="lin"><b>Mei:</b> It's everything. But I want to be a nurse. I've wanted it since I was twelve.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's pause. A counselor raised in a different culture might be tempted to say, “It's your life. You have to follow your dream.” Why might that be a mistake? <i class="dir">[long pause]</i> Listen to how this counselor responds instead.</p>
+<p class="cou"><b>Counselor:</b> You care deeply about your parents, and you care deeply about nursing. Both of those matter. I don't want to assume what the right answer is for you, or for your family. Can you help me understand how decisions like this are usually made in your family?</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[relieved]</i> ... Thank you. My last counselor said I had to set boundaries with my “enmeshed” parents. I never went back.</p>
+<p class="cou"><b>Counselor:</b> It sounds like that felt as if your family was being judged.</p>
+<p class="lin"><b>Mei:</b> Exactly. They're not bad people. They're scared. Everything they have is in that restaurant.</p>
+<p class="nar"><b>Narrator:</b> Notice what the counselor did not do. She did not impose her own values about independence, or apply a label like “enmeshed” to a family she doesn't understand. And she didn't assume that Mei's background tells her what Mei believes. She asked.</p>
+<p class="cou"><b>Counselor:</b> You mentioned at intake that you used to go to church but stopped. Is faith something you'd want to be part of our conversations?</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[hesitant]</i> ... I'm not sure. The church I grew up in was really strict. The pastor used to say that if you disobeyed your parents, you were disobeying God. That's partly why I feel so guilty.</p>
+<p class="cou"><b>Counselor:</b> That sounds like it made an already hard choice even heavier. We can leave faith out entirely, or come back to it whenever you want. It's completely your choice.</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[pause]</i> ... Maybe later. Not today.</p>
+<p class="cou"><b>Counselor:</b> That's fine.</p>
+<p class="nar"><b>Narrator:</b> Religious language means different things to different people. For Mei, “honor your parents” was used to control her. The counselor didn't rush in with her own theology, even to correct it. She noticed the hurt, gave Mei full control over whether faith would be part of counseling, and accepted her answer.</p>
+<p class="cou"><b>Counselor:</b> So, if I've understood you, there's a belief that sounds something like, “If I choose nursing, I'm betraying my family.” Does that fit?</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[emotional]</i> ... Yes. That's exactly it.</p>
+<p class="cou"><b>Counselor:</b> Are there any choices you can see other than “quit school” or “betray them”?</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[thinking]</i> ... Well, I could work at the restaurant on weekends. And my cousin's been asking for a job. Maybe my parents would hire her if I helped train her.</p>
+<p class="cou"><b>Counselor:</b> Those sound like real options. Would you want to talk them over with your parents?</p>
+<p class="lin"><b>Mei:</b> <i class="dir">[nervous]</i> ... Maybe. My mom, first. She understands more than my dad.</p>
+<p class="cou"><b>Counselor:</b> Whatever you decide, I'll support you in it. You know your family far better than I do.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor did not impose her own values about family, independence, or faith. She did not assume Mei's culture or background told her what Mei believed. She recognized that religious language had been used to control Mei, and she let Mei decide whether faith would be part of counseling. She used plain, respectful words instead of clinical labels. And she supported Mei's own choice. As Galatians 6:2 says, “Carry one another's burdens, and in this way you will fulfill the law of Christ.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01]],TOTAL=239.78;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
