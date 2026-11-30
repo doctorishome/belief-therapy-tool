@@ -471,3 +471,9 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 ## Nov 27, 2026 — Therapeutic Boundaries Consent
 - Brian sent his Therapeutic Boundaries Consent Checklist (Word) and asked for a form like the others. Built a one-page Word + PDF in the Release-form style (logo, Georgia, navy/gold): client/counselor names, 7 numbered statements each with a check box (his wording, lightly edited), client signature/date, client initials, counselor signature/date, sample-form note. Builder: tools/build_boundaries_form.js (logo.png beside it).
 - Listed on Flow of Care step 2 (Intake Forms) documents, members/assessment.html Sample Intake Forms, and counselors/forms-library.html (Library > Forms). Not added to the New Client Packet PDF.
+
+## Nov 30, 2026 — Guideline 2 audio scene (Teresa) live
+- counselors/sessions/guideline-2/: index.html (same player as guideline-1), teresa.jpg, part0-3.mp3 (192 kbps, split at 90 s; offsets 0/90.018/180.01/270.002, total 350.67 s).
+- "Hear This Guideline in Action" button added under the Guideline 2 video in counselors/guidelines.html.
+- ElevenLabs (now Creator plan): Text to Speech dialogue mode. Voices: narrator Brian nPczCjzI2devNBz1zQrb, counselor Sarah EXAVITQu4vr4xnSDxMaL, Teresa = "Paola - Professional Latina Engineer" x2TfpsiXJU4OwESPROUq (soft voice "Alexandra" was too quiet; dropped).
+- Brian's standards for remaining guidelines: clients Asian, Hispanic or other nationalities (same counselor/office); client looks toward the counselor with a concerned/pensive face (not crying); client voices must not be soft; every recording is leveled (ffmpeg dynaudnorm + loudnorm -16 LUFS) and gets ~3 s extra after the narrator's "what would you do" question before Brian hears it.
