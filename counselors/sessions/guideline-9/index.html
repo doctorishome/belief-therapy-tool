@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 9 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 9 in Action</h1>
+<p class="sub">Pace Treatment by Readiness and Need &middot; about 4 minutes</p>
+<div class="note">A dramatized fourth session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="ben.jpg" class="on" data-k="main" alt="The counselor, a middle-aged man, shows slow breathing with a hand on his chest as Ben grips the arms of his chair">
+<div class="cap" id="cap">Guideline 9: Pace Treatment by Readiness and Need</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="228" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Watching for signs of moving too fast: rising distress, broken speech, fast breathing.</li>
+<li>Slowing down at once and helping the client ground himself.</li>
+<li>Not calling reluctance “resistance.”</li>
+<li>Revising the plan to put coping skills and stabilization first.</li>
+<li>Giving the client control over the pace.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 9: Pace Treatment by Readiness and Need. A sound intervention can still hurt if it comes too soon. In this scene, Ben, a forty-four-year-old construction foreman, is in his fourth session. He came in for panic attacks at work. Last week, he mentioned his father's drinking for the first time. Today, the counselor wants to explore it, but he will watch carefully to see whether Ben is ready.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[friendly]</i> Ben, last week you mentioned your dad's drinking. Would you be willing to tell me a little more about what home was like growing up?</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[short]</i> Sure. He drank. He yelled. Sometimes worse. It's fine. It was a long time ago.</p>
+<p class="cou"><b>Counselor:</b> “Sometimes worse.” What do you mean?</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[voice tightening]</i> One night he came home and ... <i class="dir">[breath catches]</i> ... my mom was ... <i class="dir">[stops]</i> ... I can't ... <i class="dir">[breathing fast]</i></p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's stop here. Ben's breathing has sped up. His sentences are breaking off. What is happening, and what should the counselor do? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[slow, steady]</i> Ben, I notice this is becoming really hard. Let's slow down. You don't have to tell me any more right now. ... Can you feel your feet on the floor?</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[breathing hard]</i> ... Yeah.</p>
+<p class="cou"><b>Counselor:</b> Press them down a little. Notice the chair holding you up. Now breathe in with me, slowly. ... And out. ... Again. In. ... And out.</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[breathing slowing]</i> ... Okay. ... Okay.</p>
+<p class="cou"><b>Counselor:</b> Look around the room and tell me three things you can see.</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[steadier]</i> The lamp. The clock. Your coffee mug.</p>
+<p class="cou"><b>Counselor:</b> Good. You're here, in this room, and you're safe.</p>
+<p class="nar"><b>Narrator:</b> The counselor noticed the signs that they were moving too fast: rising distress, broken speech, fast breathing. He stopped immediately and helped Ben ground himself in the present. Pushing ahead would not have helped him process the memory. It would only have overwhelmed him.</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[embarrassed]</i> Sorry. That's never happened before. I don't talk about that night.</p>
+<p class="cou"><b>Counselor:</b> You don't need to apologize. That was my signal to slow down. What were you experiencing just now?</p>
+<p class="lin"><b>Ben:</b> Same as at work. Heart pounding. Like I can't get air.</p>
+<p class="cou"><b>Counselor:</b> That's important. It sounds like your panic attacks and those memories may be connected. That's not something we need to rush. Would it make sense to spend the next few sessions building up the skills you just used, so you have good tools before we go back to those memories?</p>
+<p class="lin"><b>Ben:</b> <i class="dir">[relieved]</i> ... Yeah. I'd like that. I wasn't sure I could do this.</p>
+<p class="nar"><b>Narrator:</b> Notice how the counselor revised the plan. He put stabilization and coping skills first. Some counselors might have called Ben's “It was a long time ago” resistance. But resistance is often a sign that an intervention feels unsafe or premature. This counselor asked what Ben was experiencing and adjusted, rather than pushing past his defenses.</p>
+<p class="cou"><b>Counselor:</b> This week, would you practice the breathing and the three-things-you-can-see exercise once a day, even when you feel fine? Then it'll be there for you at work when you need it.</p>
+<p class="lin"><b>Ben:</b> I can do that. ... And thanks for not making me finish the story.</p>
+<p class="cou"><b>Counselor:</b> We'll get there when you're ready. And you'll be in charge of how fast we go.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor watched for signs that he was moving too fast: rising distress, broken speech, and fast breathing. He slowed down at once and helped Ben ground himself. He did not call Ben's reluctance resistance. He revised the plan, putting coping skills and stabilization first, and broke the hard work into small steps. And he gave Ben control over the pace. As Ecclesiastes 3:1 says, “To everything there is a season, and a time for every purpose under heaven.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01]],TOTAL=228.52;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
