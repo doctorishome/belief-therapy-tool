@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Ten Cognitive Errors</title><style>
+:root{--navy:#12284c;--navy2:#1d3a6b;--gold:#c9a227;--cream:#faf6ec;--ink:#1f2a3a;--mut:#5b6678;--line:#e3dcc6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:3px solid var(--gold);padding:22px 8px 14px;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:0;letter-spacing:-0.05em}
+.brand{color:#fff;font-weight:bold;font-size:clamp(18px,0.4vw + 14px,22px);margin:0 6px 0 0;letter-spacing:0;flex:0 0 auto;line-height:1.05}
+.brand small{display:block;color:var(--gold);font-weight:normal;font-size:.72em;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
+.nav .sep{flex:0 0 4px;width:4px;height:4px;margin:0 3px;border-radius:50%;background:#c9a227}.nav a.lf{font-size:clamp(17px,0.4vw + 13px,20px);line-height:1}.nav a{color:#e9edf5;text-decoration:none;font-size:clamp(17px,0.4vw + 13px,20px);line-height:1;padding:0;border-bottom:2px solid transparent;white-space:nowrap}
+@media(max-width:4000px){.nav{flex-wrap:wrap;justify-content:center;gap:10px 6px}.nav .brand{flex:1 0 100%;text-align:center;margin:0 0 2px}}/*.nav.wrapfix*/
+.nav a:hover,.nav a.on{color:#fff;border-color:var(--gold)}
+.nav a.on{color:var(--gold);font-weight:bold;border-bottom-width:3px}
+.nav a.pub{color:var(--gold);font-size:clamp(17px,0.4vw + 13px,20px);border:1px solid var(--gold);border-radius:20px;padding:1px 6px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:44px 22px 38px;text-align:center}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.7rem);margin:0 0 8px;line-height:1.2}
+.hero p{max-width:720px;margin:0 auto;font-size:1.1rem;color:#dfe6f2}
+.hero .eyebrow{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+.wrap{max-width:900px;margin:0 auto;padding:26px 20px 20px}
+h2{color:var(--navy);font-size:1.5rem;margin:34px 0 6px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+h3.group{color:var(--navy);font-size:1.02rem;letter-spacing:1px;text-transform:uppercase;margin:24px 0 8px}
+p.lead{color:var(--mut);margin:6px 0 12px}
+.item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0}
+.item h4{margin:0;color:var(--navy);font-size:1.08rem}
+.item p{margin:2px 0 0;color:var(--mut);font-size:.96rem}
+.item.pic{display:flex;gap:18px;align-items:center}
+.item.pic .ph{flex:0 0 240px;line-height:0}
+.item.pic img{width:240px;height:135px;object-fit:cover;border-radius:6px;display:block}
+@media(max-width:620px){.item.pic{flex-direction:column;align-items:flex-start}.item.pic .ph,.item.pic img{width:100%;height:auto}}
+.item .links{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.item .links a{font:bold .85rem Arial,Helvetica,sans-serif;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:20px;padding:4px 13px}
+.item .links a:first-child{background:var(--navy);color:#fff}
+.item .links a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.item.soon{border-left-color:var(--line);background:#fffdf7}
+.chip{display:inline-block;font:bold .68rem Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.vid{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.vid video{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:6px;background:#000}
+.vid h4{margin:0 0 8px;color:var(--navy);font-size:1.02rem}.vid .vl{max-width:640px;margin:0 auto;text-align:center;background:var(--cream);border:1px dashed #b9b2a0;border-radius:6px;padding:22px}.vid .vl span{font-size:1.5rem;display:block}.vid .vl b{color:var(--navy)}.vid .vl p{color:var(--mut);margin:6px 0 12px}.vid .vl .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;text-decoration:none;padding:10px 24px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+a.card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:16px 18px;box-shadow:0 2px 6px rgba(18,40,76,.06)}
+a.card:hover{box-shadow:0 6px 16px rgba(18,40,76,.16)}
+a.card h3{margin:0 0 4px;color:var(--navy);font-size:1.15rem}
+a.card p{margin:0;color:var(--mut);font-size:.96rem}
+a.card.cc{background:var(--navy);border-color:var(--gold)}
+a.card.cc h3{color:var(--gold)}a.card.cc p{color:#dfe6f2}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:6px 0 4px}
+.start a{display:block;text-decoration:none;background:var(--navy);border-left:5px solid var(--gold);border-radius:0 8px 8px 0;padding:13px 18px}
+.start a b{display:block;color:var(--gold);font-size:1.1rem}.start a span{color:#dfe6f2;font-size:.95rem}
+.start a:hover{background:var(--navy2)}
+.lock{background:#fff;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin:14px 0;color:var(--navy);font-weight:bold}
+.foot{margin:40px 0 0;padding:20px;text-align:center;color:#c8d1e0;background:var(--navy);font-size:.85rem}
+.foot a{color:var(--gold)}
+
+@media(max-width:560px){.nav{padding:8px 10px 2px;gap:2px 6px}.nav a{font-size:.95rem}}
+.btn.soon{opacity:.75;cursor:default;pointer-events:none}
+.intro p{margin:0 0 12px}
+.icr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 8px}
+.icr div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:14px 16px}
+.icr b{display:block;color:var(--navy);font-size:1.08rem;margin-bottom:4px}.icr span{color:var(--mut);font-size:.95rem}
+a.card .n{display:inline-block;background:var(--navy);color:var(--gold);font:bold .8rem Arial,Helvetica,sans-serif;border-radius:12px;padding:2px 9px;margin-bottom:8px}
+a.card q{display:block;margin-top:8px;color:var(--navy);font-style:italic;font-size:.94rem}
+a.card .go{display:block;margin-top:10px;font:bold .82rem Arial,Helvetica,sans-serif;color:var(--navy)}
+.note{background:#fff;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin:26px 0 6px;color:var(--ink)}
+.back{margin:0 0 6px}.back a{font:bold .9rem Arial,Helvetica,sans-serif;color:var(--navy);text-decoration:none}
+.step{display:inline-block;font:bold .72rem Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--navy);background:var(--gold);border-radius:12px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.sec{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin:12px 0}
+.sec h3{margin:0 0 6px;color:var(--navy);font-size:1.1rem}.sec h4{margin:12px 0 4px;color:var(--navy)}
+blockquote{margin:10px 0;padding:10px 16px;background:var(--cream);border-left:4px solid var(--navy);border-radius:0 6px 6px 0}
+blockquote p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.hear{background:var(--navy);color:#dfe6f2;border-radius:8px;padding:14px 18px;margin:16px 0}.hear b{color:var(--gold)}
+.nextprev{display:flex;justify-content:space-between;gap:10px;margin:22px 0 0;flex-wrap:wrap}.nextprev a{font:bold .88rem Arial,Helvetica,sans-serif;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:20px;padding:5px 14px}
+</style></head><body><div class="nav"><div class="brand">Belief Counseling<small>Counselors’ Room</small></div><a href="index.html">Welcome</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/false-belief-finder" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>False Beliefs</a><i class="sep" aria-hidden="true"></i><a href="belief-counseling.html">Belief Counseling</a><i class="sep" aria-hidden="true"></i><a href="theory.html">Theory</a><i class="sep" aria-hidden="true"></i><a class="on" href="process.html">Process</a><i class="sep" aria-hidden="true"></i><a href="../counselors/guidelines.html">Guidelines</a><i class="sep" aria-hidden="true"></i><a href="assessment.html">Assessment</a><i class="sep" aria-hidden="true"></i><a href="disorders.html">Disorders</a><i class="sep" aria-hidden="true"></i><a href="tips.html">Tips</a><i class="sep" aria-hidden="true"></i><a href="library.html">Library</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/counselor-scriptures" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Scriptures</a><i class="sep" aria-hidden="true"></i><a class="pub" target="_blank" rel="noopener" href="https://www.beliefcounselor.com">Public Site ↗</a></div><script>/* Inside the Wix Counselors’ Room, ask the Wix page to open these menu links. The address still works if this file is opened on its own. */(function(){if(!window.parent||window.parent===window)return;var root=document.querySelector(".nav");if(!root)return;root.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a||!root.contains(a))return;var href=a.getAttribute("href")||"";if(href.indexOf("https://www.beliefcounselor.com")!==0)return;var u;try{u=new URL(href);}catch(err){return;}e.preventDefault();window.parent.postMessage({type:"navigate",path:(u.pathname||"/")+u.search+u.hash},"*");});})();</script><div class="hero"><div class="eyebrow">Belief Counseling for Counselors</div><h1>The Ten Cognitive Errors</h1><p>Errors the brain makes, and how to identify, challenge, and replace them.</p></div><div class="wrap"><div class="back"><a href="process.html">&larr; Back to The Process</a></div>
+<div class="intro"><h2>Errors the Brain Makes</h2>
+<p>God designed the brain to make fast judgments that help us survive. That same wiring can lead us astray. A cognitive error is a faulty way of interpreting what happens to us. It is not the same as a false belief, but repeated errors can build false beliefs and keep them alive, and they fuel unnecessary distress, conflict, and unhealthy behavior.</p>
+<p>Cognitive errors go through the same three steps as false beliefs:</p></div>
+<div class="icr"><div><b>1. Identify</b><span>Notice the error. Listen for its signal words, such as always, never, everyone, and must. Name which error it is.</span></div><div><b>2. Challenge</b><span>Question it. What is the evidence? What are the exceptions? What other explanations are there?</span></div><div><b>3. Replace</b><span>Put accurate thinking and the truth of Scripture in its place, and practice it with a homework assignment.</span></div></div>
+<p class="lead">Each error below has its own page laid out in those three steps, with counseling questions, Scripture written out in full, a homework assignment, and a short recorded counseling scene.</p>
+<h2>The Ten Cognitive Errors</h2>
+<div class="grid"><a class="card" href="cognitive-error-01-all-or-none-thinking.html"><span class="n">1</span><h3>All-or-None Thinking</h3><p>Seeing people and situations in absolute categories, with no degrees or exceptions.</p><q>I always fail.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-02-catastrophizing.html"><span class="n">2</span><h3>Catastrophizing</h3><p>Expecting the worst possible outcome and treating it as likely or certain.</p><q>If I lose this job, my life is over.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-03-overgeneralization.html"><span class="n">3</span><h3>Overgeneralization</h3><p>Drawing a broad conclusion from one experience or a few.</p><q>One person rejected me; nobody will ever love me.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-04-selective-attention.html"><span class="n">4</span><h3>Selective Attention</h3><p>Focusing on one part of an experience, often the negative, and overlooking the rest.</p><q>I remember the one criticism, not the ten compliments.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-05-confirmation-bias.html"><span class="n">5</span><h3>Confirmation Bias</h3><p>Looking for and remembering evidence that supports what we already believe.</p><q>See? More proof he doesn’t respect me.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-06-emotional-reasoning.html"><span class="n">6</span><h3>Emotional Reasoning</h3><p>Treating a feeling as proof that something is true.</p><q>I feel guilty, so I must have done something wrong.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-07-mind-reading.html"><span class="n">7</span><h3>Mind Reading</h3><p>Assuming we know what another person is thinking, without enough evidence.</p><q>She didn’t smile, so she must be angry with me.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-08-fortune-telling.html"><span class="n">8</span><h3>Fortune Telling</h3><p>Predicting the future with certainty it hasn’t earned, usually a bad future.</p><q>I know I will fail.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-09-personalization.html"><span class="n">9</span><h3>Personalization</h3><p>Taking too much responsibility for events or for other people’s choices.</p><q>My friend seems unhappy; I must have done something.</q><span class="go">Open &rarr;</span></a><a class="card" href="cognitive-error-10-faulty-causal-reasoning.html"><span class="n">10</span><h3>Faulty Causal Reasoning</h3><p>Assuming that because one thing came before or alongside another, it caused it.</p><q>I prayed, and then I lost my job. God must be punishing me.</q><span class="go">Open &rarr;</span></a></div>
+<div class="note">
+<p><strong>An important clinical distinction: These cognitive errors are
+not necessarily evidence of psychopathology. Everyone makes reasoning
+errors. They become clinically important when they are frequent, rigid,
+emotionally consequential, and contribute to persistent maladaptive
+beliefs, behaviors, or physiological responses.</strong></p>
+</div>
+<p class="lead">Counselors can also use the <a target="_blank" rel="noopener" href="../counselors/forms/Belief-Counseling-Cognitive-Errors-Checklist.pdf">Cognitive Errors Checklist</a> to help clients spot these errors.</p></div><div class="foot">Educational training for counselors. Never enter real client names or details. · © Brian Campbell, Ph.D. · <a href="https://www.beliefcounselor.com/help" target="_top">Help &amp; Support</a></div><script>/* When moving between pages inside the Wix page, show the new page from its top. */(function(){try{if(window.top!==window&&document.referrer&&new URL(document.referrer).host===location.host){var t=document.body.firstElementChild||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
