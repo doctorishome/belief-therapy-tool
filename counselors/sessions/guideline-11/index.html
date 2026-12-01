@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 11 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 11 in Action</h1>
+<p class="sub">Maintain Professional and Ethical Boundaries &middot; about 4 minutes</p>
+<div class="note">A dramatized fifth session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="janet.jpg" class="on" data-k="main" alt="The counselor, a Black woman with gray curly hair, explains kindly with a hand on her heart as Janet sits forward holding her handbag, looking earnest and a little worried">
+<div class="cap" id="cap">Guideline 11: Maintain Professional and Ethical Boundaries</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="258" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Avoiding a dual relationship, and explaining why.</li>
+<li>Being honest about the limits of confidentiality.</li>
+<li>Being honest about record keeping.</li>
+<li>Referring outside her own competence.</li>
+<li>Keeping counseling focused on the client’s needs.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 11: Maintain Professional and Ethical Boundaries. Faith-integrated counseling is still professional counseling. The same ethical standards apply, and some need special attention when counselor and client share a faith community. In this scene, Janet, a fifty-seven-year-old retired bank manager, is in her fifth session for anxiety. She and the counselor attend the same large church, which they discussed at the first session. Today, near the end, Janet brings up several requests.</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[warm, eager]</i> I have to tell you, these sessions have helped so much. I was thinking, why don't you join my women's Bible study on Tuesdays? We'd love to have you. And we could just talk there instead of paying for sessions.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warmly]</i> Janet, thank you. That means a lot, and I'm so glad the sessions are helping. ... But I'm going to say no to joining the Bible study, and I want to explain why.</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[slightly hurt]</i> Oh. Okay.</p>
+<p class="cou"><b>Counselor:</b> If I were in your Bible study, I'd be your friend there and your counselor here. That makes both harder. You might not feel free to tell me something in here, because you'd see me there. And I might not be as helpful, because I'd care about our friendship in a different way. Keeping just one relationship protects what we're doing.</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[slowly]</i> ... I never thought of it like that.</p>
+<p class="nar"><b>Narrator:</b> This is a dual relationship. In a church setting, they can feel natural, even kind. But mixing counseling with friendship, business, or ministry roles can make it harder for the client to speak freely and harder for the counselor to stay objective. The counselor declined warmly and explained her reason.</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[confiding]</i> There's something else. I want to tell you about my husband's gambling. But I don't want it written down anywhere. And please, please don't tell anyone at church.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's stop here. Janet has made two requests: keep it out of the record, and keep it secret. Can the counselor promise both? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[calm, clear]</i> I understand. What you tell me stays between us. I won't share it with anyone at church, or anyone else, without your permission. I need to be honest with you, though: I do keep records of our sessions. I'm required to. I keep them brief and factual, and they're protected. And there are a few limits we talked about the first day: if someone is in danger of harming themselves or someone else, or if a child or vulnerable adult is being abused, I'd have to act. Gambling on its own isn't one of those.</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[relieved]</i> ... Okay. That's fair. I'd rather know.</p>
+<p class="nar"><b>Narrator:</b> The counselor did not promise what she couldn't keep. She reminded Janet of the limits of confidentiality they covered in informed consent, and explained honestly that she keeps records. Promising “nothing is written down” would have been a promise she couldn't ethically keep.</p>
+<p class="lin"><b>Janet:</b> One more thing. My daughter-in-law has an eating disorder. She's lost so much weight. Could you see her too?</p>
+<p class="cou"><b>Counselor:</b> I can hear how worried you are about her. Eating disorders can be dangerous, and they need specialized treatment, often a medical team as well as a counselor. That isn't my area of training. I'd like to give you the names of some specialists who are, so she gets the best care.</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[nodding]</i> ... I'd appreciate that. I just want her to be okay.</p>
+<p class="nar"><b>Narrator:</b> Practicing within your competence means knowing when to refer. And because Janet is already her client, seeing her daughter-in-law would also have created another complicated relationship.</p>
+<p class="cou"><b>Counselor:</b> And Janet, if we see each other at church on Sunday, I'll leave it up to you whether to say hello. I won't mention our sessions. Is that okay?</p>
+<p class="lin"><b>Janet:</b> <i class="dir">[smiling]</i> That's perfect. Thank you.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor avoided a dual relationship and explained why. She protected Janet's confidentiality while being honest about its limits and about record keeping. She referred Janet's daughter-in-law to specialists, staying within her own competence. She planned with Janet how to handle meeting at church. And at every step, she kept the counseling focused on Janet's needs, not her own. As 2 Corinthians 8:21 says, “For we are taking great care to do what is right, not only in the eyes of the Lord, but also in the eyes of men.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01]],TOTAL=258.74;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
