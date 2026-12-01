@@ -56,11 +56,11 @@ ul.clean{padding-left:20px}ul.clean li{margin:5px 0}
 .bsearch button{font:bold .88rem Arial,Helvetica,sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:20px;padding:7px 14px;cursor:pointer}
 .bsearch button:hover{background:var(--gold);border-color:var(--gold)}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:8px 0 24px}
-.topic{display:block;text-align:left;cursor:pointer;border:0;border-radius:10px;padding:14px 16px;color:#fff;font:inherit;box-shadow:0 2px 6px rgba(18,40,76,.12);border-bottom:4px solid var(--gold)}
-.topic b{display:block;font-size:1.05rem;line-height:1.25}.topic span{display:block;font-size:.85rem;opacity:.9;margin-top:4px}
-.topic small{display:inline-block;margin-top:8px;font:bold .72rem Arial,Helvetica,sans-serif;background:rgba(255,255,255,.2);border-radius:10px;padding:1px 8px}
-.topic.empty{opacity:.55}
-.topic:hover{filter:brightness(1.12)}
+.topic{display:block;text-align:left;cursor:pointer;border:0;border-radius:8px;padding:14px 16px;color:#dfe6f2;background:var(--navy);font:inherit;box-shadow:0 2px 6px rgba(18,40,76,.12);border-top:4px solid var(--gold)}
+.topic b{display:block;font-size:1.05rem;line-height:1.25;color:var(--gold)}.topic span{display:block;font-size:.85rem;opacity:.9;margin-top:4px}
+.topic small{display:inline-block;margin-top:8px;font:bold .72rem Arial,Helvetica,sans-serif;background:rgba(201,162,39,.22);color:#fff;border-radius:10px;padding:1px 8px}
+
+.topic:hover{background:var(--navy2)}
 .shelfhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--gold);margin:10px 0 14px;padding-bottom:6px}
 .shelfhead h2{margin:0;border:0;padding:0}
 .shelfhead a{font:bold .88rem Arial,Helvetica,sans-serif;color:var(--navy);text-decoration:none;cursor:pointer}
@@ -92,7 +92,7 @@ function key(t){return t.replace(/^(the|a|an)\s+/i,'').toLowerCase();}
 function sorted(list){return list.slice().sort(function(a,b){return key(a.title)<key(b.title)?-1:1;});}
 function link(b){return 'https://www.amazon.com/dp/'+b.asin+(AMAZON_TAG?'?tag='+AMAZON_TAG:'');}
 function topic(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return TOPICS[0];}
-function ph(b){var c=topic(b.topics[0]).color;return '<div class="ph" style="background:'+c+'"><b>'+esc(b.title.split(':')[0])+'</b><i>'+esc(b.author)+'</i></div>';}
+function ph(b){var c='#12284c';return '<div class="ph" style="background:'+c+'"><b>'+esc(b.title.split(':')[0])+'</b><i>'+esc(b.author)+'</i></div>';}
 function tile(b){
  var src=b.cover?b.cover:'https://covers.openlibrary.org/b/isbn/'+b.asin+'-M.jpg?default=false';
  var aud={counselors:'For counselors',clients:'For clients',both:'For counselors and clients'}[b.for]||'';
@@ -102,9 +102,9 @@ function shelf(title,list,color){
  view.innerHTML='<div class="shelfhead"><h2'+(color?' style="color:'+color+'"':'')+'>'+esc(title)+'</h2><a id="back">&larr; All topics</a></div>'+(list.length?'<div class="shelf">'+sorted(list).map(tile).join('')+'</div>':'<p class="none">Books for this topic are coming soon.</p>');
  document.getElementById('back').onclick=function(){location.hash='';home();};fixCovers();window.scrollTo(0,0);}
 function home(){
- view.innerHTML='<h2>Browse by Topic</h2><div class="topics">'+TOPICS.map(function(t){var n=BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}).length;return '<button type="button" class="topic'+(n?'':' empty')+'" style="background:'+t.color+'" data-t="'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.blurb)+'</span><small>'+(n?n+(n==1?' book':' books'):'Coming soon')+'</small></button>';}).join('')+'</div>';
+ view.innerHTML='<h2>Browse by Topic</h2><div class="topics">'+TOPICS.map(function(t){var n=BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}).length;return '<button type="button" class="topic'+(n?'':' empty')+'" data-t="'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.blurb)+'</span><small>'+(n?n+(n==1?' book':' books'):'Coming soon')+'</small></button>';}).join('')+'</div>';
  view.querySelectorAll('.topic').forEach(function(b){b.onclick=function(){location.hash='topic='+b.getAttribute('data-t');};});}
-function route(){var m=location.hash.match(/topic=([a-z]+)/);if(m){var t=topic(m[1]);shelf(t.name,BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}),t.color);}else if(location.hash==='#all'){shelf('All Books, A to Z',BOOKS);}else home();}
+function route(){var m=location.hash.match(/topic=([a-z]+)/);if(m){var t=topic(m[1]);shelf(t.name,BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}));}else if(location.hash==='#all'){shelf('All Books, A to Z',BOOKS);}else home();}
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();if(!v){route();return;}shelf('Search results for \u201c'+q.value.trim()+'\u201d',BOOKS.filter(function(b){return (b.title+' '+b.author).toLowerCase().indexOf(v)>=0;}));});
 document.getElementById('all').onclick=function(){q.value='';location.hash='all';};
 document.getElementById('home').onclick=function(){q.value='';location.hash='';home();};
