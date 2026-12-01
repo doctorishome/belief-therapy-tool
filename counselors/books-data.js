@@ -1,0 +1,29 @@
+/* Book library data. To add a book, copy one block below and change it.
+   asin: the 10-character code from the Amazon address (after /dp/). For most paperbacks it is the ISBN-10.
+   topics: one or more topic codes from TOPICS.  for: "counselors", "clients", or "both".
+   cover: leave out to use the free Open Library cover; give a file name for Dr. Campbell's own covers. */
+var AMAZON_TAG = "";   /* Dr. Campbell's Amazon Associates tracking ID, e.g. "something-20" */
+var TOPICS = [
+ {id:"campbell",  name:"Dr. Campbell’s Books", color:"#12284c", blurb:"Pearls, Godly Counsel, and Christlike."},
+ {id:"belief",    name:"Belief Counseling: Lies We Believe", color:"#8a3b12", blurb:"Books on the false beliefs that hurt us, and the truth that sets us free."},
+ {id:"ccbt",      name:"Christian Cognitive-Behavioral Therapy", color:"#1f6f5c", blurb:"Integrating CBT with Christian faith."},
+ {id:"cbt",       name:"Cognitive Therapy and CBT", color:"#3b4f8a", blurb:"Clinical references from cognitive-behavioral therapy."},
+ {id:"scripture", name:"Scripture and Devotional Resources", color:"#7a5a12", blurb:"Finding God’s Word for life’s struggles."},
+ {id:"anxiety",   name:"Anxiety and Worry", color:"#2f6f8f", blurb:"Help for fear, worry, and panic."},
+ {id:"depression",name:"Depression", color:"#5b4a8a", blurb:"Hope and help for depression."},
+ {id:"grief",     name:"Grief and Loss", color:"#4a5d6b", blurb:"Walking through the death of a loved one."},
+ {id:"trauma",    name:"Trauma and Abuse", color:"#7a2f45", blurb:"Healing after trauma and abuse."},
+ {id:"marriage",  name:"Marriage and Family", color:"#a0522d", blurb:"Building healthy marriages and families."},
+ {id:"addiction", name:"Addiction and Recovery", color:"#2e6b3a", blurb:"Freedom from alcohol, drugs, and other addictions."},
+ {id:"suffering", name:"Suffering and Faith", color:"#6b4f2f", blurb:"When pain and God’s goodness seem hard to reconcile."},
+ {id:"practice",  name:"Counseling Practice and Ethics", color:"#44505f", blurb:"For the counselor’s own work."}
+];
+var BOOKS = [
+ {title:"Christlike: Walking the Walk", author:"Dr. Brian Campbell, with Rev. Jim Angelakos", asin:"1456309684", topics:["campbell"], for:"both", cover:"../belief-cards/books/christlike-cover.jpg", note:"A picture of the mentally healthy Christian, based on the characteristics of Christ."},
+ {title:"Cognitive Therapy of Personality Disorders", author:"Aaron T. Beck, Denise D. Davis, and Arthur Freeman", asin:"1462525814", topics:["cbt"], for:"counselors", note:"A clinical reference on the core beliefs behind personality patterns."},
+ {title:"Godly Counsel: Scriptures for Today’s World", author:"Dr. Brian Campbell", asin:"1456321552", topics:["campbell","scripture"], for:"both", note:"Scripture lessons on 33 of life’s most common struggles, such as anxiety, depression, anger, and grief."},
+ {title:"The Lies We Believe: Renew Your Mind and Transform Your Life", author:"Dr. Chris Thurman", asin:"0785226338", topics:["belief"], for:"both", note:"A classic on the lies we believe about ourselves, others, life, and God, and the truths that replace them."},
+ {title:"Pearls: Scriptures to Live By", author:"Dr. Brian Campbell", asin:"0963673025", topics:["campbell","scripture"], for:"both", note:"A mental-health concordance of the Bible: Scriptures organized into 172 topics for the struggles people bring to counseling."},
+ {title:"The Problem of Pain", author:"C. S. Lewis", asin:"0060652969", topics:["suffering"], for:"both", note:"A classic Christian answer to why a good and all-powerful God allows pain."},
+ {title:"When God Doesn’t Make Sense", author:"Dr. James Dobson", asin:"1414371152", topics:["suffering"], for:"clients", note:"Help for believers whose suffering doesn’t fit what they expected of God."}
+];
