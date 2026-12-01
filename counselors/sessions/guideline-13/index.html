@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 13 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 13 in Action</h1>
+<p class="sub">Trauma and PTSD &middot; about 4 minutes</p>
+<div class="note">A dramatized first session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="jamal.jpg" class="on" data-k="main" alt="The counselor sits calm and still as Jamal, an Army veteran in a gray hoodie, perches on the edge of his chair looking alert and guarded">
+<div class="cap" id="cap">Guideline 13: Trauma and PTSD</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="265" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Putting safety first: asking about suicide and access to a firearm.</li>
+<li>Assessing symptoms carefully.</li>
+<li>Explaining the body’s alarm system in plain words.</li>
+<li>Recognizing guilt and moral injury without rushing to correct it.</li>
+<li>Referring for proven trauma-focused treatment.</li>
+<li>Letting faith be a resource, not a pressure.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 13: Trauma and PTSD. After trauma, many people recover with time and support. Some develop posttraumatic stress disorder. In this scene, Jamal, a thirty-four-year-old Army veteran, meets the counselor for the first time. Eight years ago in Afghanistan, his convoy was hit by a roadside bomb. His closest friend was killed. His wife made the appointment.</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[guarded, flat]</i> My wife says I'm not the same. I don't sleep. I'm jumpy. I yelled at my son for dropping a pan. I'm fine. I just need to sleep.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[calm]</i> Thank you for coming in, Jamal. Before we go anywhere else, I want to make sure you're safe. Do you ever have thoughts of hurting yourself or anyone else?</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[pause]</i> ... Not hurting anyone. Sometimes I don't care if I wake up. But I've got my son.</p>
+<p class="cou"><b>Counselor:</b> I'm glad you told me. Do you have weapons at home?</p>
+<p class="lin"><b>Jamal:</b> A pistol. In a safe.</p>
+<p class="cou"><b>Counselor:</b> Who has the combination?</p>
+<p class="lin"><b>Jamal:</b> Just me.</p>
+<p class="cou"><b>Counselor:</b> Would you be willing to give the combination to your wife, or let her change it, at least for now?</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[long pause]</i> ... Yeah. She'd like that.</p>
+<p class="nar"><b>Narrator:</b> Safety and stability come first. Veterans with PTSD are at higher risk of suicide, so the counselor asked directly, and she asked about access to a firearm. Together they made a plan before going any further.</p>
+<p class="cou"><b>Counselor:</b> Jamal, you said you don't sleep and you're jumpy. When you're trying to sleep, what happens?</p>
+<p class="lin"><b>Jamal:</b> I see it. The truck. Over and over. Sometimes I wake up and I'm back there.</p>
+<p class="cou"><b>Counselor:</b> And loud noises, like the pan?</p>
+<p class="lin"><b>Jamal:</b> My body just goes. Before I even think.</p>
+<p class="cou"><b>Counselor:</b> That makes sense. Can I explain what may be happening?</p>
+<p class="lin"><b>Jamal:</b> Go ahead.</p>
+<p class="cou"><b>Counselor:</b> Your brain has an alarm system, built to keep you alive in danger. In Afghanistan, it learned that a loud noise could mean death. And it did its job. But it hasn't gotten the message that you're home. So it keeps going off, even in your kitchen. You're not weak, and you're not broken. Your alarm is stuck on high.</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[quietly]</i> ... That's exactly what it feels like.</p>
+<p class="nar"><b>Narrator:</b> Explaining the body's alarm can reduce shame and confusion. Jamal hears that his reactions make sense, that he isn't crazy, and that there is a reason behind them.</p>
+<p class="cou"><b>Counselor:</b> Jamal, can I ask about your friend?</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[long pause, voice tight]</i> ... Marcus. Marcus Reyes. I was supposed to be driving that day. We switched. He took my seat. ... It should've been me.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's stop here. Jamal has said a belief many survivors carry: “It should have been me.” It's a mix of guilt and what is called moral injury. What do you think the counselor should do in a first session? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[gently]</i> That's a heavy thing to carry for eight years. Thank you for trusting me with it. I'm not going to try to talk you out of that feeling today. But I want you to know it's something we can work on, and that many veterans carry the same belief.</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[exhales]</i> ... Okay.</p>
+<p class="cou"><b>Counselor:</b> There are treatments for PTSD with strong research behind them, like Cognitive Processing Therapy and Prolonged Exposure. They help people face these memories safely and work through beliefs like “It should've been me.” I'd like to connect you with the VA, or with a trauma specialist, for one of those. I can keep seeing you too, if you'd like.</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[pause]</i> ... The VA. Yeah. My buddy went. He said it helped.</p>
+<p class="cou"><b>Counselor:</b> One last thing. Is faith part of your life?</p>
+<p class="lin"><b>Jamal:</b> <i class="dir">[hesitant]</i> ... I grew up in church. My grandmother prayed for me the whole time I was over there. Lately ... I don't know where God was that day.</p>
+<p class="cou"><b>Counselor:</b> That's an honest question, and it's welcome here. We don't have to answer it today. If you'd like, faith can be part of our work. Only if you want it to be.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor put safety first, asking about suicide and access to a firearm, and made a plan. She assessed his symptoms carefully. She explained the body's alarm in plain words. She heard the belief trauma left behind, “It should've been me,” and recognized his guilt and moral injury without rushing to correct it. She referred him for proven trauma-focused treatment. And she let faith be a resource he could choose, not a pressure. As Psalm 34:18 says, “The LORD is near to the brokenhearted; He saves the contrite in spirit.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01]],TOTAL=265.38;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
