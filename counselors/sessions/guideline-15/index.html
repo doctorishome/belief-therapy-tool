@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear Guideline 15 in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../guidelines.html">&larr; Back to the Guidelines</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear Guideline 15 in Action</h1>
+<p class="sub">Substance Use and Addiction &middot; about 4 minutes</p>
+<div class="note">A dramatized third session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="rick.jpg" class="on" data-k="main" alt="The counselor asks Rick, a contractor in a navy pullover, about his drinking as he sits back uneasily in her office">
+<div class="cap" id="cap">Guideline 15: Substance Use and Addiction</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="249" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Asking about alcohol as a routine part of care.</li>
+<li>Speaking about drinking without shame or labels.</li>
+<li>Drawing out the client’s own reasons for change.</li>
+<li>Putting safety first: a doctor’s visit before stopping heavy daily drinking.</li>
+<li>Naming the beliefs that fuel use.</li>
+<li>Planning for slips and inviting the family in.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Guideline 15: Substance Use and Addiction. Substance problems are common, and they often hide behind other complaints. In this scene, Rick, a fifty-two-year-old contractor, is in his third session. He came in because his wife has threatened to leave. At intake, he answered a short alcohol questionnaire, and his score was high. Today, the counselor brings it up.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[friendly, matter-of-fact]</i> Rick, I ask everyone about alcohol, and I wanted to come back to the questionnaire you filled out. You said you drink most days. How much on a typical day?</p>
+<p class="lin"><b>Rick:</b> <i class="dir">[defensive]</i> Look, I work hard. A few beers after work. Maybe a six-pack. I'm not an alcoholic. My dad was an alcoholic. He was a mean drunk. I'm nothing like him.</p>
+<p class="cou"><b>Counselor:</b> It sounds like being nothing like your dad matters a lot to you.</p>
+<p class="lin"><b>Rick:</b> It matters more than anything.</p>
+<p class="nar"><b>Narrator:</b> Notice that the counselor didn't argue about the word “alcoholic.” Labels often trigger shame and defensiveness. Instead, she reflected what mattered to Rick. This is motivational interviewing: drawing out the client's own reasons for change rather than lecturing.</p>
+<p class="cou"><b>Counselor:</b> What does your wife say about the drinking?</p>
+<p class="lin"><b>Rick:</b> <i class="dir">[sighs]</i> That I'm not there. Physically there, but not there. That I fall asleep in the chair every night. My son asked her why Dad's always tired.</p>
+<p class="cou"><b>Counselor:</b> How do you feel when you hear that?</p>
+<p class="lin"><b>Rick:</b> <i class="dir">[subdued]</i> Like I'm turning into him. Not mean. But not there.</p>
+<p class="cou"><b>Counselor:</b> So on one hand, the beer helps you unwind after a hard day. On the other hand, you're worried you're becoming the kind of father you never wanted to be.</p>
+<p class="lin"><b>Rick:</b> Yeah. That's it.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[softer]</i> Let's pause. Rick has just given his own reason to change: “I'm turning into him.” The counselor didn't supply it. Now suppose Rick says, “Fine. I'll just quit tonight.” Is that safe? <i class="dir">[long pause]</i> Listen.</p>
+<p class="lin"><b>Rick:</b> Fine. I'll just quit. Cold turkey. Starting tonight.</p>
+<p class="cou"><b>Counselor:</b> I'm glad you want to make a change. But before you stop, I'd like you to see your doctor. When someone has been drinking a six-pack or more every day for a long time, stopping suddenly can cause dangerous withdrawal, even seizures. A doctor can help you stop safely. There are also medications that reduce cravings.</p>
+<p class="lin"><b>Rick:</b> <i class="dir">[surprised]</i> I didn't know that. I figured you just stop.</p>
+<p class="nar"><b>Narrator:</b> Safety first. Alcohol withdrawal can be life-threatening for heavy daily drinkers. The counselor encouraged a medical evaluation and mentioned medication without judgment. Medications like naltrexone are proven treatments, not a sign of weak character or weak faith.</p>
+<p class="cou"><b>Counselor:</b> Rick, what does the beer do for you? What do you tell yourself when you reach for the first one?</p>
+<p class="lin"><b>Rick:</b> <i class="dir">[thinking]</i> “I earned it.” And “I can't relax without it.” Some nights, “I can handle it. I'm not like Dad.”</p>
+<p class="cou"><b>Counselor:</b> Those are important. “I earned it.” “I can't relax without it.” “I can handle it.” Those are beliefs we can look at together.</p>
+<p class="cou"><b>Counselor:</b> If you slip after you start cutting back, what would that mean?</p>
+<p class="lin"><b>Rick:</b> <i class="dir">[half laughing]</i> That I'm a failure. Like my dad.</p>
+<p class="cou"><b>Counselor:</b> Many people slip on the way to recovery. A slip is information about what triggers you, not proof that you've failed. We'd plan for it ahead of time. And would your wife be willing to come to a session? Families often need support too.</p>
+<p class="lin"><b>Rick:</b> She'd come. She's been asking me to get help for two years.</p>
+<p class="nar"><b>Narrator:</b> Let's review. The counselor asked about alcohol as a routine part of care. She spoke about it without shame or labels. She drew out Rick's own reasons for change. She put safety first by sending him to his doctor before stopping, and mentioned medication without judgment. She identified the beliefs that fuel his drinking. She prepared him for lapses and invited his family in. As 1 Corinthians 10:13 says, “No temptation has seized you except what is common to man. And God is faithful; He will not let you be tempted beyond what you can bear. But when you are tempted, He will also provide an escape, so that you can stand up under it.”</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[['part0.mp3',0.0],['part1.mp3',90.018],['part2.mp3',180.01]],TOTAL=249.47;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
