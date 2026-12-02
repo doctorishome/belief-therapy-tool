@@ -501,3 +501,4 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 
 - 2026-12-02: Error 10 superstition/gambling + null-hypothesis sections; "not the only errors" box; Nervous System section (hub + 3 cards). Work record saved in records/. NEXT: Error 2 Catastrophizing when Brian returns.
 - 2026-12-02: Campbell Model §10 — added sanitarium/York Retreat historical illustration (docx+pdf). Nervous System pages: freeze adaptive line; Switched On trauma-safe treatment cautions.
+- 2026-12-02: Depression as shutdown over time (learned helplessness, conservation-withdrawal, progression) added to Switched Off page and Campbell Model §7 Depression (now 33 pp).
