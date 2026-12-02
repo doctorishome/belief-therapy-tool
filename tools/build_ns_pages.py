@@ -57,6 +57,12 @@ def ol(items):
     return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
 
+FURTHER = ('<div class="note"><p><b>For further reading</b> (for counselors who want the research behind this section): '
+           'Kozlowska, K., Walker, P., McLean, L., &amp; Carrive, P. (2015). '
+           '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4495877/" target="_blank" rel="noopener">Fear and the defense cascade: Clinical implications and management</a>. '
+           '<i>Harvard Review of Psychiatry, 23</i>(4), 263–287. Free to read. It explains each stage, from alarm to freezing to shutdown, '
+           'with case examples and treatment ideas.</p></div>\n')
+
 HUB = "nervous-system.html"
 PAGES = [
     ("nervous-system-switched-on.html", "Switched On", "The alarm: tense, watchful, braced for danger."),
@@ -96,7 +102,7 @@ hub_body = f'''<div class="intro"><h2>The Body’s Alarm System</h2>
 <li><b>Correct the thinking.</b> Identify, challenge, and replace the <a href="cognitive-errors.html">Ten Cognitive Errors</a>.</li>
 <li><b>Replace the false beliefs.</b> Identify, challenge, and replace the false beliefs with the truth of Scripture.</li>
 </ol>
-<div class="note"><p>Dr. Campbell’s full model, showing how the nervous system, the thinking brain, learning, and reinforcement fit together to explain most mental disorders, is in <a href="{CAMPBELL}" target="_blank" rel="noopener">The Campbell Model of Psychopathology</a>.</p></div>
+{FURTHER}<div class="note"><p>Dr. Campbell’s full model, showing how the nervous system, the thinking brain, learning, and reinforcement fit together to explain most mental disorders, is in <a href="{CAMPBELL}" target="_blank" rel="noopener">The Campbell Model of Psychopathology</a>.</p></div>
 '''
 (M / HUB).write_text(page("The Nervous System | Belief Counseling", "Belief Counseling for Counselors",
                           "The Nervous System", "How the body’s alarm shapes thinking, beliefs, and distress.",
@@ -145,6 +151,7 @@ off = (
     + sec("Scripture", verse("Psalm 42:5", "Why are you downcast, O my soul? Why the unease within me? Put your hope in God, for I will yet praise Him for the salvation of His presence.")
           + verse("Matthew 11:28", "Come to Me, all you who are weary and burdened, and I will give you rest."))
     + sec("Practice: Behavioral Assignment", "<p>Each day this week:</p>" + ol(["The night before, choose one small, specific step for tomorrow.", "Do the step, even if you don’t feel like it. Feelings often follow action.", "Rate your energy from 0 to 10 before and after.", "Write down one thing you noticed, enjoyed, or were thankful for."]))
+    + FURTHER
     + nextprev(1)
 )
 (M / PAGES[1][0]).write_text(page("Switched Off | The Nervous System", "The Nervous System · Setting 2 of 3", "Switched Off",
