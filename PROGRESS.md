@@ -498,3 +498,5 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 - Dec 1: Cognitive Error 1 media live. Video: HeyGen 45d2355ce1e344abb595da39c4c2dfba (Julian Office 8 + Paul - Serious; copied from Guideline 16 and edited, 9 scenes, 7 credits), self-hosted in Wix media dbdded_8f0c4b1232344a5ebe933498730b0913; slides counselors/videos/ce1 (tools/ce-videos/make_slides.py + slides_js.py draws them in HeyGen's page). Session: counselors/sessions/error-1 (Priya, voice Aish OMnG7XW4rwAtQMlsURFp; NEW counselor = white woman ~58, silver-blonde hair, sage sweater, voice Kim T. WaZvG31xdUW4gMSPq7Ud; narrator Brian), built by tools/ce-videos/build_session.py; page media added by tools/ce-videos/add_media.py N WIXID.
 
 - 2026-12-02: Error 1 video v2 (12 scenes, 2:53, adds emotions, prejudice, false beliefs) — Wix id dbdded_111e0d36477c4fe9ab280a81912dad42.
+
+- 2026-12-02: Error 10 superstition/gambling + null-hypothesis sections; "not the only errors" box; Nervous System section (hub + 3 cards). Work record saved in records/. NEXT: Error 2 Catastrophizing when Brian returns.
