@@ -122,6 +122,9 @@ on = (
              "In a mostly safe modern world, the alarm goes off too often and stays on too long. We flourish when it sounds only when it should.")
     + sec("What Helps", ol(["<b>Calm the body first.</b> Slow, deep breathing (breathing out longer than breathing in), muscle relaxation, and prayer. The body must settle before the thinking brain can do its work.",
                             "<b>Make life more predictable and controllable.</b> Regular routines, clear plans, knowing what to expect, and focusing on what the client can control.",
+                            "<b>Keep the setting quiet, calm, and predictable.</b> Less noise, fewer surprises, and less chaos, in the counseling room and at home, give the alarm less to react to.",
+                            "<b>With trauma survivors, use simple breathing rather than guided imagery, hypnosis, or deep relaxation.</b> “Letting go” can bring back terrible memories. Simple breathing keeps the client in control.",
+                            "<b>Let survivors decide when and how much to talk about what happened.</b> Listen when they choose to speak, and do not push them back into it. Deliberate work on trauma memories belongs with a trained trauma counselor.",
                             "<b>Then work on the thinking.</b> Once calmer, identify and challenge the cognitive errors that keep the alarm going.",
                             "<b>Then replace the false beliefs</b> that tell the client the world is never safe."]))
     + sec("Scripture", verse("Philippians 4:6–7", "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.")
@@ -140,7 +143,7 @@ off = (
         "<h4>What clients say</h4>" + ul(["“I don’t feel anything.”", "“Nothing matters.”", "“I can’t get started.”", "“It’s like I’m watching my life from far away.”"]))
     + sec("What It Does to Thinking", "<p>When the body is switched off, thinking becomes slow, flat, and hopeless. The cognitive errors that grow louder include:</p>" + ul(["<a href=\"cognitive-error-01-all-or-none-thinking.html\">All-or-None Thinking</a>: “There’s no hope.”", "<a href=\"cognitive-error-03-overgeneralization.html\">Overgeneralization</a>: “Nothing ever works out for me.”", "<a href=\"cognitive-error-08-fortune-telling.html\">Fortune Telling</a>: “It will never get better.”", "<a href=\"cognitive-error-04-selective-attention.html\">Selective Attention</a>: seeing only what is wrong."]))
     + sec("Where We See It", ul(["Depression", "Freezing during extreme danger", "Dissociation", "Trauma and long-term stress", "Exhaustion and burnout"]))
-    + design("When fighting or running was impossible, freezing and shutting down could keep a person from being noticed, and protected the mind from overwhelming terror.",
+    + design("When fighting or running was impossible, freezing could save a life. Many predators lose interest in prey that appears dead, and the body dulls pain while frozen. Shutting down also protected the mind from overwhelming terror.",
              "Rest and withdrawal after great loss or effort allowed a person to recover strength to go on caring for family.",
              "Shutdown is meant to be temporary. We flourish when the body comes back online and re-engages with life and people.")
     + sec("What Helps", ol(["<b>Start small and predictable.</b> One small step each day, planned in advance: a short walk, a shower, a phone call.",
