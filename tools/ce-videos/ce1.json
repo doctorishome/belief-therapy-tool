@@ -1,10 +1,123 @@
 [
- {"name": "title", "kind": "title", "eyebrow": "COGNITIVE ERROR 1", "title": "All-or-None Thinking", "sub": "Seeing life in black and white"},
- {"name": "listen", "kind": "cream", "head": "LISTEN FOR", "italic": true, "lines": ["*always · never · everyone · nobody · completely · impossible", "“I always fail.”", "“My husband never listens to me.”", "“My work is either perfect or worthless.”"]},
- {"name": "design", "kind": "navy", "head": "WHY GOD BUILT US THIS WAY", "size": 50, "lines": ["Survive: sort the world fast — safe or dangerous, run or stay.", "Multiply: clear lines protected family and group.", "*Today: quick categories can hide what is really true."]},
- {"name": "challenge", "kind": "cream", "head": "CHALLENGE IT", "italic": true, "size": 52, "lines": ["Is “always” literally true?", "Can you think of even one exception?", "Are you confusing a mistake with being a failure?", "Does God expect perfection from you?"]},
- {"name": "scripture", "kind": "cream", "head": "", "italic": true, "size": 60, "foot": "BEREAN STANDARD BIBLE", "lines": ["“Now we see but a dim reflection as in a mirror; then we shall see face to face. Now I know in part; then I shall know fully, even as I am fully known.”", "*1 Corinthians 13:12"]},
- {"name": "replace", "kind": "navy", "head": "REPLACE IT", "size": 52, "lines": ["“I always fail.”", "*becomes", "“I have failed at some things, and I have succeeded at others.”"]},
- {"name": "practice", "kind": "cream", "head": "PRACTICE FOR ONE WEEK", "size": 50, "lines": ["Write down every “always” and “never.”", "Find the exceptions.", "Rewrite each statement accurately.", "Notice how the feeling changes."]},
- {"name": "end", "kind": "end", "eyebrow": "NEXT", "title": "Hear This Error in Action", "sub": "A counseling session"}
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 1",
+  "title": "All-or-None Thinking",
+  "sub": "Black-or-White Thinking"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*always · never · everyone · nobody · completely · impossible",
+   "“I always fail.”",
+   "“My husband never listens to me.”",
+   "“My work is either perfect or worthless.”"
+  ]
+ },
+ {
+  "name": "emotions",
+  "kind": "cream",
+  "head": "A TRIGGER FOR STRONG EMOTIONS",
+  "size": 50,
+  "lines": [
+   "Anger: “He never picks up his clothes.”",
+   "Depression: “There’s no hope.”",
+   "Anxiety: “Everyone will see me fail.”",
+   "*Listen for the absolute word under the emotion."
+  ]
+ },
+ {
+  "name": "prejudice",
+  "kind": "navy",
+  "head": "THE ROOT OF PREJUDICE",
+  "size": 50,
+  "lines": [
+   "“All [members of that group] are lazy.”",
+   "One category for a whole group of people.",
+   "Every person judged the same. Every exception ignored.",
+   "*“You are all one in Christ Jesus.” Galatians 3:28"
+  ]
+ },
+ {
+  "name": "beliefs",
+  "kind": "cream",
+  "head": "HOW IT CREATES FALSE BELIEFS",
+  "size": 48,
+  "lines": [
+   "“I failed that test” → “I am a failure.”",
+   "“He let me down” → “People can’t be trusted.”",
+   "“God didn’t answer” → “God doesn’t care about me.”",
+   "*Challenge the absolute word, and the false belief begins to crack."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "navy",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 50,
+  "lines": [
+   "Survive: sort the world fast — safe or dangerous, run or stay.",
+   "Multiply: clear lines protected family and group.",
+   "*Today: quick categories can hide what is really true."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 52,
+  "lines": [
+   "Is “always” literally true?",
+   "Can you think of even one exception?",
+   "Are you confusing a mistake with being a failure?",
+   "Does God expect perfection from you?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 60,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Now we see but a dim reflection as in a mirror; then we shall see face to face. Now I know in part; then I shall know fully, even as I am fully known.”",
+   "*1 Corinthians 13:12"
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "navy",
+  "head": "REPLACE IT",
+  "size": 52,
+  "lines": [
+   "“I always fail.”",
+   "*becomes",
+   "“I have failed at some things, and I have succeeded at others.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "cream",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 50,
+  "lines": [
+   "Write down every “always” and “never.”",
+   "Find the exceptions.",
+   "Rewrite each statement accurately.",
+   "Notice how the feeling changes."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
 ]
