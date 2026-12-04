@@ -1,0 +1,7 @@
+# Drafts (backup copies — not linked from the website)
+
+Backup copies of Dr. Campbell's working manuscripts, saved so they are not lost.
+
+- Christian-Integrated-Model-Manual-v10-2026-12-04 (.docx / .pdf) — "A Christian Integrated Model of Psychopathology and Belief-Based Counseling," draft of December 4, 2026 (70 pages; 19 chapters, Casebook with Cases 1–3, Sexual Boundaries appendix).
+- When-Expectations-Go-Wrong-v3-2026-12-04 (.docx / .pdf) — companion paper, revised.
+- source/ — the markdown source and build scripts used to produce the manual (pandoc + post.py; see rebuild.sh). Edit manual-source.md, not the .docx, when continuing the work.
