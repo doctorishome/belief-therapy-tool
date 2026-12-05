@@ -1188,7 +1188,7 @@ Some personality disorders carry particular risks for clients, for others, and f
 
 -   **Antisocial: harm to others.** As described in Chapter 9, antisocial patterns carry a risk of violence and exploitation. They also carry an elevated risk of suicide, sometimes hidden within reckless, risk-taking behavior (Oldham, 2006).
 
--   **Narcissistic: collapse under humiliation.** A person whose worth depends on admiration may be at risk of anger, aggression, or self-harm when publicly shamed or defeated. Wade, in Case 1, was not diagnosed with a personality disorder, but his story shows how dangerous performance-based worth becomes when performance is no longer possible.
+-   **Narcissistic: collapse under humiliation.** A person whose worth depends on admiration may be at risk of anger, aggression, or self-harm when publicly shamed or defeated. Wade, in Case 1, was not diagnosed with a personality disorder, but his story shows how dangerous performance-based worth becomes when performance is no longer possible. Case 4 in the Casebook shows how a narcissistic client may come to counseling expecting to be proven right.
 
 -   **Paranoid, borderline, and narcissistic: risks for the counselor.** Clients who misinterpret others' motives, or who swing between idealizing and devaluing, are more likely to misread the counselor's actions, to file complaints, or to make accusations. Clear boundaries, careful documentation, and consultation protect both client and counselor.
 
@@ -2321,6 +2321,111 @@ Ruth's panic was resolved mainly through understanding, breathing, a power state
 4.  How do the four P's help explain why Ruth's panic continued?
 
 5.  What signs suggested that Ruth was at risk of developing agoraphobia, and how would you prevent it?
+
+## Case 4: The Best Narcissist You've Ever Seen (Narcissistic Personality Disorder)
+
+### The client
+
+About thirty-five years ago, I treated an evangelical pastor I will call Bob. He referred himself because of problems in his marriage. Bob was a handsome, muscular, extremely fit man, well dressed and perfectly groomed, with a large gold watch and several gold rings. He had been married for twenty-five years and had two adolescent sons. He was the pastor of a large and growing church, and he also traveled as a Christian motivational speaker.
+
+### Presenting problem
+
+In the first interview, Bob admitted that he was having an affair with a woman he had met at his gym. He had told no one else. He explained, with false humility, that the church's recent growth was his doing, and that although his congregation loved him, he was not really sure he deserved all the praise he was receiving.
+
+Bob justified the affair by listing his wife's faults. She did not appreciate his close bond with his sons. She did not appreciate his greatness as a pastor. Most of all, she was not giving him enough sex. When pressed, he admitted that he was taking steroids and testosterone to build his strength and sexual prowess.
+
+He believed the elders of his church would not understand his "special sexual needs." But he expected that a Christian psychologist would understand them, and would agree that there was a biblical basis for his affair.
+
+### What happened in counseling
+
+**Assessment.** I told Bob that I probably had a different opinion about the biblical justification for the affair, and that we would discuss it at the next session. By then his narcissistic traits were clear, so I asked him to come early to the next session to complete the Millon Clinical Multiaxial Inventory (MCMI-III), "so I can better understand your personality."
+
+As expected, Bob scored extremely high on narcissistic personality disorder. At the start of the second session, I gave him a copy of the profile graph, which showed the result clearly and dramatically. Bob argued that he was a very humble servant of the Lord. I continued to emphasize that the results were unequivocal. Finally he conceded, with a wry smile: "Okay, I guess you may be right. But I bet I'm the best narcissist you've ever seen."
+
+**Confronting the misuse of Scripture.** Bob based his argument on Paul's instructions to married couples:
+
+> "The husband should fulfill his marital duty to his wife, and likewise the wife to her husband." (1 Corinthians 7:3)
+
+> "Do not deprive each other, except by mutual consent and for a time, so you may devote yourselves to prayer. Then come together again, so that Satan will not tempt you through your lack of self-control." (1 Corinthians 7:5)
+
+He ignored the many passages that clearly forbid adultery, and he even argued that his wife's withholding of sex was a sufficient basis for divorce. I answered with Scripture on adultery and divorce, including "Marriage should be honored by all and the marriage bed kept undefiled, for God will judge the sexually immoral and adulterers" (Hebrews 13:4). Our exchanges became heated. Thinking of his wife and sons, I decided that righteous anger was appropriate, and at one point I rebuked him.
+
+Bob left the second session frustrated and surprised that I did not agree with him. But he came back, apparently prepared to prove me wrong. The third and fourth sessions were also very confrontational, and I stood my ground.
+
+**Appealing to what he valued.** At the end of the fourth session, Bob began to give way. I may never have convinced him that his interpretation of Scripture was wrong. But I did convince him that the affair was bound to come out, that it would probably ruin his ministry, and that it could severely damage his relationship with his sons, who, as he put it, adored him. He realized he had a great deal to lose.
+
+### Outcome
+
+Several weeks later, Bob returned to counseling with his wife. He had decided on his own to tell her about the affair, and he had ended the relationship with the other woman. His wife was willing to take him back, as long as it never happened again.
+
+### Understanding the case through the model
+
+**The core beliefs.** Bob's beliefs match those Beck describes in narcissistic personality disorder (Chapter 10): "I am special and deserve special treatment," "The usual rules don't apply to me," and, underneath, "If I am not admired, I am nothing." His appearance, his success, his steroids, and his need for admiration from his congregation, his audiences, and even his counselor all served the same belief. When his wife did not admire him enough, he went looking for someone who would.
+
+**Cognitive errors.**
+
+| Cognitive error | How it appeared |
+|---|---|
+| Selective attention | He quoted the verses that seemed to support him and ignored the many that forbid adultery. |
+| Confirmation bias | He came to counseling expecting a Christian psychologist to confirm what he had already decided. |
+| Should statements | "My wife should never withhold sex from me." |
+| Faulty causal reasoning | The affair was his wife's fault, because she was not meeting his needs. |
+| Labeling | His wife was defined by her faults; he was defined by his greatness. |
+
+**The four P's.**
+
+| Factor | In Bob's case |
+|---|---|
+| Predisposing | Long-standing beliefs about his specialness and entitlement |
+| Precipitating | Dissatisfaction in his marriage and an opportunity at the gym |
+| Perpetuating | Admiration from his congregation and audiences; secrecy; steroid and testosterone use; misuse of Scripture to justify himself |
+| Protective | His love for his sons, his investment in his ministry, and a counselor who would not simply agree with him |
+
+**Why the appeal to self-interest worked.** People with narcissistic personality disorder rarely change because they are told they are wrong. Bob may never have accepted my reading of Scripture. But he cared intensely about his reputation, his ministry, and his sons' admiration. Helping him see that the affair threatened the very things he valued most gave him a reason to change that fit his own way of seeing the world. This is the underdeveloped strategy described in Chapter 10: beginning to weigh the consequences of his behavior for other people, even if, at first, for his own sake.
+
+### The myth of non-directive, non-judgmental counseling
+
+Many counseling students believe that counselors must always be non-directive, non-judgmental, and non-confrontational. In my practice, I was often directive and confrontational, and I did not hesitate to rebuke a client when it was called for. With Bob, simply reflecting his feelings back to him would have communicated agreement.
+
+Scripture calls believers to "reprove, rebuke, and encourage with every form of patient instruction" (2 Timothy 4:2), and reminds us that "the wounds of a friend are faithful, but the kisses of an enemy are deceitful" (Proverbs 27:6). Jesus' warning, "Do not judge, or you will be judged" (Matthew 7:1), is a warning against condemning others, not a prohibition on evaluating behavior; He also said, "Stop judging by outward appearances, and start judging justly" (John 7:24). Counselors must evaluate behavior, thoughts, and beliefs all the time. The question is not whether we judge, but how.
+
+Three cautions keep confrontation healthy:
+
+1.  **Rebuke out of love, not frustration.** Base it on God's truth, not on your own opinions. "If someone is caught in a trespass, you who are spiritual should restore him with a spirit of gentleness. But watch yourself, or you also may be tempted" (Galatians 6:1).
+
+2.  **Confront within the client's consent.** Bob came to a Christian psychologist expecting a biblical discussion, and he raised Scripture himself. With clients who have not chosen Christian counseling, counselors must not impose their own values (American Counseling Association, 2014).
+
+3.  **Leave life-altering decisions to the client.** Confronting a misuse of Scripture is different from making a client's decisions for him. Bob chose for himself to tell his wife and end the affair.
+
+### What current practice adds
+
+-   **Medical referral.** Anabolic steroids and testosterone can affect mood, irritability, and sexual drive. Today, a counselor would encourage a medical evaluation and coordination with the client's physician.
+
+-   **A policy on secrets in couples counseling.** When an individual client later begins couples counseling, the counselor should have a clear, written policy about how information shared in individual sessions will be handled. Bob resolved this himself by telling his wife before they came in together, which was the best outcome.
+
+-   **Repair after confrontation.** Strong confrontation risks ending treatment. It worked with Bob in part because he kept coming back to win the argument. Counselors should watch for signs of rupture and address them directly.
+
+### Lessons for counselors
+
+-   **Narcissistic clients often come to counseling to be proven right,** or because a spouse brings them, not because they believe they need help.
+
+-   **Objective testing can break through denial.** Narcissistic clients tend to present themselves as having no problems; a clear test profile is hard to argue with.
+
+-   **Know the Scriptures well enough to answer their misuse.** A client who uses Scripture to justify sin must be answered with the whole counsel of Scripture, not with silence.
+
+-   **Appeal to what the client values.** When the client cannot yet see the harm to others, he may still see the harm to himself.
+
+### Discussion questions
+
+1.  What core beliefs drove Bob's affair and his interpretation of Scripture?
+
+2.  Why might reflective, non-directive counseling have done harm in this case?
+
+3.  How did the MCMI results change the course of counseling?
+
+4.  When is rebuke appropriate in counseling, and how can a counselor tell whether it comes from love or from frustration?
+
+5.  How would you handle confrontation differently with a client who had not chosen Christian counseling?
 
 
 
