@@ -7,3 +7,4 @@ Backup copies of Dr. Campbell's working manuscripts, saved so they are not lost.
 - source/ — the markdown source and build scripts used to produce the manual (pandoc + post.py; see rebuild.sh). Edit manual-source.md, not the .docx, when continuing the work.
 - Christian-Integrated-Model-Manual-v12-2026-12-05 (.docx / .pdf) — adds Case 4 (narcissistic personality disorder); 73 pages. Latest; same as the live Theory-page copy.
 - Christian-Integrated-Model-Manual-v13-2026-12-05 (.docx / .pdf) — adds Case 5 (dependent personality disorder); 76 pages. Latest; same as the live Theory-page copy.
+- Christian-Integrated-Model-Manual-v14-2026-12-05 (.docx / .pdf) — Case 5 outcome expanded. Latest; same as the live Theory-page copy.

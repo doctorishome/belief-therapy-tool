@@ -2467,7 +2467,7 @@ Sarah was angry at how her father treated her mother. She had tried to help her 
 
 ### Outcome
 
-By the end of counseling, Jane had become somewhat more assertive, especially with Sarah beside her, encouraging her, and holding her father accountable. The change was real but partial. After thirty-five years, Jane's pattern of dependence did not disappear, but it began to loosen.
+By the end of counseling, Jane had become somewhat more assertive, especially with Sarah beside her, encouraging her, and holding her father accountable. She began to smile during our sessions. She enjoyed her new life of going out with her daughter, shopping, and having some fun. After thirty-five years, Jane's pattern of dependence did not disappear, but it had clearly begun to loosen, and she was discovering joy she had not known for a long time.
 
 ### Understanding the case through the model
 
@@ -2520,7 +2520,7 @@ Today, the pattern Jane described would also be recognized as **coercive control
 
 -   **Consider the context before the diagnosis.** Living under control can produce dependent behavior in anyone.
 
--   **Partial progress is still progress.** After thirty-five years, a little more freedom and assertiveness is a meaningful change.
+-   **Partial progress is still progress.** After thirty-five years, a little more freedom and assertiveness, and a client who begins to smile again, is a meaningful change.
 
 ### Discussion questions
 
