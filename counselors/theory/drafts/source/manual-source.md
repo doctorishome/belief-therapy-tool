@@ -2427,6 +2427,113 @@ Three cautions keep confrontation healthy:
 
 5.  How would you handle confrontation differently with a client who had not chosen Christian counseling?
 
+## Case 5: Living at Peace (Dependent Personality Disorder)
+
+### The client
+
+Jane (not her real name) was a woman in her late sixties who had been married for thirty-five years to Jack, a pastor. She did not come to counseling on her own. Her adult daughter, Sarah, urged her to see a Christian counselor and came with her to the first interview. Jack did not know about the appointment.
+
+### Presenting problem
+
+During the first interview, Jane looked anxious and avoided eye contact. As I learned later, she was embarrassed by her husband's behavior and frightened that he would find out she had come and be angry with her. She was clearly a highly sensitive person (Chapter 2), one who feared rejection and avoided confrontation at almost any cost.
+
+Jane explained that at the beginning of their marriage, Jack had insisted that she not leave the house or go anywhere on her own. He wanted to know where she was at all times. He forbade her to get a driver's license, so in thirty-five years she had never driven a car.
+
+In the second session, while Sarah waited in the waiting room, Jane told me something more. From the first day of their marriage, Jack had told her that he needed sex every day, and that she must provide it, in one way or another. He used Scripture to argue that she should never refuse him. Jane said she had sensed that this was not reasonable, but she deferred to him because he was a pastor and very good at quoting Scripture. He always seemed to have a verse to get his own way. Looking down, she told me that she had in fact given him sex every day of their marriage.
+
+Sarah was angry at how her father treated her mother. She had tried to help her mother become more independent, but had made little progress because of her father's control. She described her mother as "weak." Jane saw it differently: she was simply trying to do what God wanted and to "live at peace" with everyone.
+
+### What happened in counseling
+
+**Sessions in secret.** Jane and Sarah slipped out of the house to come to their appointments. Sarah's support made counseling possible.
+
+**Clarifying Scripture.** Much of our work focused on separating what the Bible actually teaches from Jack's self-serving interpretations. Jane had taken one side of each passage as the whole truth. We looked at the rest:
+
+-   Paul's teaching on marital intimacy is mutual: "The wife does not have authority over her own body, but the husband. Likewise the husband does not have authority over his own body, but the wife" (1 Corinthians 7:4). Mutual consent, not one person's demand, is the pattern.
+
+-   Submission in marriage sits within mutual submission: "Submit to one another out of reverence for Christ" (Ephesians 5:21).
+
+-   Husbands are commanded to love sacrificially and gently: "Husbands, love your wives, just as Christ loved the church and gave Himself up for her" (Ephesians 5:25); "Husbands, love your wives and do not be harsh with them" (Colossians 3:19); and treat their wives "with consideration... and with honor as fellow heirs of the gracious gift of life" (1 Peter 3:7).
+
+-   Love "is not self-seeking" (1 Corinthians 13:5).
+
+-   Even Jane's own verse has a condition: "If it is possible on your part, live at peace with everyone" (Romans 12:18). Peace does not mean surrendering to control.
+
+**Bibliotherapy.** Sarah bought a copy of *Codependent No More* (Beattie, 1986), and we worked through it together in counseling. Reading about others with the same pattern helped Jane recognize what had been happening in her marriage.
+
+**Growing independence, step by step.** With Sarah's encouragement, Jane began going out with her daughter more often and for longer periods.
+
+**Sarah confronts her father.** Eventually, Sarah found the courage to confront her father, even though he was domineering and intimidating. When she threatened to tell the church's board of elders what had been going on, he began to give way. Over time, he allowed Jane more freedom to go out with Sarah.
+
+### Outcome
+
+By the end of counseling, Jane had become somewhat more assertive, especially with Sarah beside her, encouraging her, and holding her father accountable. The change was real but partial. After thirty-five years, Jane's pattern of dependence did not disappear, but it began to loosen.
+
+### Understanding the case through the model
+
+**The core beliefs.** Jane's beliefs match those Beck describes in dependent personality disorder (Chapter 10): "I can't cope on my own," "I need someone stronger to take care of me," and "If I displease him, something terrible will happen." Over the years, they were joined by a spiritual belief: "A godly wife submits to whatever her husband asks." Jack's use of Scripture gave her dependence the appearance of obedience to God.
+
+**Temperament and learning.** Jane was a "marshmallow" (Chapter 2), sensitive to disapproval and quick to avoid conflict. Thirty-five years of daily control and compliance taught her, through repetition, that safety came from giving in. Every time she complied, the tension eased, which negatively reinforced her compliance (Chapter 5).
+
+**A diagnostic caution.** Jane's dependence was real, but some of it was also the product of her circumstances. A person who has not been allowed to drive, go out alone, or make her own decisions for thirty-five years will appear dependent, whatever her original personality. Counselors should ask how much of a client's dependence comes from long-standing personality, and how much from living under another person's control.
+
+**Cognitive errors.**
+
+| Cognitive error | How it appeared |
+|---|---|
+| Should statements | "A Christian wife must always give her husband what he wants." |
+| All-or-none thinking | Either she submits completely, or she is disobeying God. |
+| Catastrophizing | "If he finds out I came to counseling, something terrible will happen." |
+| Emotional reasoning | Because she felt afraid and inadequate, she concluded she could not manage on her own. |
+| Labeling | Her daughter called her "weak," and Jane had come to see herself the same way. |
+
+**The four P's.**
+
+| Factor | In Jane's case |
+|---|---|
+| Predisposing | Sensitive temperament; fear of rejection and conflict |
+| Precipitating | A husband who demanded control from the first day of marriage |
+| Perpetuating | Thirty-five years of control and compliance; misuse of Scripture; isolation; relief each time she gave in |
+| Protective | Her daughter's love and courage; her own sense that something was wrong; her faith; her willingness to come to counseling |
+
+### What current practice adds
+
+Today, the pattern Jane described would also be recognized as **coercive control**, a form of domestic abuse in which one partner restricts the other's freedom, movement, money, relationships, or decisions. Sexual demands made through pressure and religious obligation, rather than mutual consent, are part of that pattern. Several things follow:
+
+1.  **Assess safety first.** Ask directly about threats, intimidation, physical violence, and fear. Control can escalate when the controlled person begins to gain independence, or when the controlling person is confronted.
+
+2.  **Plan confrontation carefully.** Sarah's courage helped her mother. But confronting a controlling spouse can increase risk, so it should be planned with safety in mind.
+
+3.  **Be cautious about couples counseling** while coercive control is present. Joint sessions can put the controlled partner at risk and allow the controlling partner to dominate.
+
+4.  **Know the local resources and laws.** Domestic violence services can help even when there is no physical violence. Counselors should also know their state's laws on reporting abuse of older or vulnerable adults.
+
+5.  **Never let Scripture be used as a tool of control.** Teaching what the Bible actually says about marriage, mutual love, and consent can be one of the most freeing things a Christian counselor does.
+
+### Lessons for counselors
+
+-   **A family member can be the key to change.** Sarah made counseling possible and held her father accountable.
+
+-   **Watch for Scripture used as a weapon.** When one partner always has a verse to win, look at the whole teaching of Scripture together with the client.
+
+-   **Dependence can be learned and reinforced over decades.** Change comes in small, practiced steps, not all at once.
+
+-   **Consider the context before the diagnosis.** Living under control can produce dependent behavior in anyone.
+
+-   **Partial progress is still progress.** After thirty-five years, a little more freedom and assertiveness is a meaningful change.
+
+### Discussion questions
+
+1.  What core beliefs kept Jane compliant for thirty-five years, and how did Jack's use of Scripture strengthen them?
+
+2.  How would you tell the difference between dependent personality disorder and the effects of long-term coercive control?
+
+3.  How would you help a Christian client understand Romans 12:18 without encouraging her to accept mistreatment?
+
+4.  What safety concerns would you consider before a family member confronts a controlling spouse?
+
+5.  How might the "marshmallow" temperament described in Chapter 2 make someone more vulnerable to a controlling partner?
+
 
 
 # Appendix: Sexual Boundaries in Counseling
@@ -2528,6 +2635,8 @@ Aron, E. N. (1996). *The highly sensitive person: How to thrive when the world o
 Aron, E. N., & Aron, A. (1997). Sensory-processing sensitivity and its relation to introversion and emotionality. *Journal of Personality and Social Psychology, 73*(2), 345–368. <https://doi.org/10.1037/0022-3514.73.2.345>
 
 Baumeister, R. F., Bratslavsky, E., Finkenauer, C., & Vohs, K. D. (2001). Bad is stronger than good. *Review of General Psychology, 5*(4), 323–370. <https://doi.org/10.1037/1089-2680.5.4.323>
+
+Beattie, M. (1986). *Codependent no more: How to stop controlling others and start caring for yourself*. Hazelden.
 
 Beck, A. T., Davis, D. D., & Freeman, A. (Eds.). (2015). *Cognitive therapy of personality disorders* (3rd ed.). Guilford Press.
 
