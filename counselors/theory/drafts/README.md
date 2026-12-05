@@ -8,3 +8,4 @@ Backup copies of Dr. Campbell's working manuscripts, saved so they are not lost.
 - Christian-Integrated-Model-Manual-v12-2026-12-05 (.docx / .pdf) — adds Case 4 (narcissistic personality disorder); 73 pages. Latest; same as the live Theory-page copy.
 - Christian-Integrated-Model-Manual-v13-2026-12-05 (.docx / .pdf) — adds Case 5 (dependent personality disorder); 76 pages. Latest; same as the live Theory-page copy.
 - Christian-Integrated-Model-Manual-v14-2026-12-05 (.docx / .pdf) — Case 5 outcome expanded. Latest; same as the live Theory-page copy.
+- Christian-Integrated-Model-Manual-v15-2026-12-05 (.docx / .pdf) — Chapter 10 adds Section C, "Three layers of belief," with belief profiles for all ten personality disorders; 79 pages. Latest; same as the live Theory-page copy.

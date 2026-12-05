@@ -1174,17 +1174,133 @@ The next table shows the strategy each disorder overuses, and the balancing stra
 
 Several of the twelve cognitive errors are especially prominent in personality disorders. All-or-none thinking is central to borderline personality disorder, where people may be seen as all good one day and all bad the next. Should statements dominate obsessive-compulsive personality disorder. Labeling ("I'm defective," "He's worthless") runs through nearly all of them. Mind reading and confirmation bias keep paranoid beliefs alive. And because the beliefs shape how the person treats others, personality disorders are the clearest example of beliefs that make themselves come true (Chapter 8).
 
-## C. Borderline personality disorder: the marshmallow in a harsh world
+## C. Three layers of belief
+
+The beliefs behind a personality disorder are not passing thoughts. They are organized in layers, and each layer supports the others (Beck, Davis, & Freeman, 2015):
+
+1.  **Core beliefs about the self.** The deepest layer: what the person believes they fundamentally are. "I am helpless." "I am unlovable." "I am special." These beliefs are global and absolute, and they usually formed early in life.
+
+2.  **Beliefs about others and the world.** What other people are like, and how safe or demanding the world is. "Other people are stronger than I am." "People will take advantage of me." "The world is too much for me to handle alone."
+
+3.  **Conditional assumptions, or "if–then" rules.** The rules that connect the first two layers to everyday behavior. "If I disagree, I will lose the people I need." "If I don't stay on guard, I will be hurt." These rules are predictions (Chapter 4): they tell the person what will happen if they act, and so they decide how the person acts.
+
+The if–then rules lead to protective strategies: avoiding, clinging, controlling, attacking, withdrawing, or performing. Those strategies keep the person from ever testing the rules. A woman who believes "If I try to do things on my own, I will fail" never tries, so she never discovers that she could have managed. A man who believes "If I let anyone close, I'll be hurt" keeps everyone at a distance, so he never learns that some people can be trusted. The strategies work like safety behaviors (Chapter 5): they bring short-term relief and keep the false belief alive.
+
+This is why behavioral experiments are so important in treating personality disorders. The if–then rules must be tested in real life, in small, safe steps, so that the person can gather the evidence their strategies have always prevented.
+
+The profiles below summarize the layers of belief commonly found in each of the ten personality disorders. They are guides for Identify, not rigid categories; every client's beliefs must be discovered in their own words.
+
+### Paranoid personality disorder
+
+-   **About the self:** "I am vulnerable and easily wronged." "I must always be on guard."
+
+-   **About others and the world:** "People are deceptive and hostile." "Others are out to use or harm me."
+
+-   **If–then rules:** "If I trust people, they will take advantage of me." "If someone is friendly, they probably want something." "If I don't strike back, they will see me as weak."
+
+-   **How the beliefs keep themselves going:** Suspicion and coldness make others guarded in return, which seems to confirm that people cannot be trusted. Because the person never risks trust, they never discover that some people are trustworthy.
+
+### Schizoid personality disorder
+
+-   **About the self:** "I am self-sufficient." "I do best on my own."
+
+-   **About others and the world:** "Relationships are intrusive and unrewarding." "Other people want things from me."
+
+-   **If–then rules:** "If I get close to people, they will crowd or control me." "If I keep my distance, I will be comfortable and free."
+
+-   **How the beliefs keep themselves going:** Isolation prevents the person from experiencing relationships that are rewarding rather than intrusive, so the belief that relationships are not worth the trouble is never challenged.
+
+### Schizotypal personality disorder
+
+-   **About the self:** "I am different and don't fit in." "I sense things other people don't."
+
+-   **About others and the world:** "People are judging me." "Others can't be trusted."
+
+-   **If–then rules:** "If I sense something, it must be true or meaningful." "If people look at me, they are judging me." "If I go into social situations, I will be uncomfortable and rejected."
+
+-   **How the beliefs keep themselves going:** Withdrawal and unusual explanations are rarely checked against evidence or against other people's views, so they grow stronger. Schizotypal personality disorder also has substantial biological roots, and some clients need psychiatric care alongside counseling (Chapter 18).
+
+### Antisocial personality disorder
+
+-   **About the self:** "I am strong and must look out for myself." "The rules are for other people."
+
+-   **About others and the world:** "People are either weak targets or exploiters." "It's a dog-eat-dog world."
+
+-   **If–then rules:** "If I don't take advantage of others, they will take advantage of me." "If I can get away with it, it's acceptable." "If someone gets hurt, that's their problem."
+
+-   **How the beliefs keep themselves going:** Exploitation brings immediate rewards, while the consequences come later and are easily blamed on others. Relationships remain transactional, so the person never experiences the benefits of trust and reciprocity (see also Chapter 9).
+
+### Borderline personality disorder
+
+-   **About the self:** "I am bad and unlovable." "I am powerless." "I don't know who I really am."
+
+-   **About others and the world:** "People I need will abandon me." "People are either all good or all bad." "The world is dangerous."
+
+-   **If–then rules:** "If I am alone, I won't be able to bear it." "If someone disappoints me, it means they don't care." "If people see the real me, they will leave." "If I don't hold on tightly, I will be abandoned."
+
+-   **How the beliefs keep themselves going:** Testing, clinging, and sudden anger exhaust and push away the very people the person needs, which seems to confirm that people always leave (see Sections D and E, and Case 2).
+
+### Histrionic personality disorder
+
+-   **About the self:** "Unless I am noticed, I am nothing." "I need to impress people to be valued."
+
+-   **About others and the world:** "People are an audience." "Others should respond to me and admire me."
+
+-   **If–then rules:** "If I am not the center of attention, I don't matter." "If I express my feelings dramatically, people will take care of me." "If I go by my feelings, I will know what is right."
+
+-   **How the beliefs keep themselves going:** Drama and charm bring attention in the short run, but relationships stay shallow. The person never learns that they can be valued for who they are rather than for the impression they make.
+
+### Narcissistic personality disorder
+
+-   **About the self:** "I am special and superior." Underneath, often: "If I am not admired, I am worthless."
+
+-   **About others and the world:** "Others are inferior, admirers, or threats." "People should recognize my importance."
+
+-   **If–then rules:** "If others don't admire me, I am nothing." "If I am special, the usual rules don't apply to me." "If I admit a mistake, I will be humiliated."
+
+-   **How the beliefs keep themselves going:** The person surrounds himself with admirers, avoids honest feedback, and blames others for failures, so his inflated self-image is never seriously tested (see Case 4).
+
+### Avoidant personality disorder
+
+-   **About the self:** "I am inadequate and unlikeable." "I am socially inept."
+
+-   **About others and the world:** "People are critical and rejecting." "Others are better than I am."
+
+-   **If–then rules:** "If people get to know me, they will reject me." "If I avoid people, I will be safe." "If I feel uncomfortable, it means something is going wrong."
+
+-   **How the beliefs keep themselves going:** Avoidance prevents the person from ever discovering that people might accept them. The resulting loneliness then seems to confirm that they are unlikeable.
+
+### Dependent personality disorder
+
+-   **About the self:** "I am helpless and incompetent." "My own judgment can't be trusted; my decisions will lead to harm or failure." "I cannot survive on my own."
+
+-   **About others and the world:** "Other people (a spouse, parent, boss, or mentor) are stronger, wiser, and better able to manage life." "Ordinary challenges are too much for me to handle without someone's support."
+
+-   **If–then rules:** "If I am alone, I won't be able to cope." "If I disagree or assert my own wishes, I will lose the support of the people I need." "As long as I stay compliant and agreeable, someone capable will take care of me." "If I try to do things on my own, I will fail."
+
+-   **How the beliefs keep themselves going:** Because the person believes they cannot manage alone, they avoid independent action and defer decisions to others. Because they never try, or because helpers step in, they miss the evidence that they could manage, and the belief stays intact. In the same way, holding back disagreement to protect relationships prevents them from learning that healthy relationships can tolerate normal differences without abandonment (see Case 5).
+
+### Obsessive-compulsive personality disorder
+
+-   **About the self:** "I am responsible for keeping everything under control." "My worth depends on doing things perfectly."
+
+-   **About others and the world:** "Others are careless and irresponsible." "The world is full of mistakes waiting to happen."
+
+-   **If–then rules:** "If I don't control things, they will fall apart." "If I make a mistake, I am a failure." "If I let others do it, it won't be done right."
+
+-   **How the beliefs keep themselves going:** Perfectionism and control prevent the person from ever discovering that "good enough" is usually good enough. Others' frustration and withdrawal are then seen as further proof that they are irresponsible.
+
+## D. Borderline personality disorder: the marshmallow in a harsh world
 
 Borderline personality disorder deserves special attention because of its risks. Marsha Linehan, who developed dialectical behavior therapy (DBT), proposed a *biosocial* explanation: a child born with intense emotional sensitivity grows up in an environment that repeatedly dismisses, punishes, or ignores her emotions (Linehan, 1993). This is very close to the sensitivity model in Chapter 2: a highly sensitive child, a "marshmallow," raised in a harsh or invalidating environment without the protective coating that loving, consistent care provides.
 
 From that combination come the beliefs listed above, especially "I am unlovable" and "People I need will leave me." The result is the pattern described in Chapter 6 under fear of abandonment, at its most intense: desperate efforts to avoid abandonment, stormy relationships, sudden shifts between idealizing and devaluing others, impulsive behavior, and, too often, suicidal threats and self-harm. Fearing rejection, the person may reject first, or test others to see whether they will stay. The "Hotel Caper" (Case 2 in the Casebook) is a vivid example of a client testing her counselor.
 
-## D. Which personality disorders carry the most risk
+## E. Which personality disorders carry the most risk
 
 Some personality disorders carry particular risks for clients, for others, and for counselors.
 
--   **Borderline: suicide and self-harm.** Most suicide threats by people with borderline personality disorder are not carried out, but the risk is real and must never be dismissed. In a 24-year follow-up study, 5.9% of patients with borderline personality disorder died by suicide, compared with 1.4% of patients with other personality disorders (Temes et al., 2019), and estimates in the literature run as high as 10% (Paris, 2019). Counselors must take every threat seriously while responding in a consistent, planned way that does not reward threats with intense attention (see Section F).
+-   **Borderline: suicide and self-harm.** Most suicide threats by people with borderline personality disorder are not carried out, but the risk is real and must never be dismissed. In a 24-year follow-up study, 5.9% of patients with borderline personality disorder died by suicide, compared with 1.4% of patients with other personality disorders (Temes et al., 2019), and estimates in the literature run as high as 10% (Paris, 2019). Counselors must take every threat seriously while responding in a consistent, planned way that does not reward threats with intense attention (see Section G).
 
 -   **Antisocial: harm to others.** As described in Chapter 9, antisocial patterns carry a risk of violence and exploitation. They also carry an elevated risk of suicide, sometimes hidden within reckless, risk-taking behavior (Oldham, 2006).
 
@@ -1192,7 +1308,7 @@ Some personality disorders carry particular risks for clients, for others, and f
 
 -   **Paranoid, borderline, and narcissistic: risks for the counselor.** Clients who misinterpret others' motives, or who swing between idealizing and devaluing, are more likely to misread the counselor's actions, to file complaints, or to make accusations. Clear boundaries, careful documentation, and consultation protect both client and counselor.
 
-## E. How Identify, Challenge, and Replace must be adapted
+## F. How Identify, Challenge, and Replace must be adapted
 
 Personality disorders require patience. The beliefs are old, deeply rehearsed, and woven into the person's identity, so treatment is usually longer. The principle of time in equals time out (Chapter 15) applies here more than anywhere else.
 
@@ -1202,7 +1318,7 @@ Personality disorders require patience. The beliefs are old, deeply rehearsed, a
 
 **Replace.** Replacement means more than a new sentence. It means practicing the underdeveloped strategy: the avoidant client taking small social risks, the dependent client making decisions alone, the obsessive-compulsive client deliberately tolerating imperfection, the antisocial client practicing reciprocity, the borderline client learning to regulate emotions and tolerate distress. For borderline personality disorder in particular, DBT has strong research support and teaches exactly these skills (Linehan, 1993).
 
-## F. Protecting the client and the counselor
+## G. Protecting the client and the counselor
 
 -   **Agree on a crisis plan early.** With clients who threaten suicide, agree in advance on how between-session calls will be handled and exactly what you will do if a threat is made. A consistent response protects the client and avoids reinforcing threats.
 
@@ -1216,7 +1332,7 @@ Personality disorders require patience. The beliefs are old, deeply rehearsed, a
 
 -   **Care for yourself.** These clients can be exhausting. A counselor who is depleted cannot remain consistent.
 
-## G. Biblical truth for the beliefs behind personality disorders
+## H. Biblical truth for the beliefs behind personality disorders
 
 Scripture speaks directly to many of these beliefs. As always, verses are not a quick fix; they are part of the long work of Replace, used with understanding rather than as proof-texts (Chapter 12).
 
@@ -2132,7 +2248,7 @@ Her husband's comment, "She's always doing this kind of thing," tells us that th
 
 | Factor | In Diane's case |
 |---|---|
-| Predisposing | Likely emotional sensitivity combined with relationships that taught her people leave (Chapter 10, Section C) |
+| Predisposing | Likely emotional sensitivity combined with relationships that taught her people leave (Chapter 10, Section D) |
 | Precipitating | Hearing the diagnosis, experienced as rejection |
 | Perpetuating | A long history of threats that produced attention and reassurance; beliefs about abandonment |
 | Protective | A husband who was still present, and a counselor who did not abandon her |
