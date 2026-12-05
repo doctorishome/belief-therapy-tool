@@ -21,7 +21,7 @@ if ".order{" not in HEAD:
 foot_start = base.index('<div class="foot">')
 FOOT = base[foot_start:]
 # base ends the .wrap div right before the foot
-CAMPBELL = "https://doctorishome.github.io/belief-therapy-tool/counselors/theory/The-Campbell-Model-of-Psychopathology.pdf"
+CAMPBELL = "https://doctorishome.github.io/belief-therapy-tool/counselors/theory/A-Christian-Integrated-Model-of-Psychopathology.pdf"
 
 
 def page(title, eyebrow, h1, sub, back_href, back_text, body):
@@ -40,7 +40,7 @@ def design(survive, multiply, flourish):
     return ('<details class="design"><summary>Why God Built Us This Way</summary><div class="in">'
             '<p>God designed the body to help us survive and “be fruitful and multiply” (Gen. 1:28).</p>'
             f'<p><b>Survive:</b> {survive}</p><p><b>Multiply:</b> {multiply}</p><p><b>Flourish:</b> {flourish}</p>'
-            f'<p class="more"><a href="{CAMPBELL}" target="_blank" rel="noopener">Learn more in The Campbell Model of Psychopathology</a></p>'
+            f'<p class="more"><a href="{CAMPBELL}" target="_blank" rel="noopener">Learn more in A Christian Integrated Model of Psychopathology and Belief-Based Counseling</a></p>'
             '</div></details>')
 
 
@@ -102,7 +102,7 @@ hub_body = f'''<div class="intro"><h2>The Body’s Alarm System</h2>
 <li><b>Correct the thinking.</b> Identify, challenge, and replace the <a href="cognitive-errors.html">Ten Cognitive Errors</a>.</li>
 <li><b>Replace the false beliefs.</b> Identify, challenge, and replace the false beliefs with the truth of Scripture.</li>
 </ol>
-{FURTHER}<div class="note"><p>Dr. Campbell’s full model, showing how the nervous system, the thinking brain, learning, and reinforcement fit together to explain most mental disorders, is in <a href="{CAMPBELL}" target="_blank" rel="noopener">The Campbell Model of Psychopathology</a>.</p></div>
+{FURTHER}<div class="note"><p>Dr. Campbell’s full model, showing how the nervous system, the thinking brain, learning, and reinforcement fit together to explain most mental disorders, is in <a href="{CAMPBELL}" target="_blank" rel="noopener">A Christian Integrated Model of Psychopathology and Belief-Based Counseling</a>.</p></div>
 '''
 (M / HUB).write_text(page("The Nervous System | Belief Counseling", "Belief Counseling for Counselors",
                           "The Nervous System", "How the body’s alarm shapes thinking, beliefs, and distress.",

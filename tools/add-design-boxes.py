@@ -3,7 +3,7 @@ click-to-open 'Why God Built Us This Way' box (Survive / Multiply / Flourish).
 Safe to re-run: it replaces an existing box too."""
 import re, glob, os
 P = os.path.join(os.path.dirname(__file__), '..', 'members') + '/'
-CM = 'https://doctorishome.github.io/belief-therapy-tool/counselors/theory/The-Campbell-Model-of-Psychopathology.pdf'
+CM = 'https://doctorishome.github.io/belief-therapy-tool/counselors/theory/A-Christian-Integrated-Model-of-Psychopathology.pdf'
 
 D = {
  1: ("God made the brain to sort the world quickly into safe or dangerous, run or stay. In a moment of danger there was no time for shades of gray.",
@@ -51,7 +51,7 @@ def box(i):
             '<p>God designed the brain to help us survive and “be fruitful and multiply” (Gen. 1:28). '
             'This error is that good design misfiring in modern life.</p>'
             f'<p><b>Survive:</b> {s}</p><p><b>Multiply:</b> {m}</p><p><b>Flourish:</b> {f}</p>'
-            f'<p class="more"><a href="{CM}" target="_blank" rel="noopener">Learn more in The Campbell Model of Psychopathology</a></p>'
+            f'<p class="more"><a href="{CM}" target="_blank" rel="noopener">Learn more in A Christian Integrated Model of Psychopathology and Belief-Based Counseling</a></p>'
             '</div></details>')
 
 for path in sorted(glob.glob(P + 'cognitive-error-[0-9][0-9]-*.html')):
