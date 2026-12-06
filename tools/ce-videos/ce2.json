@@ -1,0 +1,110 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 2",
+  "title": "Catastrophizing",
+  "sub": "Expecting the Worst"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*What if · disaster · terrible · ruined · I couldn’t stand it",
+   "“If I lose this job, my life will be over.”",
+   "“If my spouse is upset, our marriage is going to fail.”",
+   "“If I make a mistake, everyone will think I’m incompetent.”"
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "navy",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 50,
+  "lines": [
+   "Imagining the worst switches on the body’s alarm.",
+   "The pounding heart seems to prove the danger is real.",
+   "*When the alarm is on, this error grows louder."
+  ]
+ },
+ {
+  "name": "beliefs",
+  "kind": "cream",
+  "head": "HOW IT CREATES FALSE BELIEFS",
+  "size": 48,
+  "lines": [
+   "“My chest feels tight” → “I’m having a heart attack.”",
+   "“My son is late” → “Something terrible has happened.”",
+   "“It could go wrong” → “The world is not safe.”",
+   "*A possibility is treated as a certainty."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "navy",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 48,
+  "lines": [
+   "Then: a rustle in the grass meant a predator. Assuming the worst saved lives.",
+   "Now: the same alarm fires over an email, a test result, or an unanswered call.",
+   "*What once saved us now steals our peace."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 52,
+  "lines": [
+   "What exactly are you predicting will happen?",
+   "How likely is the worst outcome, really?",
+   "If it did happen, what could you do?",
+   "Have you handled hard things before?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 60,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Therefore do not worry about tomorrow, for tomorrow will worry about itself. Today has enough trouble of its own.”",
+   "*Matthew 6:34"
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "navy",
+  "head": "REPLACE IT",
+  "size": 52,
+  "lines": [
+   "“If I lose this job, my life will be over.”",
+   "*becomes",
+   "“Losing this job would be hard, but I have handled hard things before, and God will provide.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "cream",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 50,
+  "lines": [
+   "Write the worst-case scenario.",
+   "Write the most likely scenario.",
+   "Write how you could cope.",
+   "Bring your attention back to today."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]

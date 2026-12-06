@@ -15,7 +15,7 @@ function hgt(c,s,f,maxw=1500,lh=1.3){c.font=f;const sz=parseInt(f.match(/(\d+)px
 function draw(s){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const dark=['title','navy','end'].includes(s.kind);
  if(dark){const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#12284c');g.addColorStop(1,'#1d3a6b');c.fillStyle=g;}else c.fillStyle=CREAM;c.fillRect(0,0,W,H);
  c.strokeStyle=GOLD;c.lineWidth=3;c.strokeRect(37.5,37.5,W-75,H-75);
- const main=dark?WHITE:INK;const foot=s.foot||'BELIEF COUNSELING · THE TEN COGNITIVE ERRORS';
+ const main=dark?WHITE:INK;const foot=s.foot||'BELIEF COUNSELING · THE TWELVE COGNITIVE ERRORS';
  if(s.kind==='title'||s.kind==='end'){let y=380;ctext(c,y,s.eyebrow,font('r',34),GOLD,8);y+=80;y=block(c,y,s.title,font('b',92),WHITE);y+=30;c.strokeStyle=GOLD;c.lineWidth=4;c.beginPath();c.moveTo(W/2-90,y);c.lineTo(W/2+90,y);c.stroke();y+=50;if(s.sub)block(c,y,s.sub,font('i',44),'#e1e6f0');}
  else{const fs=s.size||54;const f=font(s.italic?'i':'r',fs);let tot=90;for(const l of s.lines)tot+=hgt(c,l.replace(/^\*/,''),f)+26;let y=(H-tot)/2-20;
   if(s.head)ctext(c,y,s.head,font('b',36),dark?GOLD:NAVY,8);y+=90;

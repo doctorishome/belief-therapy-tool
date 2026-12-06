@@ -50,7 +50,7 @@ def block(d, y, s, font, fill, maxw=1500, lh=1.3):
         ctext(d, y, line, font, fill); y += int(font.size * lh)
     return y
 
-def footer(d, dark, text='BELIEF COUNSELING · THE TEN COGNITIVE ERRORS'):
+def footer(d, dark, text='BELIEF COUNSELING · THE TWELVE COGNITIVE ERRORS'):
     ctext(d, H - 100, text, F('r', 26), GOLD, spacing=5)
 
 def height(d, s, font, maxw=1500, lh=1.3):
@@ -78,7 +78,7 @@ def slide(kind, data, path):
             col = main
             if l.startswith('*'): l = l[1:]; col = GOLD
             y = block(d, y, l, F('b', fs) if col == GOLD else f, col) + 26
-        footer(d, dark, data.get('foot', 'BELIEF COUNSELING · THE TEN COGNITIVE ERRORS'))
+        footer(d, dark, data.get('foot', 'BELIEF COUNSELING · THE TWELVE COGNITIVE ERRORS'))
     im.save(path, quality=90)
 
 if __name__ == '__main__':
