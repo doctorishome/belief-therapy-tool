@@ -2,6 +2,7 @@
 Usage: python3 add_media.py N WIX_VIDEO_ID   (re-runnable)"""
 import sys, os, re, glob
 n, vid = int(sys.argv[1]), sys.argv[2]
+no_session = '--no-session' in sys.argv
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 path = glob.glob(os.path.join(root, f'members/cognitive-error-{n:02d}-*.html'))[0]
 h = open(path, encoding='utf-8').read()
@@ -27,8 +28,9 @@ HEAR = (f'<div class="hear"><b>&#127911; Hear This Error in Action</b><br>A shor
 h = re.sub(r'<style id="cevid">.*?</style>', '', h, flags=re.S)
 h = h.replace('</head>', CSS + '</head>', 1)
 h = re.sub(r'<div class="cevid" id="cevid">.*?</div></div>', '', h, flags=re.S)
-h = re.sub(r'(<div class="back"><a href="cognitive-errors.html">&larr; The Ten Cognitive Errors</a></div>)', r'\1' + VIDEO.replace('\\', '\\\\'), h, count=1)
-h = re.sub(r'<div class="hear">.*?</div>', HEAR, h, count=1, flags=re.S)
+h = re.sub(r'(<div class="back"><a href="cognitive-errors.html">&larr; The (?:Ten|Twelve) Cognitive Errors</a></div>)', r'\1' + VIDEO.replace('\\', '\\\\'), h, count=1)
+if not no_session:
+    h = re.sub(r'<div class="hear">.*?</div>', HEAR, h, count=1, flags=re.S)
 h = re.sub(r'<script id="cevid-js">.*?</script>', '', h, flags=re.S)
 h = h.replace('</body>', JS + '</body>', 1)
 open(path, 'w', encoding='utf-8').write(h)
