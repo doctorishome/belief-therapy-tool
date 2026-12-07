@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear This Error in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../../members/cognitive-error-02-catastrophizing.html">&larr; Back to Catastrophizing</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear This Error in Action</h1>
+<p class="sub">Cognitive Error 2: Catastrophizing &middot; about 3 minutes</p>
+<div class="note">A dramatized session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="marisol.jpg" class="on" data-k="main" alt="A Hispanic man counselor listens as Marisol, a worried restaurant manager, sits holding her phone in the counseling office">
+<div class="cap" id="cap">Cognitive Error 2: Catastrophizing</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="201" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>Words that predict disaster: I know it, gone, nobody will hire me.</li>
+<li>Separating what is known from what is imagined.</li>
+<li>Possible versus likely: other reasons for the meeting.</li>
+<li>Planning for the worst case and remembering past coping.</li>
+<li>Scripture on tomorrow’s worries (Matthew 6:33–34).</li>
+<li>The three-column assignment: worst, most likely, how I could cope.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Cognitive Error 2: Catastrophizing. Catastrophizing expects the worst possible outcome and treats it as likely, or even certain. It switches on the body’s alarm system and fuels anxiety and avoidance. In this scene, Marisol, a forty-one-year-old restaurant manager and mother of three, comes in because she hasn’t slept well in two weeks.</p>
+<p class="cou"><b>Counselor:</b> Marisol, what’s been keeping you up at night?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[tense]</i> The owner of the restaurant called a meeting for next Friday. He never calls meetings. He’s going to sell the place, I know it. I’ll lose my job. At my age, nobody’s going to hire me. We’ll lose the house. My kids will have to change schools. Everything we’ve worked for is gone.</p>
+<p class="cou"><b>Counselor:</b> That’s a lot to carry, lying awake at night.</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[exhales]</i> ... My chest gets tight just talking about it.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[thoughtful]</i> Let’s pause. A meeting has been scheduled. That is all Marisol actually knows. In her mind, it has already become a lost job, a lost house, and a family uprooted. What would help her most right now? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> Marisol, let’s slow this down. What exactly do you know about the meeting?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[pause]</i> ... Just that it’s next Friday. For all the managers.</p>
+<p class="cou"><b>Counselor:</b> Has the owner said anything about selling?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[reluctant]</i> ... No. I’m guessing.</p>
+<p class="cou"><b>Counselor:</b> So, let’s separate a few things. What’s happening now, what might happen, and what is likely to happen. Are you treating a possibility as though it were a certainty?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[slowly]</i> ... Yes. I guess I’ve got it all decided already.</p>
+<p class="cou"><b>Counselor:</b> What other reasons might an owner call a managers’ meeting?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[thinking]</i> ... A new menu. Holiday schedules. He talked about remodeling last spring.</p>
+<p class="cou"><b>Counselor:</b> And if the worst did happen, and you lost this job, what could you do?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[pause]</i> ... I’ve run a kitchen for fifteen years. My cousin has been after me to come work at her catering business. I’d find something.</p>
+<p class="cou"><b>Counselor:</b> Have you handled hard situations before?</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[steadier]</i> ... When the pandemic hit, we almost closed. I got us through it.</p>
+<p class="nar"><b>Narrator:</b> Notice the counselor did not tell Marisol that everything would be fine. He separated possibility from probability, looked at other explanations, and reminded Marisol of her resources and past coping. The goal is not to deny real risk, but to weigh it in proportion.</p>
+<p class="cou"><b>Counselor:</b> Jesus spoke to this in Matthew 6. “But seek first the kingdom of God and His righteousness, and all these things will be added unto you. Therefore do not worry about tomorrow, for tomorrow will worry about itself. Today has enough trouble of its own.”</p>
+<p class="lin"><b>Marisol:</b> <i class="dir">[thoughtful]</i> ... I’ve been living next Friday every night this week.</p>
+<p class="cou"><b>Counselor:</b> Here’s an assignment. Make three columns. In the first, write your worst-case scenario. In the second, the most likely scenario. In the third, how you could cope. And when your mind races ahead at night, gently bring it back to today.</p>
+<p class="nar"><b>Narrator:</b> Let’s review. The counselor helped Marisol name exactly what she was predicting, examine the evidence, and consider other outcomes. He separated what is happening from what might happen, and reminded Marisol of her ability to cope. Scripture invited Marisol to seek God first and leave tomorrow’s troubles to tomorrow.</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[["part0.mp3", 0.0], ["part1.mp3", 90.044], ["part2.mp3", 180.088]],TOTAL=201.98;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>

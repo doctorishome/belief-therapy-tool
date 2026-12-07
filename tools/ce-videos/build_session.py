@@ -33,8 +33,8 @@ total = round(off, 2)
 L = json.load(open(scr))
 def fmt(t):
     t = html.escape(t, quote=False)
-    t = re.sub(r'\[([^\]]+)\]', r'<i class="dir">[\1]</i>', t)
     t = re.sub(r'"([^"]*)"', '“\\1”', t).replace("'", '’')
+    t = re.sub(r'\[([^\]]+)\]', r'<i class="dir">[\1]</i>', t)
     return t
 cls = {'N': ('nar', 'Narrator'), 'C': ('cou', 'Counselor'), 'P': ('lin', client)}
 body = '\n'.join(f'<p class="{cls[s][0]}"><b>{cls[s][1]}:</b> {fmt(t)}</p>' for s, t in L)
