@@ -1,0 +1,122 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 3",
+  "title": "Overgeneralization",
+  "sub": "From One to All"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*Here we go again · every time · this always happens · people like that",
+   "“One interview went badly. I’ll never get a job.”",
+   "“My first marriage failed. Relationships don’t work.”",
+   "“One friend betrayed me. People can’t be trusted.”"
+  ]
+ },
+ {
+  "name": "different",
+  "kind": "navy",
+  "head": "NOT THE SAME AS ALL-OR-NONE",
+  "size": 44,
+  "lines": [
+   "All-or-none sees one thing in only two extremes: “I’m a total failure.”",
+   "Overgeneralization stretches one event to every time and every person: “This always happens to me.”",
+   "Prejudice uses both: all-or-none draws the line; overgeneralization fills it with a rule.",
+   "*All-or-none splits. Overgeneralization stretches."
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "navy",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 50,
+  "lines": [
+   "A painful event switches on the body’s alarm.",
+   "Afterward, the brain sounds the alarm for anything that looks similar.",
+   "*When the alarm is on, this error grows louder."
+  ]
+ },
+ {
+  "name": "beliefs",
+  "kind": "cream",
+  "head": "HOW IT CREATES FALSE BELIEFS",
+  "size": 48,
+  "lines": [
+   "“He left me” → “Men always leave.”",
+   "“That church hurt me” → “Christians can’t be trusted.”",
+   "“One boss criticized me” → “Every boss will be against me.”",
+   "*A sample of one becomes a rule for all."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "navy",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 48,
+  "lines": [
+   "Then: one poisonous berry or one snakebite was enough to learn from for life.",
+   "Now: one breakup, one rejection, or one harsh word becomes a rule about everyone.",
+   "*What once saved us now shrinks our world."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 52,
+  "lines": [
+   "How many times has this actually happened?",
+   "Does this one experience represent every person or situation?",
+   "What exceptions can you find?",
+   "How could you say it without generalizing?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 58,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Nevertheless, I have reserved seven thousand in Israel—all whose knees have not bowed to Baal and whose mouths have not kissed him.”",
+   "*1 Kings 19:18"
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "navy",
+  "head": "REPLACE IT",
+  "size": 52,
+  "lines": [
+   "“Relationships don’t work. People always leave.”",
+   "*becomes",
+   "“This relationship ended, and it hurts. Many people in my life have stayed.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "cream",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 50,
+  "lines": [
+   "Catch the stretch: every time, always, people like that.",
+   "Count how many times it has really happened.",
+   "Write at least three exceptions.",
+   "Write a more limited, accurate statement."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]
