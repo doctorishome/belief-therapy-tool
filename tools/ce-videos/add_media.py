@@ -1,5 +1,5 @@
 """Put the training video (Wix-hosted) and the 'Hear This Error in Action' link on cognitive error page N.
-Usage: python3 add_media.py N WIX_VIDEO_ID   (re-runnable)"""
+Usage: python3 add_media.py N WIX_VIDEO_ID   (re-runnable; use none for WIX_VIDEO_ID when the video isn't made yet)"""
 import sys, os, re, glob
 n, vid = int(sys.argv[1]), sys.argv[2]
 no_session = '--no-session' in sys.argv
@@ -34,7 +34,8 @@ HEAR = (f'<div class="hear"><div class="hrow">{PIC}<div class="htxt"><b>&#127911
 h = re.sub(r'<style id="cevid">.*?</style>', '', h, flags=re.S)
 h = h.replace('</head>', CSS + '</head>', 1)
 h = re.sub(r'<div class="cevid" id="cevid">.*?</div></div>', '', h, flags=re.S)
-h = re.sub(r'(<div class="back"><a href="cognitive-errors.html">&larr; The (?:Ten|Twelve) Cognitive Errors</a></div>)', r'\1' + VIDEO.replace('\\', '\\\\'), h, count=1)
+if vid != 'none':  # 'none' = no video yet; add only the session box
+    h = re.sub(r'(<div class="back"><a href="cognitive-errors.html">&larr; The (?:Ten|Twelve) Cognitive Errors</a></div>)', r'\1' + VIDEO.replace('\\', '\\\\'), h, count=1)
 if not no_session:
     h = re.sub(r'<div class="hear">.*?(?=\n?<div class="nextprev">)', HEAR, h, count=1, flags=re.S)
 h = re.sub(r'<script id="cevid-js">.*?</script>', '', h, flags=re.S)
