@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Breathing Flower | The Nervous System</title><style>
+:root{--navy:#12284c;--navy2:#1d3a6b;--gold:#c9a227;--cream:#faf6ec;--ink:#1f2a3a;--mut:#5b6678;--line:#e3dcc6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:3px solid var(--gold);padding:22px 8px 14px;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:0;letter-spacing:-0.05em}
+.brand{color:#fff;font-weight:bold;font-size:clamp(18px,0.4vw + 14px,22px);margin:0 6px 0 0;letter-spacing:0;flex:0 0 auto;line-height:1.05}
+.brand small{display:block;color:var(--gold);font-weight:normal;font-size:.72em;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
+.nav .sep{flex:0 0 4px;width:4px;height:4px;margin:0 3px;border-radius:50%;background:#c9a227}.nav a.lf{font-size:clamp(17px,0.4vw + 13px,20px);line-height:1}.nav a{color:#e9edf5;text-decoration:none;font-size:clamp(17px,0.4vw + 13px,20px);line-height:1;padding:0;border-bottom:2px solid transparent;white-space:nowrap}
+@media(max-width:4000px){.nav{flex-wrap:wrap;justify-content:center;gap:10px 6px}.nav .brand{flex:1 0 100%;text-align:center;margin:0 0 2px}}/*.nav.wrapfix*/
+.nav a:hover,.nav a.on{color:#fff;border-color:var(--gold)}
+.nav a.on{color:var(--gold);font-weight:bold;border-bottom-width:3px}
+.nav a.pub{color:var(--gold);font-size:clamp(17px,0.4vw + 13px,20px);border:1px solid var(--gold);border-radius:20px;padding:1px 6px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:44px 22px 38px;text-align:center}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.7rem);margin:0 0 8px;line-height:1.2}
+.hero p{max-width:720px;margin:0 auto;font-size:1.1rem;color:#dfe6f2}
+.hero .eyebrow{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+.wrap{max-width:900px;margin:0 auto;padding:26px 20px 20px}
+h2{color:var(--navy);font-size:1.5rem;margin:34px 0 6px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+h3.group{color:var(--navy);font-size:1.02rem;letter-spacing:1px;text-transform:uppercase;margin:24px 0 8px}
+p.lead{color:var(--mut);margin:6px 0 12px}
+.item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0}
+.item h4{margin:0;color:var(--navy);font-size:1.08rem}
+.item p{margin:2px 0 0;color:var(--mut);font-size:.96rem}
+.item.pic{display:flex;gap:18px;align-items:center}
+.item.pic .ph{flex:0 0 240px;line-height:0}
+.item.pic img{width:240px;height:135px;object-fit:cover;border-radius:6px;display:block}
+@media(max-width:620px){.item.pic{flex-direction:column;align-items:flex-start}.item.pic .ph,.item.pic img{width:100%;height:auto}}
+.item .links{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.item .links a{font:bold .85rem Arial,Helvetica,sans-serif;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:20px;padding:4px 13px}
+.item .links a:first-child{background:var(--navy);color:#fff}
+.item .links a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.item.soon{border-left-color:var(--line);background:#fffdf7}
+.chip{display:inline-block;font:bold .68rem Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.vid{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.vid video{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:6px;background:#000}
+.vid h4{margin:0 0 8px;color:var(--navy);font-size:1.02rem}.vid .vl{max-width:640px;margin:0 auto;text-align:center;background:var(--cream);border:1px dashed #b9b2a0;border-radius:6px;padding:22px}.vid .vl span{font-size:1.5rem;display:block}.vid .vl b{color:var(--navy)}.vid .vl p{color:var(--mut);margin:6px 0 12px}.vid .vl .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;text-decoration:none;padding:10px 24px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+a.card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:16px 18px;box-shadow:0 2px 6px rgba(18,40,76,.06)}
+a.card:hover{box-shadow:0 6px 16px rgba(18,40,76,.16)}
+a.card h3{margin:0 0 4px;color:var(--navy);font-size:1.15rem}
+a.card p{margin:0;color:var(--mut);font-size:.96rem}
+a.card.cc{background:var(--navy);border-color:var(--gold)}
+a.card.cc h3{color:var(--gold)}a.card.cc p{color:#dfe6f2}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:6px 0 4px}
+.start a{display:block;text-decoration:none;background:var(--navy);border-left:5px solid var(--gold);border-radius:0 8px 8px 0;padding:13px 18px}
+.start a b{display:block;color:var(--gold);font-size:1.1rem}.start a span{color:#dfe6f2;font-size:.95rem}
+.start a:hover{background:var(--navy2)}
+.lock{background:#fff;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin:14px 0;color:var(--navy);font-weight:bold}
+.foot{margin:40px 0 0;padding:20px;text-align:center;color:#c8d1e0;background:var(--navy);font-size:.85rem}
+.foot a{color:var(--gold)}
+
+@media(max-width:560px){.nav{padding:8px 10px 2px;gap:2px 6px}.nav a{font-size:.95rem}}
+.btn.soon{opacity:.75;cursor:default;pointer-events:none}
+.intro p{margin:0 0 12px}
+.icr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 8px}
+.icr div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:14px 16px}
+.icr b{display:block;color:var(--navy);font-size:1.08rem;margin-bottom:4px}.icr span{color:var(--mut);font-size:.95rem}
+a.card .n{display:inline-block;background:var(--navy);color:var(--gold);font:bold .8rem Arial,Helvetica,sans-serif;border-radius:12px;padding:2px 9px;margin-bottom:8px}
+a.card q{display:block;margin-top:8px;color:var(--navy);font-style:italic;font-size:.94rem}
+a.card .go{display:block;margin-top:10px;font:bold .82rem Arial,Helvetica,sans-serif;color:var(--navy)}
+.note{background:#fff;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin:26px 0 6px;color:var(--ink)}
+.back{margin:0 0 6px}.back a{font:bold .9rem Arial,Helvetica,sans-serif;color:var(--navy);text-decoration:none}
+.step{display:inline-block;font:bold .72rem Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--navy);background:var(--gold);border-radius:12px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.sec{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin:12px 0}
+.sec h3{margin:0 0 6px;color:var(--navy);font-size:1.1rem}.sec h4{margin:12px 0 4px;color:var(--navy)}
+blockquote{margin:10px 0;padding:10px 16px;background:var(--cream);border-left:4px solid var(--navy);border-radius:0 6px 6px 0}
+blockquote p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.hear{background:var(--navy);color:#dfe6f2;border-radius:8px;padding:14px 18px;margin:16px 0}.hear b{color:var(--gold)}
+.nextprev{display:flex;justify-content:space-between;gap:10px;margin:22px 0 0;flex-wrap:wrap}.nextprev a{font:bold .88rem Arial,Helvetica,sans-serif;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:20px;padding:5px 14px}
+.more{background:#fff;border:1px solid var(--gold);border-radius:8px;margin:22px 0 6px;padding:0}.more summary{cursor:pointer;padding:12px 18px;font-weight:bold;color:var(--navy);list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::before{content:"\25B8  ";color:var(--gold)}.more[open] summary::before{content:"\25BE  "}.more .in{padding:0 18px 14px}.more dt{font-weight:bold;color:var(--navy);margin-top:8px}.more dd{margin:2px 0 0 0}.more q{font-style:italic}
+.design{background:#faf6ec;border:1.5px solid var(--gold);border-radius:8px;margin:12px 0 4px;padding:0}.design summary{cursor:pointer;padding:10px 14px;font-weight:bold;color:var(--navy);list-style:none}.design summary::-webkit-details-marker{display:none}.design summary::before{content:"\25B8  ";color:var(--gold)}.design[open] summary::before{content:"\25BE  "}.design .in{padding:0 16px 12px}.design p{margin:6px 0}.design b{color:var(--navy)}.design .more{font-size:.92em}
+.order{counter-reset:o;list-style:none;padding:0;margin:12px 0}.order li{counter-increment:o;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 14px 10px 48px;margin:8px 0;position:relative}.order li::before{content:counter(o);position:absolute;left:12px;top:9px;background:var(--navy);color:var(--gold);font:bold .85rem Arial,Helvetica,sans-serif;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.hero{position:relative}.hero .hback{position:absolute;left:22px;top:16px;font:bold .85rem Arial,Helvetica,sans-serif;color:#e9edf5;text-decoration:none;border:1px solid var(--gold);border-radius:20px;padding:3px 12px}.hero .hback:hover{background:rgba(201,162,39,.18)}.wrap{padding-top:14px}@media(max-width:600px){.hero .hback{position:static;display:inline-block;margin-bottom:14px}}.nspic{max-width:640px;margin:0 auto 18px;background:#fff;border:1px solid #e2d8bd;border-radius:10px;overflow:hidden}.nspic img{display:block;width:100%;height:auto}.nspic figcaption{font:bold .95rem Arial,Helvetica,sans-serif;color:var(--navy);text-align:center;padding:8px 6px}</style><style>
+.bf{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px 20px;margin:6px auto 18px;max-width:640px;text-align:center;box-shadow:0 2px 8px rgba(18,40,76,.06)}
+#flower{width:min(340px,82vw);height:auto;display:block;margin:0 auto}
+.cue{font-size:1.7rem;font-weight:bold;color:var(--navy);min-height:2.4rem;margin:4px 0 0}
+.count{font:bold 1.1rem Arial,Helvetica,sans-serif;color:var(--mut);min-height:1.5rem}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:14px 0 10px;font:1rem Arial,Helvetica,sans-serif;color:var(--navy)}
+.ctl label{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:bold;font-size:.9rem}
+.ctl .st{display:flex;align-items:center;gap:6px}
+.ctl button.pm{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:bold 1.2rem Arial;cursor:pointer}
+.ctl output{min-width:48px;font:bold 1.15rem Arial;color:var(--navy)}
+.ctl select{font:1rem Arial;padding:6px 8px;border:1.5px solid var(--navy);border-radius:8px;color:var(--navy);background:#fff}
+.go{display:inline-block;background:var(--gold);color:var(--navy);font:bold 1.1rem Arial,Helvetica,sans-serif;border:0;border-radius:30px;padding:12px 34px;cursor:pointer;margin:6px 6px 0}
+.go.alt{background:#fff;border:1.5px solid var(--navy)}
+.snd{font:.92rem Arial;color:var(--mut);margin-top:10px}
+.left{font:.95rem Arial;color:var(--mut);margin-top:8px;min-height:1.3rem}
+</style></head><body><div class="nav"><div class="brand">Belief Counseling<small>Counselors’ Room</small></div><a href="index.html">Welcome</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/false-belief-finder" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>False Beliefs</a><i class="sep" aria-hidden="true"></i><a href="belief-counseling.html">Belief Counseling</a><i class="sep" aria-hidden="true"></i><a href="theory.html">Theory</a><i class="sep" aria-hidden="true"></i><a class="on" href="process.html">Process</a><i class="sep" aria-hidden="true"></i><a href="../counselors/guidelines.html">Guidelines</a><i class="sep" aria-hidden="true"></i><a href="assessment.html">Assessment</a><i class="sep" aria-hidden="true"></i><a href="disorders.html">Disorders</a><i class="sep" aria-hidden="true"></i><a href="tips.html">Tips</a><i class="sep" aria-hidden="true"></i><a href="library.html">Library</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/counselor-scriptures" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Scriptures</a><i class="sep" aria-hidden="true"></i><a class="pub" target="_blank" rel="noopener" href="https://www.beliefcounselor.com">Public Site ↗</a></div><script>/* Inside the Wix Counselors’ Room, ask the Wix page to open these menu links. The address still works if this file is opened on its own. */(function(){if(!window.parent||window.parent===window)return;var root=document.querySelector(".nav");if(!root)return;root.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a||!root.contains(a))return;var href=a.getAttribute("href")||"";if(href.indexOf("https://www.beliefcounselor.com")!==0)return;var u;try{u=new URL(href);}catch(err){return;}e.preventDefault();window.parent.postMessage({type:"navigate",path:(u.pathname||"/")+u.search+u.hash},"*");});})();</script><div class="hero"><a class="hback" href="nervous-system-back-in-balance.html">&larr; Back in Balance</a><div class="eyebrow">The Nervous System · A Tool for Clients</div><h1>The Breathing Flower</h1><p>Breathe in as the flower opens. Breathe out as it closes.</p></div><div class="wrap">
+<div class="bf">
+<svg id="flower" viewBox="-160 -160 320 320" aria-label="A flower that opens as you breathe in and closes as you breathe out" role="img">
+<defs><radialGradient id="pg" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#f7e2a0"/><stop offset=".55" stop-color="#e8b84a"/><stop offset="1" stop-color="#c9a227"/></radialGradient>
+<radialGradient id="pg2" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#dfe8f6"/><stop offset=".6" stop-color="#9fb6d9"/><stop offset="1" stop-color="#5f7fb0"/></radialGradient>
+<radialGradient id="cg"><stop offset="0" stop-color="#2b4a80"/><stop offset="1" stop-color="#12284c"/></radialGradient></defs>
+<circle id="halo" r="150" fill="#c9a227" opacity=".08"/>
+<g id="back"></g><g id="front"></g>
+<circle id="ctr" r="26" fill="url(#cg)"/>
+</svg>
+<div class="cue" id="cue">Ready when you are</div>
+<div class="count" id="count">&nbsp;</div>
+<div class="ctl">
+<label>Breathe in (seconds)<span class="st"><button class="pm" data-k="in" data-d="-1" aria-label="Shorter breath in">&minus;</button><output id="o-in">4</output><button class="pm" data-k="in" data-d="1" aria-label="Longer breath in">+</button></span></label>
+<label>Breathe out (seconds)<span class="st"><button class="pm" data-k="out" data-d="-1" aria-label="Shorter breath out">&minus;</button><output id="o-out">6</output><button class="pm" data-k="out" data-d="1" aria-label="Longer breath out">+</button></span></label>
+<label>How long<select id="mins"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select></label>
+</div>
+<button class="go" id="go">Start</button><button class="go alt" id="stop" hidden>Stop</button>
+<div class="left" id="left"></div>
+<div class="snd"><label><input type="checkbox" id="snd"> Soft tone when it is time to breathe in and out</label></div>
+</div>
+
+<div class="sec"><h3>How to Use It</h3><ol>
+<li><b>Sit comfortably</b> with your feet flat on the floor. Keep your eyes open and on the flower.</li>
+<li><b>Breathe in slowly through your nose</b> as the flower opens. Let your stomach rise, not your shoulders.</li>
+<li><b>Breathe out slowly through your mouth</b> as the flower closes, as if blowing gently through a straw.</li>
+<li><b>Start where it feels easy.</b> Four seconds in and six seconds out is a good beginning. A longer breath out than in helps switch the alarm off.</li>
+<li><b>Lengthen it over the days.</b> As it gets easier, add a second at a time. Many people settle near five or six seconds in and six to eight seconds out.</li>
+<li><b>Practice when calm</b>, twice a day, so the skill is ready when anxiety comes.</li>
+</ol><p>If you feel light-headed, breathe more gently and take shorter breaths. Slow breathing should feel easy, not forced.</p></div>
+
+<div class="sec"><h3>For Counselors</h3><p>Slow breathing is one of the quickest ways to switch off the alarm and bring a client back into balance, so that the thinking brain is available for counseling. Practice it with the client in session first, then send the link home as an assignment.</p><p>Keep the client's eyes open. With clients who have suffered severe trauma, avoid eyes-closed exercises and guided imagery, which can trigger flashbacks. The flower gives the eyes something calm to rest on.</p></div>
+
+<div class="nextprev"><a href="nervous-system-back-in-balance.html">&larr; Back in Balance</a><a href="nervous-system.html">The Nervous System &rarr;</a></div></div>
+<div class="foot">Educational training for counselors. Never enter real client names or details. · © Brian Campbell, Ph.D. · <a href="https://www.beliefcounselor.com/help" target="_top">Help &amp; Support</a></div><script>/* When moving between pages inside the Wix page, show the new page from its top. */(function(){try{if(window.top!==window&&document.referrer&&new URL(document.referrer).host===location.host){var t=document.body.firstElementChild||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script><script>(function(){
+var N=8,back=document.getElementById('back'),front=document.getElementById('front'),ns='http://www.w3.org/2000/svg',petals=[];
+function mk(g,fill,rot,len,w){var p=document.createElementNS(ns,'path');p.setAttribute('fill',fill);p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','2');g.appendChild(p);return {el:p,rot:rot,len:len,w:w};}
+for(var i=0;i<N;i++){petals.push(mk(back,'url(#pg2)',i*45+22.5,118,40));}
+for(var i=0;i<N;i++){petals.push(mk(front,'url(#pg)',i*45,128,46));}
+var halo=document.getElementById('halo');
+function draw(o){ // o: 0 closed .. 1 open
+ petals.forEach(function(p){var spread=0.30+0.70*o, L=p.len*(0.55+0.45*o), W=p.w*(0.45+0.55*o);
+  var rot=p.rot*spread + (1-spread)*0; var d='M0,0 C'+(W)+','+(-L*0.35)+' '+(W*0.7)+','+(-L*0.9)+' 0,'+(-L)+' C'+(-W*0.7)+','+(-L*0.9)+' '+(-W)+','+(-L*0.35)+' 0,0Z';
+  p.el.setAttribute('d',d);p.el.setAttribute('transform','rotate('+rot+')');});
+ halo.setAttribute('r',90+60*o);halo.setAttribute('opacity',(.05+.12*o).toFixed(3));}
+draw(0);
+var v={in:4,out:6};try{var sv=JSON.parse(localStorage.getItem('bflower')||'null');if(sv){v.in=sv.in||4;v.out=sv.out||6;}}catch(e){}
+function show(){document.getElementById('o-in').textContent=v.in;document.getElementById('o-out').textContent=v.out;}show();
+Array.prototype.forEach.call(document.querySelectorAll('.pm'),function(b){b.onclick=function(){var k=b.dataset.k;v[k]=Math.max(2,Math.min(12,v[k]+(+b.dataset.d)));show();try{localStorage.setItem('bflower',JSON.stringify(v));}catch(e){}};});
+var cue=document.getElementById('cue'),cnt=document.getElementById('count'),left=document.getElementById('left'),go=document.getElementById('go'),stop=document.getElementById('stop'),snd=document.getElementById('snd');
+var ac=null;function tone(f){if(!snd.checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.12,ac.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.3);}catch(e){}}
+var run=false,t0,end,raf,phase,pStart;
+function ease(x){return .5-.5*Math.cos(Math.PI*x);}
+function frame(now){if(!run)return;var e=(now-pStart)/1000,dur=phase==='in'?v.in:v.out;
+ if(e>=dur){ if(phase==='out'&&now>=end){finish();return;} phase=phase==='in'?'out':'in';pStart=now;e=0;dur=phase==='in'?v.in:v.out;cue.textContent=phase==='in'?'Breathe in':'Breathe out';tone(phase==='in'?392:294);}
+ var x=Math.min(1,e/dur);draw(phase==='in'?ease(x):1-ease(x));cnt.textContent=Math.ceil(dur-e)+'';
+ var r=Math.max(0,Math.ceil((end-now)/1000));left.textContent=r>0?('Time left: '+Math.floor(r/60)+':'+('0'+r%60).slice(-2)):'Finishing this breath';
+ raf=requestAnimationFrame(frame);}
+function start(){if(ac&&ac.state==='suspended')ac.resume();run=true;go.hidden=true;stop.hidden=false;var n=performance.now();end=n+(+document.getElementById('mins').value)*60000;phase='in';pStart=n;cue.textContent='Breathe in';tone(392);raf=requestAnimationFrame(frame);}
+function finish(){run=false;cancelAnimationFrame(raf);draw(0);cue.textContent='Well done. Notice how your body feels.';cnt.innerHTML='&nbsp;';left.textContent='';go.hidden=false;go.textContent='Start again';stop.hidden=true;}
+go.onclick=start;stop.onclick=function(){finish();cue.textContent='Stopped';};
+})();</script></body></html>
