@@ -520,3 +520,4 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 - Embedded LeDoux 'Amygdala in 5 Minutes' (youtube-nocookie fDD5wvFMH6U) at end of amygdala section; copied .watch CSS to Switched On.
 - Switched Off, Why God Built Us: added predators-avoid-carrion reason for playing dead.
 - Switched Off, Why God Built Us: added predators' vision tuned to movement; stillness avoids triggering attack.
+- Switched Off: expanded Dissociation (into the wall; state-dependent learning → fear world/safe world; switching, lost time; amnesia degree debated per Huntjens/McNally 2012 vs Putnam DBS).
