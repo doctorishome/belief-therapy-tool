@@ -522,3 +522,4 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 - Switched Off, Why God Built Us: added predators' vision tuned to movement; stillness avoids triggering attack.
 - Switched Off: expanded Dissociation (into the wall; state-dependent learning → fear world/safe world; switching, lost time; amnesia degree debated per Huntjens/McNally 2012 vs Putnam DBS).
 - Manual v16: Chapter 9 new section 'Dissociation and State-Dependent Learning' (Goodwin 1969, Putnam 1997, Huntjens 2012 refs); published to Theory page + drafts backup. Brian to supply dissociative disorder cases for the Casebook.
+- Brian's dissociation treatment (safe/predictable world → gradual desensitization → slow integration of fear world) added to manual v16 (updated in place) and Switched Off What Helps.
