@@ -519,3 +519,4 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 - Switched On page: added "The Amygdala: Why Hard Memories Stick" section after Fight or Flight (amygdala as highlighter per McGaugh; classical conditioning per LeDoux, operant maintenance by escape; trauma memories "come back in pieces" wording — "stored in pieces" is debated (Brewin vs. Rubin/Berntsen); hope via relearning). Brian shared LeDoux "Amygdala in 5 Minutes" (Big Think, fDD5wvFMH6U) and Quantum University "Amygdala - Human Brain Series Part 13" (xU5QmZp9Cmo) — not yet embedded.
 - Embedded LeDoux 'Amygdala in 5 Minutes' (youtube-nocookie fDD5wvFMH6U) at end of amygdala section; copied .watch CSS to Switched On.
 - Switched Off, Why God Built Us: added predators-avoid-carrion reason for playing dead.
+- Switched Off, Why God Built Us: added predators' vision tuned to movement; stillness avoids triggering attack.
