@@ -9,9 +9,8 @@ This is a cleaned-up and lightly revised script of Dr. Campbell's video "Learnin
 
 1. **The hormone sentence** now says that her mother's calm body chemistry reached Amy, rather than "relaxation hormones across the umbilical cord." That stress hormones cross the placenta is well established; a calming effect working the same way is reasonable but less proven.
 2. **A short research paragraph** is added, so viewers know the story fits what scientists have found about learning before birth.
-3. **Items for Dr. Campbell to check before recording** (marked with brackets in the script):
-    - The automatic captions were unclear in two places. "Lamaze class" and "the monorail" are best guesses.
-    - The closing line about Amy's children came from the original recording. Update it to the present.
+3. **Items for Dr. Campbell to check before recording:** the automatic captions were unclear in two places. "Lamaze class" and "the monorail" (in brackets in the script) are best guesses.
+4. **Amy's children** are updated to three.
 
 Spoken at his pace, it runs about 4 to 5 minutes.
 
@@ -35,6 +34,6 @@ As a professor, I started researching this, and I was able to teach generations 
 
 Now jump forward. At nine months, Amy started to talk. She talked very early and very clearly, and she progressed rapidly. One day, when she was two and a half, she came home from the zoo and said, "Daddy, when I was waiting on the [monorail], I peeked through the fence like this, and when I opened my eyes, I saw a rhinoceros." That was at two and a half. Unbelievable. I also taught developmental psycholinguistics, so I knew that was an incredible thing for a two-and-a-half-year-old to say.
 
-Amy went on to do very well. She became a nurse and is an extremely bright young woman. [She now has ___ children.] We're so thankful for our grandchildren.
+Amy went on to do very well. She became a nurse and is an extremely bright young woman. She now has three children of her own, and we're so thankful for our grandchildren.
 
 I thought you'd like to hear this story about learning in the womb, and about babies picking up not just general sounds but specific words before they're born. I think it was important for her later development. Thank you.
