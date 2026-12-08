@@ -1049,6 +1049,31 @@ Scripture models this. Joseph did not forget what his brothers did to him; he ch
 
 Counseling helps distinguish past danger from present circumstances, calm the nervous system (Chapter 14), make the environment safe and predictable (Chapter 16), develop appropriate safety responses, and reduce maladaptive avoidance and threat interpretations. Evidence-based trauma treatments require specialized training, and trauma survivors should be referred when the counselor lacks it. In my experience, relaxation and guided imagery can unexpectedly bring traumatic memories back, so they should be used with great care with trauma survivors.
 
+
+## Dissociation and State-Dependent Learning
+
+When danger is extreme and there is no way to fight or flee, the nervous system can switch off (Chapter 2). Freezing stills the body and dulls pain. Dissociation does something similar for the mind: it shuts out an experience that cannot be escaped. Women I treated who had been sexually assaulted often described going "into the wall," or somewhere far away, so that they did not have to experience fully what was happening to them. In that moment, this was protective. It reduced terror the person could not otherwise survive.
+
+### Two worlds
+
+The brain does not simply escape the painful state; it builds a safer one. Once there, life goes on. The person works, relates to others, and forms memories, and those memories are tied to the calm emotional and bodily state in which they were learned. Memories formed in terror are tied to the fear state.
+
+This follows a well-established principle of learning called **state-dependent learning**: what is learned in one internal state is recalled best when the person is back in that same state. The principle was first demonstrated with alcohol. Material learned while intoxicated was recalled better when the person was again intoxicated than when sober (Goodwin, Powell, Bremer, Hoine, & Stern, 1969). Strong emotional states work the same way.
+
+With repeated trauma, the two sets of memories can become so separated, each bound to its own emotional state, that the person seems to live in two worlds: a fear world and a safe world. Frank Putnam's discrete behavioral states model describes dissociative identity disorder in these terms. The mind organizes itself into distinct states, each with its own emotions, memories, and behavior, and the person switches between them (Putnam, 1997).
+
+### Switching and lost time
+
+The safe world is never fully secure. A reminder of the trauma, such as a sound, a smell, a tone of voice, or a rise in stress, can act as a conditioned cue and pull the person back into the fear state. Later, the person returns to the safe state. People with dissociative disorders commonly report losing time. They switch into the other state and back again, and they have little or no memory of what happened while they were there. In this model, their memories are state-dependent.
+
+Research urges some care here. When people with dissociative identity disorder are tested experimentally, information often does transfer from one identity state to another, even when the person sincerely reports having no memory of it (Huntjens, Verschuere, & McNally, 2012). The memories may be less completely walled off than they feel. But the person's experience of lost time and missing memory is real, frightening, and disabling, and it is what the counselor must work with.
+
+### Implications for counseling
+
+This understanding makes sense of behavior that otherwise looks bizarre or deceptive. The client who cannot explain where an afternoon went is not necessarily lying. The client who seems to be a different person under stress has switched into a state with its own memories and reactions.
+
+Counseling follows the same order as with other trauma. First, safety and stability: make the environment calm and predictable, and teach the client to notice and calm the nervous system before a switch. Second, identify the triggers that pull the client into the fear state. Third, gradually connect the two worlds, helping the client learn that the fear world belongs to the past and that the person who survived is the same person who now lives in safety. Dissociative identity disorder requires specialized training, and counselors without it should refer.
+
 ## Addiction
 
 Addiction may be maintained when a substance or behavior repeatedly brings immediate pleasure or relief from distress. The reward comes now; the cost comes later. Because immediate consequences control behavior more strongly than delayed ones, and because cues associated with the substance come to trigger craving on their own, the pattern can persist long after it has stopped bringing enjoyment (see Chapter 5). Sexual compulsions follow the same principles (see Chapter 11).
@@ -2780,7 +2805,11 @@ Ellis, A. (1962). *Reason and emotion in psychotherapy*. Lyle Stuart.
 
 Fisher, T. D., Moore, Z. T., & Pittenger, M.-J. (2012). Sex on the brain?: An examination of frequency of sexual cognitions as a function of gender, erotophilia, and social desirability. *Journal of Sex Research, 49*(1), 69–77. <https://doi.org/10.1080/00224499.2011.565429>
 
+Goodwin, D. W., Powell, B., Bremer, D., Hoine, H., & Stern, J. (1969). Alcohol and recall: State-dependent effects in man. *Science, 163*(3873), 1358–1360. <https://doi.org/10.1126/science.163.3873.1358>
+
 Hellhammer, D. H., Hubert, W., & Schürmeyer, T. (1985). Changes in saliva testosterone after psychological stimulation in men. *Psychoneuroendocrinology, 10*(1), 77–81. <https://doi.org/10.1016/0306-4530(85)90041-1>
+
+Huntjens, R. J. C., Verschuere, B., & McNally, R. J. (2012). Inter-identity autobiographical amnesia in patients with dissociative identity disorder. *PLoS ONE, 7*(7), e40580. <https://doi.org/10.1371/journal.pone.0040580>
 
 Hyman, S. E., Malenka, R. C., & Nestler, E. J. (2006). Neural mechanisms of addiction: The role of reward-related learning and memory. *Annual Review of Neuroscience, 29*, 565–598. <https://doi.org/10.1146/annurev.neuro.29.051605.113009>
 
@@ -2823,6 +2852,8 @@ Phelps, E. A., & LeDoux, J. E. (2005). Contributions of the amygdala to emotion 
 Portnoy, J., & Farrington, D. P. (2015). Resting heart rate and antisocial behavior: An updated systematic review and meta-analysis. *Aggression and Violent Behavior, 22*, 33–45.
 
 Posner, K., Brown, G. K., Stanley, B., Brent, D. A., Yershova, K. V., Oquendo, M. A., Currier, G. W., Melvin, G. A., Greenhill, L., Shen, S., & Mann, J. J. (2011). The Columbia–Suicide Severity Rating Scale: Initial validity and internal consistency findings from three multisite studies with adolescents and adults. *American Journal of Psychiatry, 168*(12), 1266–1277. <https://doi.org/10.1176/appi.ajp.2011.10111704>
+
+Putnam, F. W. (1997). *Dissociation in children and adolescents: A developmental perspective*. Guilford Press.
 
 Rolls, E. T. (2016). Reward systems in the brain and nutrition. *Annual Review of Nutrition, 36*, 435–470. <https://doi.org/10.1146/annurev-nutr-071715-050725>
 
