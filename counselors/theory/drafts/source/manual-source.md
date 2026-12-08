@@ -1062,6 +1062,20 @@ This follows a well-established principle of learning called **state-dependent l
 
 With repeated trauma, the two sets of memories can become so separated, each bound to its own emotional state, that the person seems to live in two worlds: a fear world and a safe world. Frank Putnam's discrete behavioral states model describes dissociative identity disorder in these terms. The mind organizes itself into distinct states, each with its own emotions, memories, and behavior, and the person switches between them (Putnam, 1997).
 
+My own hypothesis, developed from the two cases of dissociative identity disorder I saw in twenty-five years of outpatient practice (Cases 6 and 7 in the Casebook), is that this separation of memories is the seed from which separate identities grow. Memories built up under extreme stress, with the fight-or-flight system switched on, form one "memory bank." Memories built up in the switched-off, less anxious state form another. If the frightening environment continues for years, more and more of life is lived in the switched-off state, and the two memory banks drift further apart. In time, each carries its own way of thinking, feeling, and acting: a separate identity.
+
+This may also explain why the first two identities so often divide along the lines of "good" and "bad." From early childhood, children hear their behavior judged as good or bad, and they learn to think of themselves as a "good girl" or a "bad girl." The identity that emerges under stress, angry, defiant, and protective, tends to be experienced as the "bad" one. The quiet, compliant identity of the switched-off state is experienced as the "good" one.
+
+If this is correct, the model accounts for four features of the disorder:
+
+1.  **Origin.** Separate identities begin in extreme, prolonged stress, first with the alarm switched on, and then, when the situation seems hopeless, with the freeze response switched on.
+
+2.  **Separation.** State-dependent learning sorts memories into separate banks, each largely unavailable to the other.
+
+3.  **Switching.** A change in emotional state, set off by an outside reminder or an inner thought, opens the memory bank tied to that state, and the person switches.
+
+4.  **Lost time.** Because memories are tied to the state in which they were formed, the person often cannot recall what happened while in the other state.
+
 ### Switching and lost time
 
 The safe world is never fully secure. A reminder of the trauma, such as a sound, a smell, a tone of voice, or a rise in stress, can act as a conditioned cue and pull the person back into the fear state. Later, the person returns to the safe state. People with dissociative disorders commonly report losing time. They switch into the other state and back again, and they have little or no memory of what happened while they were there. In this model, their memories are state-dependent.
@@ -1072,7 +1086,19 @@ Research urges some care here. When people with dissociative identity disorder a
 
 This understanding makes sense of behavior that otherwise looks bizarre or deceptive. The client who cannot explain where an afternoon went is not necessarily lying. The client who seems to be a different person under stress has switched into a state with its own memories and reactions.
 
-Treatment has three parts, taken in order and slowly. First, create a safe and predictable world, in the counseling room and as far as possible at home, and teach the client to notice and calm the nervous system before a switch. Second, gradually desensitize the body to the triggers that pull the client into the fear state, so that reminders lose their power to throw the switch. Third, slowly allow the "other world," the one built on fear, to be integrated with the safe world, helping the client learn that the fear world belongs to the past and that the person who survived is the same person who now lives in safety. Integration cannot be rushed; pushing the client into the fear world too quickly only teaches the body that the danger is still present. Dissociative identity disorder requires specialized training, and counselors without it should refer.
+Treatment has three parts, taken in order and slowly. First, create a safe and predictable world, in the counseling room and as far as possible at home, and teach the client to notice and calm the nervous system before a switch. Second, gradually desensitize the body to the triggers that pull the client into the fear state, so that reminders lose their power to throw the switch. Third, slowly allow the "other world," the one built on fear, to be integrated with the safe world, helping the client learn that the fear world belongs to the past and that the person who survived is the same person who now lives in safety. Integration cannot be rushed; pushing the client into the fear world too quickly only teaches the body that the danger is still present.
+
+Several other components support these three steps:
+
+-   **Correct the false beliefs.** The abuser's lies, often about God, about the client's worth, and about what she deserved, must be identified, challenged, and replaced with the truth (Chapter 13). Case 6 shows how this can be done gently.
+
+-   **Educate.** Explain to the client, in simple terms, how the two sets of memories may have formed. This helps her make sense of lost time and missing belongings without feeling "crazy."
+
+-   **Empower.** Encourage the client to see herself as strong and capable, not only as a victim. Physical exercise can help.
+
+-   **Coordinate medication.** Most clients will need a psychiatrist's help with anxiety, depression, or sleep.
+
+-   **Do not name or invite identities.** In my view, giving the angry state its own name, or asking, "Is there anyone else in there?" works against integration. From a behavior-modification point of view, attention to new identities can reinforce their appearance. Dissociative identity disorder requires specialized training, and counselors without it should refer.
 
 ## Addiction
 
@@ -2677,6 +2703,169 @@ Today, the pattern Jane described would also be recognized as **coercive control
 
 
 
+## Case 6: Two Bibles (Dissociative Identity Disorder)
+
+### The client
+
+Hannah (not her real name) was a woman in her late twenties, referred to my office by a psychiatric hospital as part of her discharge plan after a suicide attempt. She had been diagnosed with major depression, and the hospital staff suspected what was then called multiple personality disorder.
+
+Her records described severe sexual abuse by her father from early childhood into her teens. Her father was a pastor by day and was involved in the occult at night. As he abused her, he quoted Scripture to her, especially "Honor your father and your mother." He was eventually convicted of his crimes and sentenced to prison. Her mother, a sensitive woman who feared her husband's temper, never reported the abuse. Hannah grew up in her father's church and still considered herself a believer.
+
+### Presenting problem
+
+In the first interview, Hannah's eye contact was poor and she spoke so softly that at times I could barely hear her. As we talked, her face would suddenly change. Her eyes quivered, she looked startled and agitated, and she mumbled words I could not make out. A few moments later the agitation would switch off, and she would return to being quiet and demure. When I asked what had just happened, she said she did not know.
+
+She told me she often lost track of time. She would be at home one moment and walking down a street the next. Her "blackouts" kept her from holding a job, and her mother was angry with her for it. Before the suicide attempt, she had begun to feel hopeless. She said she knew it was "the other person" inside her who kept her from keeping a job.
+
+Then she suddenly dropped to the floor and curled into a fetal position. When I spoke to her, a loud, angry voice, very different from her own, told me to go to hell and shouted, "It's all her fault! She's the one who did it." I stayed calm and every few minutes told her quietly that she needed to get back in her chair. After several minutes the anger switched off. She shook her head as if waking from sleep and returned to her chair. When I asked what had happened, she said, "I don't know. It was probably that bad girl again."
+
+### What happened in counseling
+
+I decided never to ask Hannah for details of the abuse. I did not want her to relive it. I also avoided relaxation methods that involve imagery or closing the eyes, which can trigger flashbacks and further decompensation. Instead, I tried to lower her stress through the relationship itself: speaking softly and calmly, showing her Christ's love, and reminding her often that God loved her and that, with His help, she could get better.
+
+In our third session, Hannah raised the subject herself. Her father had used Scripture to convince her that she must "honor" him by satisfying his desires. She looked at me and asked, "That's not what the Bible really means, is it?" I told her, "No. Your dad twisted the Scriptures to make you think his abuse was justified. That was a terribly sinful thing for him to do."
+
+That was a breakthrough, and it gave us a treatment plan. Together, we agreed to talk about two Bibles: the "false Bible" her father had taught her, and the "real Bible" we would study together. This somewhat academic approach, studying what passages truly mean, allowed us to correct the lies her father had built into her without forcing her to relive the abuse attached to each one. In the fourth session, we began with the real meaning of the Fifth Commandment.
+
+### Outcome
+
+Hannah did not return for her next appointment, and I was not able to follow the case further. In truth, she probably needed a specialized inpatient program for dissociative disorders.
+
+### Understanding the case through the model
+
+**Two worlds.** Hannah's abuse took place in a state of terror and pain, with the alarm fully switched on. When it became hopeless, her brain switched off. Over the years, two sets of memories formed, each bound to its own emotional state (Chapter 9). The "bad girl" emerged when stress switched the alarm on. She was angry, defiant, and blaming. The quiet, compliant Hannah lived in the switched-off state and could not remember what the "bad girl" did.
+
+**The core beliefs.** Her father taught her, in the name of God, that her body was his, that obedience meant submitting to abuse, and that she was to blame ("It's all her fault!"). Because these lies were attached to Scripture, they were woven into her faith itself.
+
+**Cognitive errors.**
+
+| Cognitive error | How it appeared |
+|---|---|
+| Labeling | "That bad girl"; the split into a "good girl" and a "bad girl" |
+| Personalization | The angry state blamed the other self: "She's the one who did it." |
+| Should statements | "I must honor my father, whatever he demands." |
+| All-or-none thinking | Two identities, one all good and one all bad |
+
+**The four P's.**
+
+| Factor | In Hannah's case |
+|---|---|
+| Predisposing | Years of severe childhood sexual abuse; a mother too frightened to protect her |
+| Precipitating | Abuse that was hopeless to escape, justified with Scripture |
+| Perpetuating | State-dependent memory; job loss and conflict with her mother; continuing hopelessness |
+| Protective | Her faith in God despite everything; her willingness to question her father's teaching |
+
+### What current practice adds
+
+Current guidelines for treating dissociative identity disorder recommend a phase-oriented approach: first safety and stabilization, then careful work on traumatic memories, and finally integration of the identities into a more unified life (International Society for the Study of Trauma and Dissociation, 2011). The first phase, which can take a long time, includes managing suicide risk, coordinating with a psychiatrist, and building a stable, predictable life. A client like Hannah, recently discharged after a suicide attempt, needs a clear safety plan from the first session.
+
+### Lessons for counselors
+
+-   **Stay calm.** A sudden switch can be startling. Speak softly, wait, and give simple, repeated instructions.
+
+-   **Do not ask for details of the abuse.** Let the client decide what to share and when.
+
+-   **Avoid imagery and eyes-closed relaxation** with severe trauma. Let a calm, kind relationship do the calming.
+
+-   **Separate God's truth from the abuser's lies.** The "two Bibles" approach let Hannah keep her faith while rejecting her father's distortion of it.
+
+-   **Know your limits.** Dissociative identity disorder requires specialized training, and some clients need an inpatient program.
+
+### Discussion questions
+
+1.  How does state-dependent learning help explain why Hannah could not remember what the "bad girl" said or did?
+
+2.  Why might the first two identities in dissociative identity disorder so often be experienced as "good" and "bad"?
+
+3.  What are the advantages of the "two Bibles" approach for a client whose abuser used Scripture?
+
+4.  What safety steps would you take with a client recently discharged after a suicide attempt?
+
+5.  Why might relaxation methods that use imagery be risky for a client like Hannah?
+
+## Case 7: The Jingling Keys (Dissociative Identity Disorder)
+
+### The client
+
+Lisa (not her real name) was a woman in her late twenties who had been sexually abused throughout childhood by an uncle who lived in her family's home. She was not a Christian.
+
+### Presenting problem
+
+Lisa arrived for her first appointment dressed conservatively and speaking softly. As she began to explain why she had come, her behavior suddenly and dramatically changed. She stood up, angry and agitated, and began shaking her car keys back and forth rapidly and with considerable force.
+
+My years of working with violent and aggressive patients in state hospitals had taught me not to overreact. I quietly asked her to sit down, motioning to her chair. She refused, angrily and profanely. I repeated the request quietly, then sat still, looked down at the paper in my lap, and watched her out of the corner of my eye, ready to leave the room if necessary. Once I broke eye contact, it was not long before she sat down. Her demeanor changed at once, and in a calm, soft voice she said, "I'm sorry, what did you ask me?"
+
+Later, looking over her intake form, I noticed that every answer was written in a neat, disciplined hand, except one. Beside "Occupation," in large letters pressed deep into the paper, someone had written: "STRIPPER!"
+
+### What happened in counseling
+
+At her next appointment, I could literally hear Lisa coming. From my office at the end of a long hallway, I heard a loud jangling. She was standing in the waiting room, shaking her keys vigorously. When I motioned for her to go back to the counseling room, she startled and stepped back from me, so I stepped back too. In the counseling room, she again remained standing and shook her keys.
+
+I sat down, kept my guard up, and said softly, "Lisa, you seem very angry and upset. Do you mind telling me what you're angry about?" She told me, with a great deal of profanity, that she was angry at the men who stared at her when she danced. They could look, she said, but they could never touch her. She enjoyed arousing them and then denying them. After about ten minutes, she suddenly relaxed, sat down, and asked, "I'm sorry, what did you say?"
+
+My first goal was to build rapport and make the counseling room a safe place where Lisa could let down her guard. I did not ask about her background and focused on her present life. She talked about her difficulty keeping friends. Most people eventually told her she was "crazy" and needed serious help, and she could not understand why, since she always tried to be nice to them.
+
+I referred her to a psychiatrist. At her next session, she said she had filled the prescription, but the medication had disappeared. She had no idea what had happened to it.
+
+Without naming it, I explained to Lisa how two different sides of her personality might have developed. This, I told her, might be why she had gaps in her day that she could not account for, and why things sometimes went missing from her home. I never gave the angry side a name; I believed that would work against bringing the two sides together.
+
+### Outcome
+
+Over several sessions, Lisa switched less and less often, although on one or two more occasions I could still hear her keys from down the hall. After about six sessions she stopped coming and did not return calls. The psychiatrist told me she had stopped seeing him as well.
+
+### Understanding the case through the model
+
+**Two worlds.** The soft-spoken, polite Lisa represented the switched-off state, while the angry identity carried the fight-or-flight response of a child who could not fight back. That identity had developed into a fierce protector: no one would ever touch her again. Her work as a dancer, where men could look but never touch, expressed the same theme. Neither identity remembered what the other did, which is why medication vanished and friends found her behavior bewildering.
+
+**The switch.** Lisa's switches were set off by moments that felt threatening: talking about why she had come, being directed by a man, a gesture toward her. When I lowered the threat by breaking eye contact and stepping back, the alarm switched off, and so did the angry identity.
+
+**Cognitive errors.**
+
+| Cognitive error | How it appeared |
+|---|---|
+| Overgeneralization | "Men only want one thing." The angry identity saw every man as a threat. |
+| Mind reading | A simple gesture or request was read as a man trying to control her. |
+| All-or-none thinking | Two identities, one fiercely powerful and one passive and polite |
+
+**The four P's.**
+
+| Factor | In Lisa's case |
+|---|---|
+| Predisposing | Years of sexual abuse by a relative in her own home |
+| Precipitating | Abuse she could not escape or stop |
+| Perpetuating | State-dependent memory; the sense of power and safety the angry identity provided; unstable relationships and work |
+| Protective | Her decision to seek counseling; her wish to be kind to others and keep friends |
+
+### What current practice adds
+
+Lisa's case shows why current guidelines put so much weight on stabilization before anything else (International Society for the Study of Trauma and Dissociation, 2011). Outpatient treatment depends on a client's life being steady enough to keep coming. Short-term goals, such as keeping appointments, keeping medication in a safe place, and noticing early signs of a switch, can help.
+
+Counselors should also know that dissociative identity disorder remains debated. Some researchers argue that identities can be shaped, and even created, by the attention they receive in treatment, the media, and the culture (Lilienfeld et al., 1999). Whatever one's view, the caution is the same: do not suggest, name, or reward new identities.
+
+### Lessons for counselors
+
+-   **Lower the threat to end the switch.** Breaking eye contact, sitting down, speaking quietly, and giving physical space helped the alarm switch off.
+
+-   **Safety first, for both of you.** Know how you would leave the room, and never block a client's exit.
+
+-   **Watch for clues on paper.** A sudden change in handwriting can be a sign of switching.
+
+-   **Do not name the identities.** Explain the two sides of the personality without giving them separate names.
+
+-   **Expect instability.** Clients with dissociative identity disorder often drop out of outpatient treatment. Coordinate closely with the psychiatrist.
+
+### Discussion questions
+
+1.  What purpose did Lisa's angry identity serve, and how does it connect to the fight-or-flight response?
+
+2.  How did the counselor's actions help bring Lisa out of the angry state?
+
+3.  How does state-dependent learning explain the disappearing medication and the lost friendships?
+
+4.  Why might naming the angry identity work against integration?
+
+5.  How would you plan for your own safety with a client who becomes agitated in session?
+
 # Appendix: Sexual Boundaries in Counseling
 
 Sexual misconduct is among the most serious ethical violations a counselor can commit, and the ethical responsibility for maintaining boundaries always rests with the counselor, never with the client. The *ACA Code of Ethics* prohibits sexual or romantic relationships with current clients, and with former clients for five years after the last professional contact (American Counseling Association, 2014). The same principle of "turn and flee" that Chapter 11 teaches clients applies to counselors: "Flee from youthful passions and pursue righteousness, faith, love, and peace" (2 Timothy 2:22).
@@ -2813,6 +3002,8 @@ Huntjens, R. J. C., Verschuere, B., & McNally, R. J. (2012). Inter-identity auto
 
 Hyman, S. E., Malenka, R. C., & Nestler, E. J. (2006). Neural mechanisms of addiction: The role of reward-related learning and memory. *Annual Review of Neuroscience, 29*, 565–598. <https://doi.org/10.1146/annurev.neuro.29.051605.113009>
 
+International Society for the Study of Trauma and Dissociation. (2011). Guidelines for treating dissociative identity disorder in adults, third revision. *Journal of Trauma & Dissociation, 12*(2), 115–187. <https://doi.org/10.1080/15299732.2011.537247>
+
 Kaminski, J. W., Valle, L. A., Filene, J. H., & Boyle, C. L. (2008). A meta-analytic review of components associated with parent training program effectiveness. *Journal of Abnormal Child Psychology, 36*(4), 567–589. <https://doi.org/10.1007/s10802-007-9201-9>
 
 Kapur, S. (2003). Psychosis as a state of aberrant salience: A framework linking biology, phenomenology, and pharmacology in schizophrenia. *American Journal of Psychiatry, 160*(1), 13–23. <https://doi.org/10.1176/appi.ajp.160.1.13>
@@ -2820,6 +3011,8 @@ Kapur, S. (2003). Psychosis as a state of aberrant salience: A framework linking
 Kenny, P. J. (2011). Reward mechanisms in obesity: New insights and future directions. *Neuron, 69*(4), 664–679. <https://doi.org/10.1016/j.neuron.2011.02.016>
 
 Knowlton, B. J., Mangels, J. A., & Squire, L. R. (1996). A neostriatal habit learning system in humans. *Science, 273*(5280), 1399–1402. <https://doi.org/10.1126/science.273.5280.1399>
+
+Lilienfeld, S. O., Lynn, S. J., Kirsch, I., Chaves, J. F., Sarbin, T. R., Ganaway, G. K., & Powell, R. A. (1999). Dissociative identity disorder and the sociocognitive model: Recalling the lessons of the past. *Psychological Bulletin, 125*(5), 507–523. <https://doi.org/10.1037/0033-2909.125.5.507>
 
 Linehan, M. M. (1993). *Cognitive-behavioral treatment of borderline personality disorder*. Guilford Press.
 
