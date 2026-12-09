@@ -1,0 +1,123 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 4",
+  "title": "Selective Attention",
+  "sub": "Mental Filtering: Seeing Only Part of the Picture"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*But · the only thing I remember · all I could think about was",
+   "“Ten people complimented me, but one person criticized me.”",
+   "“The presentation went fine, except for that one mistake.”",
+   "“My husband never does anything right.”"
+  ]
+ },
+ {
+  "name": "different",
+  "kind": "navy",
+  "head": "NOT THE SAME AS OVERGENERALIZATION",
+  "size": 46,
+  "lines": [
+   "Overgeneralization stretches one event into a rule for every time.",
+   "Selective attention looks at one event and sees only part of it.",
+   "The criticism is real. The problem is everything else that got filtered out.",
+   "*Overgeneralization stretches. Selective attention filters."
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "navy",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 50,
+  "lines": [
+   "When the body’s alarm is on, attention narrows like a spotlight.",
+   "The brain searches for danger and tunes out everything else.",
+   "*When the alarm is on, this error grows louder."
+  ]
+ },
+ {
+  "name": "beliefs",
+  "kind": "cream",
+  "head": "HOW IT CREATES FALSE BELIEFS",
+  "size": 46,
+  "lines": [
+   "Notice only the mistakes → “I am inadequate.”",
+   "Notice only the rejections → “Nobody wants me.”",
+   "Notice only a spouse’s faults → “My marriage is hopeless.”",
+   "*What we filter out, we stop believing."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "navy",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 48,
+  "lines": [
+   "Then: the eyes locked onto the snake in the grass and ignored the flowers.",
+   "Now: we lock onto one criticism and ignore ten compliments.",
+   "*What once saved us now hides the good."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 48,
+  "lines": [
+   "What is getting most of your attention?",
+   "What might you be overlooking?",
+   "What would an impartial observer notice?",
+   "Are your beliefs about yourself shaping what you notice?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 50,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Finally, brothers, whatever is true, whatever is honorable, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think on these things.”",
+   "*Philippians 4:8"
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "navy",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“My evaluation says I’m not cut out for this.”",
+   "*becomes",
+   "“My evaluation has eight strengths and one area to grow.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "cream",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 48,
+  "lines": [
+   "At the end of each day, write down:",
+   "one difficult experience, one positive experience,",
+   "one neutral experience, one thing learned,",
+   "and one thing you are grateful for.",
+   "*Then notice where your attention went."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]
