@@ -42,15 +42,29 @@
   ]
  },
  {
-  "name": "beliefs",
-  "kind": "cream",
-  "head": "HOW IT CREATES FALSE BELIEFS",
-  "size": 46,
+  "name": "models",
+  "kind": "navy",
+  "head": "THE BRAIN BUILDS MODELS",
+  "size": 48,
   "lines": [
-   "Notice only the mistakes → “I am inadequate.”",
-   "Notice only the rejections → “Nobody wants me.”",
-   "Notice only a spouse’s faults → “My marriage is hopeless.”",
-   "*What we filter out, we stop believing."
+   "The brain puts experiences together to make sense of the world.",
+   "“My boss is a jerk.”",
+   "Noticed: the curt email, the missed greeting.",
+   "Filtered out: the day his boss thanked him.",
+   "*Once we have a model, attention looks for what fits."
+  ]
+ },
+ {
+  "name": "verdict",
+  "kind": "cream",
+  "head": "THE SEARCH AND THE VERDICT",
+  "size": 48,
+  "lines": [
+   "1. The brain builds a model.",
+   "2. Selective attention searches for what fits.",
+   "3. Confirmation bias gives the verdict.",
+   "4. The model grows stronger.",
+   "*“Aha, I knew he was a jerk!”"
   ]
  },
  {
@@ -69,12 +83,13 @@
   "kind": "cream",
   "head": "CHALLENGE IT",
   "italic": true,
-  "size": 48,
+  "size": 44,
   "lines": [
    "What is getting most of your attention?",
    "What might you be overlooking?",
    "What would an impartial observer notice?",
-   "Are your beliefs about yourself shaping what you notice?"
+   "Are your beliefs shaping what you notice?",
+   "If you didn’t already believe this, what else might you see?"
   ]
  },
  {
