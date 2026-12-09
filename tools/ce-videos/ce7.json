@@ -1,0 +1,131 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 7",
+  "title": "Mind Reading",
+  "sub": "Guessing What Others Think"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*I could tell · I just know · she must think",
+   "“She didn’t smile, so she must be angry with me.”",
+   "“He thinks I’m stupid.”",
+   "“They’re talking about me.”"
+  ]
+ },
+ {
+  "name": "observed",
+  "kind": "navy",
+  "head": "WHAT WE SEE AND WHAT WE GUESS",
+  "size": 48,
+  "lines": [
+   "We see a frown, a short answer, a closed door.",
+   "Then we fill in the thoughts behind it.",
+   "*The behavior is real. The thoughts are guesses."
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "cream",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 48,
+  "lines": [
+   "The brain reads danger into faces.",
+   "A neutral look seems cold. A pause seems like disapproval.",
+   "*The more anxious we feel, the more threatening others’ thoughts seem."
+  ]
+ },
+ {
+  "name": "fears",
+  "kind": "navy",
+  "head": "OUR FEARS FILL IN THE BLANKS",
+  "size": 48,
+  "lines": [
+   "The thoughts we put in other heads are often our own.",
+   "“I’m not good enough” is heard in everyone’s silence.",
+   "*Mind reading lets false beliefs speak through other people."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: guessing a stranger’s intentions warned of attack, and reading unspoken needs bonded families.",
+   "Today: the same quick guessing assigns hostile thoughts to coworkers, friends, and family.",
+   "*What once protected us now divides us."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 44,
+  "lines": [
+   "How do you know what the other person is thinking?",
+   "Did they actually say it?",
+   "What else might explain what you saw?",
+   "Could your own fears be shaping your guess?",
+   "Have you asked them?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 54,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“For who among men knows the thoughts of man except his own spirit within him?”",
+   "*1 Corinthians 2:11"
+  ]
+ },
+ {
+  "name": "ask",
+  "kind": "navy",
+  "head": "ASK INSTEAD OF ASSUME",
+  "size": 50,
+  "lines": [
+   "Separate what you observed from what you guessed.",
+   "*When it’s appropriate, check it out directly."
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "cream",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“You’re angry with me.”",
+   "*becomes",
+   "“You seem quieter than usual. Is something bothering you?”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "navy",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 46,
+  "lines": [
+   "Notice each time you assume what someone is thinking.",
+   "Write what you observed and what you assumed.",
+   "List two other explanations.",
+   "*Then, when it’s appropriate, ask."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]
