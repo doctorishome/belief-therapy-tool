@@ -87,6 +87,9 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid va
 .go[hidden]{display:none}
 .snd{font:.92rem Arial;color:var(--mut);margin-top:10px}
 .left{font:.95rem Arial;color:var(--mut);margin-top:8px;min-height:1.3rem}
+.presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 2px;font:.9rem Arial,Helvetica,sans-serif;color:var(--mut);align-items:center}
+.presets button{font:bold .88rem Arial,Helvetica,sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:20px;padding:5px 14px;cursor:pointer}
+.presets button.on{background:var(--navy);color:#fff}
 </style></head><body><div class="nav"><div class="brand">Belief Counseling<small>Counselors’ Room</small></div><a href="index.html">Welcome</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/false-belief-finder" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>False Beliefs</a><i class="sep" aria-hidden="true"></i><a href="belief-counseling.html">Belief Counseling</a><i class="sep" aria-hidden="true"></i><a href="theory.html">Theory</a><i class="sep" aria-hidden="true"></i><a class="on" href="process.html">Process</a><i class="sep" aria-hidden="true"></i><a href="../counselors/guidelines.html">Guidelines</a><i class="sep" aria-hidden="true"></i><a href="assessment.html">Assessment</a><i class="sep" aria-hidden="true"></i><a href="disorders.html">Disorders</a><i class="sep" aria-hidden="true"></i><a href="tips.html">Tips</a><i class="sep" aria-hidden="true"></i><a href="library.html">Library</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/counselor-scriptures" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Scriptures</a><i class="sep" aria-hidden="true"></i><a class="pub" target="_blank" rel="noopener" href="https://www.beliefcounselor.com">Public Site ↗</a></div><script>/* Inside the Wix Counselors’ Room, ask the Wix page to open these menu links. The address still works if this file is opened on its own. */(function(){if(!window.parent||window.parent===window)return;var root=document.querySelector(".nav");if(!root)return;root.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a||!root.contains(a))return;var href=a.getAttribute("href")||"";if(href.indexOf("https://www.beliefcounselor.com")!==0)return;var u;try{u=new URL(href);}catch(err){return;}e.preventDefault();window.parent.postMessage({type:"navigate",path:(u.pathname||"/")+u.search+u.hash},"*");});})();</script><div class="hero"><a class="hback" href="nervous-system-back-in-balance.html">&larr; Back in Balance</a><div class="eyebrow">The Nervous System · A Tool for Clients</div><h1>The Breathing Flower</h1><p>Breathe in as the flower opens. Breathe out as it closes.</p></div><div class="wrap">
 <div class="bf">
 <svg id="flower" viewBox="-160 -160 320 320" aria-label="A flower that opens as you breathe in and closes as you breathe out" role="img">
@@ -99,8 +102,10 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid va
 </svg>
 <div class="cue" id="cue">Ready when you are</div>
 <div class="count" id="count">&nbsp;</div>
+<div class="presets"><span>Quick pick:</span><button type="button" data-p="4,0,6">Gentle 4-6</button><button type="button" data-p="4,0,4">Even 4-4</button><button type="button" data-p="4,7,8">4-7-8 (Dr. Weil)</button></div>
 <div class="ctl">
 <label>Breathe in (seconds)<span class="st"><button class="pm" data-k="in" data-d="-1" aria-label="Shorter breath in">&minus;</button><output id="o-in">4</output><button class="pm" data-k="in" data-d="1" aria-label="Longer breath in">+</button></span></label>
+<label>Hold (seconds)<span class="st"><button class="pm" data-k="hold" data-d="-1" aria-label="Shorter hold">&minus;</button><output id="o-hold">0</output><button class="pm" data-k="hold" data-d="1" aria-label="Longer hold">+</button></span></label>
 <label>Breathe out (seconds)<span class="st"><button class="pm" data-k="out" data-d="-1" aria-label="Shorter breath out">&minus;</button><output id="o-out">6</output><button class="pm" data-k="out" data-d="1" aria-label="Longer breath out">+</button></span></label>
 <label>How long<select id="mins"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select></label>
 </div>
@@ -109,14 +114,27 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid va
 <div class="snd"><label><input type="checkbox" id="snd"> Soft tone when it is time to breathe in and out</label></div>
 </div>
 
-<div class="sec"><h3>How to Use It</h3><ol>
+<div class="sec"><h3>How to Use It</h3>
+<h4>Set your pace</h4><ol>
+<li><b>Tap a quick pick</b>, or set your own numbers with the <b>&minus;</b> and <b>+</b> buttons. Your settings are remembered on this device for next time.</li>
+<li><b>Breathe in</b> is how many seconds the flower takes to open. <b>Hold</b> is how many seconds it stays open while you hold your breath. Set Hold to 0 if you don&rsquo;t want to hold. <b>Breathe out</b> is how many seconds it takes to close.</li>
+<li><b>Choose how long</b> to practice, then tap <b>Start</b>. Tap <b>Stop</b> at any time.</li>
+<li>If you like, check the box for a <b>soft tone</b> at each breath in and out, so you can follow along without watching every second.</li>
+</ol>
+<h4>Breathe with the flower</h4><ol>
 <li><b>Sit comfortably</b> with your feet flat on the floor. Keep your eyes open and on the flower.</li>
 <li><b>Breathe in slowly through your nose</b> as the flower opens. Let your stomach rise, not your shoulders.</li>
+<li><b>When the word &ldquo;Hold&rdquo; appears</b>, gently hold your breath while the flower stays open. Don&rsquo;t strain.</li>
 <li><b>Breathe out slowly through your mouth</b> as the flower closes, as if blowing gently through a straw.</li>
-<li><b>Start where it feels easy.</b> Four seconds in and six seconds out is a good beginning. A longer breath out than in helps switch the alarm off.</li>
-<li><b>Lengthen it over the days.</b> As it gets easier, add a second at a time. Many people settle near five or six seconds in and six to eight seconds out.</li>
-<li><b>Practice when calm</b>, twice a day, so the skill is ready when anxiety comes.</li>
-</ol><p>If you feel light-headed, breathe more gently and take shorter breaths. Slow breathing should feel easy, not forced.</p></div>
+</ol>
+<h4>Which pace should I use?</h4><ul>
+<li><b>Gentle 4-6</b> (4 seconds in, 6 out) is a good place to begin. A longer breath out than in helps switch the alarm off.</li>
+<li><b>Even 4-4</b> is the easiest, if longer breaths feel uncomfortable at first.</li>
+<li><b>4-7-8</b> (4 in, hold 7, 8 out) is the pattern taught by Dr. Andrew Weil. It is slower and deeper. Many people find it very calming, especially before sleep. Start with about four rounds, and work up as it gets easier.</li>
+<li><b>Your own pace.</b> Any pattern that feels easy and lets your breath out be slow is fine. As it gets easier, add a second at a time.</li>
+</ul>
+<p><b>Practice when calm</b>, twice a day, so the skill is ready when anxiety comes.</p>
+<p>If you feel light-headed or short of breath, stop holding, breathe more gently, and take shorter breaths. Slow breathing should feel easy, not forced. If you have a heart or lung condition, or are pregnant, ask your doctor before practicing breath holding.</p></div>
 
 <div class="sec"><h3>For Counselors</h3><p>Slow breathing is one of the quickest ways to switch off the alarm and bring a client back into balance, so that the thinking brain is available for counseling. Practice it with the client in session first, then send the link home as an assignment.</p><p>Keep the client's eyes open. With clients who have suffered severe trauma, avoid eyes-closed exercises and guided imagery, which can trigger flashbacks. The flower gives the eyes something calm to rest on.</p></div>
 
@@ -133,16 +151,21 @@ function draw(o){ // o: 0 closed .. 1 open
   p.el.setAttribute('d',d);p.el.setAttribute('transform','rotate('+rot+')');});
  halo.setAttribute('r',90+60*o);halo.setAttribute('opacity',(.05+.12*o).toFixed(3));}
 draw(0);
-var v={in:4,out:6};try{var sv=JSON.parse(localStorage.getItem('bflower')||'null');if(sv){v.in=sv.in||4;v.out=sv.out||6;}}catch(e){}
-function show(){document.getElementById('o-in').textContent=v.in;document.getElementById('o-out').textContent=v.out;}show();
-Array.prototype.forEach.call(document.querySelectorAll('.pm'),function(b){b.onclick=function(){var k=b.dataset.k;v[k]=Math.max(2,Math.min(12,v[k]+(+b.dataset.d)));show();try{localStorage.setItem('bflower',JSON.stringify(v));}catch(e){}};});
+var v={in:4,hold:0,out:6};try{var sv=JSON.parse(localStorage.getItem('bflower')||'null');if(sv){v.in=sv.in||4;v.out=sv.out||6;v.hold=sv.hold||0;}}catch(e){}
+function save(){try{localStorage.setItem('bflower',JSON.stringify(v));}catch(e){}}
+function show(){document.getElementById('o-in').textContent=v.in;document.getElementById('o-hold').textContent=v.hold;document.getElementById('o-out').textContent=v.out;var key=v.in+','+v.hold+','+v.out;Array.prototype.forEach.call(document.querySelectorAll('.presets button'),function(b){b.classList.toggle('on',b.dataset.p===key);});}show();
+Array.prototype.forEach.call(document.querySelectorAll('.presets button'),function(b){b.onclick=function(){var a=b.dataset.p.split(',').map(Number);v.in=a[0];v.hold=a[1];v.out=a[2];show();save();};});
+Array.prototype.forEach.call(document.querySelectorAll('.pm'),function(b){b.onclick=function(){var k=b.dataset.k;v[k]=Math.max(k==='hold'?0:2,Math.min(12,v[k]+(+b.dataset.d)));show();save();};});
 var cue=document.getElementById('cue'),cnt=document.getElementById('count'),left=document.getElementById('left'),go=document.getElementById('go'),stop=document.getElementById('stop'),snd=document.getElementById('snd');
 var ac=null;function tone(f){if(!snd.checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.12,ac.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.3);}catch(e){}}
 var run=false,t0,end,raf,phase,pStart;
 function ease(x){return .5-.5*Math.cos(Math.PI*x);}
-function frame(now){if(!run)return;var e=(now-pStart)/1000,dur=phase==='in'?v.in:v.out;
- if(e>=dur){ if(phase==='out'&&now>=end){finish();return;} phase=phase==='in'?'out':'in';pStart=now;e=0;dur=phase==='in'?v.in:v.out;cue.textContent=phase==='in'?'Breathe in':'Breathe out';tone(phase==='in'?392:294);}
- var x=Math.min(1,e/dur);draw(phase==='in'?ease(x):1-ease(x));cnt.textContent=Math.ceil(dur-e)+'';
+function dur(ph){return ph==='in'?v.in:ph==='hold'?v.hold:v.out;}
+function nextPh(ph){if(ph==='in')return v.hold>0?'hold':'out';if(ph==='hold')return 'out';return 'in';}
+var CUE={in:'Breathe in',hold:'Hold',out:'Breathe out'};
+function frame(now){if(!run)return;var e=(now-pStart)/1000,d=dur(phase);
+ if(e>=d){ if(phase==='out'&&now>=end){finish();return;} phase=nextPh(phase);pStart=now;e=0;d=dur(phase);cue.textContent=CUE[phase];if(phase!=='hold')tone(phase==='in'?392:294);}
+ var x=Math.min(1,e/d);draw(phase==='in'?ease(x):phase==='hold'?1:1-ease(x));cnt.textContent=Math.ceil(d-e)+'';
  var r=Math.max(0,Math.ceil((end-now)/1000));left.textContent=r>0?('Time left: '+Math.floor(r/60)+':'+('0'+r%60).slice(-2)):'Finishing this breath';
  raf=requestAnimationFrame(frame);}
 function start(){if(ac&&ac.state==='suspended')ac.resume();run=true;go.hidden=true;stop.hidden=false;var n=performance.now();end=n+(+document.getElementById('mins').value)*60000;phase='in';pStart=n;cue.textContent='Breathe in';tone(392);raf=requestAnimationFrame(frame);}
