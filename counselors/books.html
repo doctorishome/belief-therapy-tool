@@ -90,13 +90,13 @@ var view=document.getElementById('view'),q=document.getElementById('q');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function key(t){return t.replace(/^(the|a|an)\s+/i,'').toLowerCase();}
 function sorted(list){return list.slice().sort(function(a,b){return key(a.title)<key(b.title)?-1:1;});}
-function link(b){return 'https://www.amazon.com/dp/'+b.asin+(AMAZON_TAG?'?tag='+AMAZON_TAG:'');}
+function link(b){if(!b.asin)return 'https://www.amazon.com/s?i=stripbooks&k='+encodeURIComponent(b.title+' '+b.author.split(/,| and | with /)[0])+(AMAZON_TAG?'&tag='+AMAZON_TAG:'');return 'https://www.amazon.com/dp/'+b.asin+(AMAZON_TAG?'?tag='+AMAZON_TAG:'');}
 function topic(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return TOPICS[0];}
 function ph(b){var c='#12284c';return '<div class="ph" style="background:'+c+'"><b>'+esc(b.title.split(':')[0])+'</b><i>'+esc(b.author)+'</i></div>';}
 function tile(b){
  var src=b.cover?b.cover:'https://covers.openlibrary.org/b/isbn/'+b.asin+'-M.jpg?default=false';
  var aud={counselors:'For counselors',clients:'For clients',both:'For counselors and clients'}[b.for]||'';
- return '<div class="book"><a class="cv" href="'+link(b)+'" target="_blank" rel="sponsored noopener"><img alt="Cover of '+esc(b.title)+'" src="'+src+'" loading="lazy" data-ph="'+esc(ph(b))+'"></a><h3>'+esc(b.title)+'</h3><div class="au">'+esc(b.author)+'</div><p>'+esc(b.note||'')+'</p>'+(aud?'<span class="aud">'+aud+'</span>':'')+'<a class="buy" href="'+link(b)+'" target="_blank" rel="sponsored noopener">View on Amazon</a></div>';}
+ return '<div class="book"><a class="cv" href="'+link(b)+'" target="_blank" rel="sponsored noopener">'+((b.asin||b.cover)?'<img alt="Cover of '+esc(b.title)+'" src="'+src+'" loading="lazy" data-ph="'+esc(ph(b))+'">':ph(b))+'</a><h3>'+esc(b.title)+'</h3><div class="au">'+esc(b.author)+'</div><p>'+esc(b.note||'')+'</p>'+(aud?'<span class="aud">'+aud+'</span>':'')+'<a class="buy" href="'+link(b)+'" target="_blank" rel="sponsored noopener">View on Amazon</a></div>';}
 function fixCovers(){view.querySelectorAll('img[data-ph]').forEach(function(im){im.onerror=function(){var d=document.createElement('div');d.innerHTML=im.getAttribute('data-ph');im.parentNode.replaceChild(d.firstChild,im);};if(im.complete&&im.naturalWidth===0)im.onerror();});}
 function shelf(title,list,color){
  view.innerHTML='<div class="shelfhead"><h2'+(color?' style="color:'+color+'"':'')+'>'+esc(title)+'</h2><a id="back">&larr; All topics</a></div>'+(list.length?'<div class="shelf">'+sorted(list).map(tile).join('')+'</div>':'<p class="none">Books for this topic are coming soon.</p>');
