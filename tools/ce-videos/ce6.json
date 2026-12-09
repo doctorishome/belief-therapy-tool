@@ -1,0 +1,134 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 6",
+  "title": "Emotional Reasoning",
+  "sub": "I Feel It, So It Must Be True"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*I just feel it · it feels true · I know because I feel it",
+   "“I feel worthless, so I must be worthless.”",
+   "“I feel afraid, so something terrible must be happening.”",
+   "“I feel guilty, so I must have done something wrong.”"
+  ]
+ },
+ {
+  "name": "info",
+  "kind": "navy",
+  "head": "INFORMATION, NOT A VERDICT",
+  "size": 50,
+  "lines": [
+   "Feelings are real. They tell us what is happening inside us.",
+   "A feeling tells us how we are, not how things are.",
+   "*Feeling unloved does not prove that no one loves us."
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "cream",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 48,
+  "lines": [
+   "Fear works almost instantly.",
+   "The alarm reacts before the thinking brain has finished looking.",
+   "We jump first and think second.",
+   "*The stronger the feeling, the truer the belief seems."
+  ]
+ },
+ {
+  "name": "feed",
+  "kind": "navy",
+  "head": "FEELINGS AND BELIEFS FEED EACH OTHER",
+  "size": 48,
+  "lines": [
+   "The feeling seems to prove the belief: “I’m worthless.”",
+   "The belief stirs up more of the same feeling.",
+   "*Each keeps proving the other, round and round."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: fear meant act now, think later. Strong feelings bonded families together.",
+   "Today: the same quick response treats every strong feeling as the truth.",
+   "*What once kept us safe now misleads us."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 44,
+  "lines": [
+   "What are you feeling?",
+   "What conclusion are you drawing from that feeling?",
+   "What evidence supports it?",
+   "Could your body’s alarm be making the feeling stronger?",
+   "What would you conclude if you were feeling differently?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 52,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“The heart is deceitful above all things and beyond cure. Who can understand it? I, the LORD, search the heart.”",
+   "*Jeremiah 17:9–10"
+  ]
+ },
+ {
+  "name": "separate",
+  "kind": "navy",
+  "head": "SEPARATE FEELINGS FROM FACTS",
+  "size": 48,
+  "lines": [
+   "What do I feel?  What do I think?  What do I know?",
+   "What does the evidence support?",
+   "*What does God’s Word teach?"
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "navy",
+  "head": "REPLACE IT",
+  "size": 48,
+  "lines": [
+   "“I feel worthless, so I am worthless.”",
+   "*becomes",
+   "“I feel worthless right now, but feelings are not facts. God calls me His child, and the evidence shows I am valued.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "cream",
+  "head": "PRACTICE: WHEN A STRONG FEELING COMES",
+  "size": 46,
+  "lines": [
+   "I feel …",
+   "I am thinking …",
+   "I am assuming …",
+   "The evidence actually shows …",
+   "*A more accurate view would be …"
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]
