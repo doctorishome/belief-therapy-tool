@@ -65,7 +65,17 @@ ul.clean{padding-left:20px}ul.clean li{margin:5px 0}
 .shelfhead h2{margin:0;border:0;padding:0}
 .shelfhead a{font:bold .88rem Arial,Helvetica,sans-serif;color:var(--navy);text-decoration:none;cursor:pointer}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
-.book{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column}
+.book{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;position:relative}
+.book.pk{border:2px solid #c9a227}
+.pkstar{position:absolute;top:4px;right:4px;z-index:2;width:34px;height:34px;border-radius:50%;background:#c9a227;color:#fff;font:bold 20px/34px Arial,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pklabel{display:inline-block;margin:4px 0 2px;font:bold .78rem Arial,sans-serif;color:#8a6d10;letter-spacing:.3px}
+button.pkbtn{position:absolute;top:4px;right:4px;z-index:3;width:38px;height:38px;border-radius:50%;border:2px solid #c9a227;background:#fff;color:#c9a227;font:bold 22px/1 Arial,sans-serif;cursor:pointer}
+button.pkbtn.on{background:#c9a227;color:#fff}
+.topic.picks{border:2px solid #c9a227;background:#fffaf0}
+#pkbox{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:520px;margin:0 auto;background:#fff;border:2px solid #c9a227;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25);padding:10px 14px;font:15px Arial,sans-serif;color:#12284c}
+#pkbox ol{max-height:140px;overflow:auto;margin:6px 0;padding-left:22px;font-size:13px}
+#pkbox button{font:bold 14px Arial,sans-serif;border-radius:18px;border:1px solid #12284c;background:#12284c;color:#fff;padding:6px 14px;cursor:pointer;margin-right:6px}
+#pkbox button.sec{background:#fff;color:#12284c}
 .book .cv{display:block;height:230px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .book .cv img{max-height:230px;max-width:100%;box-shadow:0 3px 8px rgba(0,0,0,.25);border-radius:2px}
 .book .ph{width:150px;height:220px;border-radius:3px;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:12px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25);border-top:6px solid var(--gold)}
@@ -87,6 +97,15 @@ ul.clean{padding-left:20px}ul.clean li{margin:5px 0}
 <script>
 (function(){
 var view=document.getElementById('view'),q=document.getElementById('q');
+var PM=/[?&]pick=1/.test(location.search),PICKS;
+try{PICKS=JSON.parse(localStorage.getItem('bc-picks')||'null');}catch(e){}
+if(!PM||!PICKS)PICKS=BOOKS.filter(function(b){return b.pick;}).map(function(b){return b.title;});
+function isPick(b){return PICKS.indexOf(b.title)>=0;}
+function savePicks(){try{localStorage.setItem('bc-picks',JSON.stringify(PICKS));}catch(e){}drawBox();}
+function drawBox(){if(!PM)return;var d=document.getElementById('pkbox');if(!d){d=document.createElement('div');d.id='pkbox';document.body.appendChild(d);}
+ d.innerHTML='<b>&#9733; My Personal Picks: '+PICKS.length+'</b> <span style="color:#666">(tap the star on any book)</span><ol>'+PICKS.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol><button type="button" id="pkcopy">Copy list</button><button type="button" class="sec" id="pkhide">Hide</button>';
+ document.getElementById('pkcopy').onclick=function(){var txt='My Personal Picks:\n'+PICKS.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){document.getElementById('pkcopy').textContent='Copied!';},function(){prompt('Copy this list:',txt);});};
+ document.getElementById('pkhide').onclick=function(){d.style.display='none';};}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function key(t){return t.replace(/^(the|a|an)\s+/i,'').toLowerCase();}
 function sorted(list){return list.slice().sort(function(a,b){return key(a.title)<key(b.title)?-1:1;});}
@@ -96,15 +115,19 @@ function ph(b){var c='#12284c';return '<div class="ph" style="background:'+c+'">
 function tile(b){
  var src=b.cover?b.cover:'https://covers.openlibrary.org/b/isbn/'+b.asin+'-M.jpg?default=false';
  var aud={counselors:'For counselors',clients:'For clients',both:'For counselors and clients'}[b.for]||'';
- return '<div class="book"><a class="cv" href="'+link(b)+'" target="_blank" rel="sponsored noopener">'+((b.asin||b.cover)?'<img alt="Cover of '+esc(b.title)+'" src="'+src+'" loading="lazy" data-ph="'+esc(ph(b))+'">':ph(b))+'</a><h3>'+esc(b.title)+'</h3><div class="au">'+esc(b.author)+'</div><p>'+esc(b.note||'')+'</p>'+(aud?'<span class="aud">'+aud+'</span>':'')+'<a class="buy" href="'+link(b)+'" target="_blank" rel="sponsored noopener">View on Amazon</a></div>';}
+ var pk=isPick(b),top=PM?'<button type="button" class="pkbtn'+(pk?' on':'')+'" data-pk="'+esc(b.title)+'" aria-label="Mark as my pick">'+(pk?'&#9733;':'&#9734;')+'</button>':(pk?'<span class="pkstar" title="Dr. Campbell&rsquo;s Pick">&#9733;</span>':'');
+ return '<div class="book'+(pk?' pk':'')+'">'+top+'<a class="cv" href="'+link(b)+'" target="_blank" rel="sponsored noopener">'+((b.asin||b.cover)?'<img alt="Cover of '+esc(b.title)+'" src="'+src+'" loading="lazy" data-ph="'+esc(ph(b))+'">':ph(b))+'</a><h3>'+esc(b.title)+'</h3>'+(pk?'<span class="pklabel">&#9733; Dr. Campbell&rsquo;s Pick</span>':'')+'<div class="au">'+esc(b.author)+'</div><p>'+esc(b.note||'')+'</p>'+(aud?'<span class="aud">'+aud+'</span>':'')+'<a class="buy" href="'+link(b)+'" target="_blank" rel="sponsored noopener">View on Amazon</a></div>';}
 function fixCovers(){view.querySelectorAll('img[data-ph]').forEach(function(im){im.onerror=function(){var d=document.createElement('div');d.innerHTML=im.getAttribute('data-ph');im.parentNode.replaceChild(d.firstChild,im);};if(im.complete&&im.naturalWidth===0)im.onerror();});}
 function shelf(title,list,color){
  view.innerHTML='<div class="shelfhead"><h2'+(color?' style="color:'+color+'"':'')+'>'+esc(title)+'</h2><a id="back">&larr; All topics</a></div>'+(list.length?'<div class="shelf">'+sorted(list).map(tile).join('')+'</div>':'<p class="none">Books for this topic are coming soon.</p>');
- document.getElementById('back').onclick=function(){location.hash='';home();};fixCovers();window.scrollTo(0,0);}
+ document.getElementById('back').onclick=function(){location.hash='';home();};fixCovers();
+ view.querySelectorAll('.pkbtn').forEach(function(btn){btn.onclick=function(e){e.preventDefault();var t=btn.getAttribute('data-pk'),i=PICKS.indexOf(t);if(i>=0)PICKS.splice(i,1);else PICKS.push(t);savePicks();var on=i<0;btn.classList.toggle('on',on);btn.innerHTML=on?'&#9733;':'&#9734;';};});
+ window.scrollTo(0,0);}
 function home(){
- view.innerHTML='<h2>Browse by Topic</h2><div class="topics">'+TOPICS.map(function(t){var n=BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}).length;return '<button type="button" class="topic'+(n?'':' empty')+'" data-t="'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.blurb)+'</span><small>'+(n?n+(n==1?' book':' books'):'Coming soon')+'</small></button>';}).join('')+'</div>';
+ var np=PICKS.length,pc=(np||PM)?'<button type="button" class="topic picks" data-t="picks"><b>&#9733; Dr. Campbell&rsquo;s Personal Picks</b><span>The books Dr. Campbell most often recommends.</span><small>'+(np?np+(np==1?' book':' books'):'Choose your picks')+'</small></button>':'';
+ view.innerHTML='<h2>Browse by Topic</h2><div class="topics">'+pc+TOPICS.map(function(t){var n=BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}).length;return '<button type="button" class="topic'+(n?'':' empty')+'" data-t="'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.blurb)+'</span><small>'+(n?n+(n==1?' book':' books'):'Coming soon')+'</small></button>';}).join('')+'</div>';
  view.querySelectorAll('.topic').forEach(function(b){b.onclick=function(){location.hash='topic='+b.getAttribute('data-t');};});}
-function route(){var m=location.hash.match(/topic=([a-z]+)/);if(m){var t=topic(m[1]);shelf(t.name,BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}));}else if(location.hash==='#all'){shelf('All Books, A to Z',BOOKS);}else home();}
+function route(){drawBox();var m=location.hash.match(/topic=([a-z]+)/);if(m&&m[1]==='picks'){shelf('\u2605 Dr. Campbell\u2019s Personal Picks',BOOKS.filter(isPick));}else if(m){var t=topic(m[1]);shelf(t.name,BOOKS.filter(function(b){return b.topics.indexOf(t.id)>=0;}));}else if(location.hash==='#all'){shelf('All Books, A to Z',BOOKS);}else home();}
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();if(!v){route();return;}shelf('Search results for \u201c'+q.value.trim()+'\u201d',BOOKS.filter(function(b){return (b.title+' '+b.author).toLowerCase().indexOf(v)>=0;}));});
 document.getElementById('all').onclick=function(){q.value='';location.hash='all';};
 document.getElementById('home').onclick=function(){q.value='';location.hash='';home();};
