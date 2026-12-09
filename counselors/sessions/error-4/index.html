@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear This Error in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../../members/cognitive-error-04-selective-attention.html">&larr; Back to Selective Attention</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear This Error in Action</h1>
+<p class="sub">Cognitive Error 4: Selective Attention &middot; about 3 minutes</p>
+<div class="note">A dramatized session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="wei.jpg" class="on" data-k="main" alt="A counselor in a gray sweater talks with Wei, who reads his teacher evaluation in the counseling office">
+<div class="cap" id="cap">Cognitive Error 4: Selective Attention</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="195" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>One line read fifty times: “needs improvement.”</li>
+<li>Asking Wei to read the parts he has been filtering out.</li>
+<li>Counting: eight strengths and one area to grow.</li>
+<li>What an impartial observer would notice.</li>
+<li>How an old belief tells attention what to look for.</li>
+<li>Philippians 4:8–9: think on whatever is true.</li>
+<li>A daily log that builds balanced attention.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Cognitive Error 4: Selective Attention, also called Mental Filtering. Attention is selective by design, but sometimes it locks onto one negative detail and filters out everything else. In this scene, Wei, a thirty-eight-year-old high school chemistry teacher, has just received his annual evaluation.</p>
+<p class="cou"><b>Counselor:</b> You mentioned on the phone that your evaluation upset you.</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[discouraged]</i> My principal wrote that my classroom management “needs improvement.” I’ve read that line probably fifty times. I’m clearly not cut out for this.</p>
+<p class="cou"><b>Counselor:</b> Did you bring the evaluation with you?</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[pause]</i> ... Yes. It’s right here.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[thoughtful]</i> Let’s pause. Wei has read one line fifty times. What do you suppose he has not been reading? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> Would you read me the rest of it? The parts you haven’t been focusing on.</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[reluctant]</i> ... “Lesson plans are thorough and creative. Students consistently describe Mr. Chen as approachable. Lab safety procedures are exemplary. Advanced Placement pass rates rose twelve percent.” <i class="dir">[pause]</i> ... And then the classroom management line.</p>
+<p class="cou"><b>Counselor:</b> How many comments are on that page altogether?</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[slowly]</i> ... Nine. Eight good ones, and one that needs work.</p>
+<p class="cou"><b>Counselor:</b> What would an impartial observer notice about this evaluation?</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[thinking]</i> ... That it’s a strong evaluation with one area to grow. <i class="dir">[sighs]</i> ... When you put it that way, it sounds different.</p>
+<p class="cou"><b>Counselor:</b> Do you think your beliefs about yourself influence which line you notice?</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[pause]</i> ... My father was hard to please. A ninety-eight on a test, and he’d ask about the two points. I guess I learned to look for the two points.</p>
+<p class="nar"><b>Narrator:</b> The counselor didn’t simply tell Wei to think positively. He asked Wei to examine the whole evaluation, favorable, unfavorable, and neutral. Wei also discovered why his attention is drawn to criticism: an old belief about never being good enough.</p>
+<p class="cou"><b>Counselor:</b> Paul gives us a different focus in Philippians 4. “Finally, brothers, whatever is true, whatever is honorable, whatever is right, whatever is pure, whatever is lovely, whatever is admirable, if anything is excellent or praiseworthy, think on these things. Whatever you have learned or received or heard from me, or seen in me, put it into practice. And the God of peace will be with you.”</p>
+<p class="lin"><b>Wei:</b> <i class="dir">[thoughtful]</i> ... Whatever is true. And the eight good comments are true too.</p>
+<p class="cou"><b>Counselor:</b> Exactly. Balanced attention, not just positive thinking. Here’s an assignment. At the end of each day, write down one difficult experience, one positive experience, one neutral one, one thing you learned, and one thing you’re grateful for. We’ll look at where your attention tends to go.</p>
+<p class="nar"><b>Narrator:</b> Let’s review. The counselor noticed that Wei was filtering one criticism out of a mostly positive evaluation. He had Wei read the whole document, asked what an impartial observer would see, and explored how an earlier belief shapes what Wei notices. His old belief had been telling his attention what to look for. Philippians 4 invited Wei to dwell on what is true, and the daily log builds the habit of balanced attention.</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[["part0.mp3", 0.0], ["part1.mp3", 90.044], ["part2.mp3", 180.088]],TOTAL=195.92;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
