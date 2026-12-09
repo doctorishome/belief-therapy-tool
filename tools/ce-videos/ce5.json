@@ -1,0 +1,134 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 5",
+  "title": "Confirmation Bias",
+  "sub": "Seeing What We Already Believe"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*I knew it · see · that proves it · that’s just like him",
+   "“He checked his phone while I was talking. See, he doesn’t respect me.”",
+   "“I missed one question. I knew I wasn’t smart enough.”"
+  ]
+ },
+ {
+  "name": "verdict",
+  "kind": "navy",
+  "head": "THE SEARCH AND THE VERDICT",
+  "size": 48,
+  "lines": [
+   "The brain builds a model.",
+   "Selective attention does the searching.",
+   "Confirmation bias gives the verdict: “Aha, I knew it!”",
+   "*Every verdict makes the model stronger."
+  ]
+ },
+ {
+  "name": "rulers",
+  "kind": "cream",
+  "head": "TWO DIFFERENT RULERS",
+  "size": 48,
+  "lines": [
+   "Evidence that fits the belief is accepted at once.",
+   "Evidence against it is explained away.",
+   "“He scraped the ice off my car? He just wanted something.”",
+   "*The bad things go into the file. The good things don’t count."
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "navy",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 50,
+  "lines": [
+   "The brain wants quick answers, not careful ones.",
+   "It grabs the first explanation that fits the fear and stops looking.",
+   "*The more threatened we feel, the tighter we hold the belief."
+  ]
+ },
+ {
+  "name": "grow",
+  "kind": "cream",
+  "head": "HOW FALSE BELIEFS GROW",
+  "size": 48,
+  "lines": [
+   "Each verdict adds another piece of proof.",
+   "A passing impression hardens into a settled belief.",
+   "The belief feels like a fact because it has been confirmed so many times.",
+   "*But it was the belief that chose the evidence."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "navy",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 48,
+  "lines": [
+   "Long ago: we held firmly to what kept us alive. One bad berry was enough.",
+   "Today: we hold just as firmly to beliefs that are false, and stop testing them.",
+   "*What once kept us safe now keeps us stuck."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 44,
+  "lines": [
+   "What belief are you trying to confirm?",
+   "What evidence might contradict it?",
+   "Would you read this the same way if you believed something else?",
+   "Are you using the same ruler for both sides?",
+   "What would it take to change your mind?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 54,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“The first to state his case seems right until another comes and cross-examines him.”",
+   "*Proverbs 18:17"
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "navy",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“He doesn’t respect me.”",
+   "*becomes",
+   "“Some moments this week stung, and some showed real care. I need to weigh both before I decide.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "cream",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 46,
+  "lines": [
+   "Choose one strongly held belief.",
+   "Write down the evidence for it and the evidence against it.",
+   "Look for what you’ve overlooked and consider another person’s view.",
+   "*Revise the belief if the evidence calls for it."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]
