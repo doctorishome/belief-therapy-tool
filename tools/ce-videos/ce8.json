@@ -1,0 +1,133 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 8",
+  "title": "Fortune Telling",
+  "sub": "Predicting the Future"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*I know · I'll never · it's going to",
+   "“I know I will fail.”",
+   "“The presentation is going to be a disaster.”",
+   "“I will never get another job.”"
+  ]
+ },
+ {
+  "name": "possible",
+  "kind": "navy",
+  "head": "POSSIBLE IS NOT PROBABLE",
+  "size": 48,
+  "lines": [
+   "Almost anything bad is possible.",
+   "Very few bad things are likely.",
+   "*Fortune telling treats a possibility as a certainty."
+  ]
+ },
+ {
+  "name": "alarm",
+  "kind": "cream",
+  "head": "WHEN THE ALARM IS SWITCHED ON",
+  "size": 48,
+  "lines": [
+   "The anxious brain scans ahead for danger.",
+   "It plays the worst outcome again and again.",
+   "*Rehearsing a disaster makes it feel certain."
+  ]
+ },
+ {
+  "name": "selffulfilling",
+  "kind": "navy",
+  "head": "PREDICTIONS CAN COME TRUE",
+  "size": 46,
+  "lines": [
+   "“I’ll fail, so why try?”",
+   "We withdraw, avoid, or give up early.",
+   "*The prediction doesn’t see the future. It shapes it."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: predicting danger let people prepare, and planning ahead protected the family’s food and shelter.",
+   "Today: the same forecasting turns every uncertain tomorrow into a disaster.",
+   "*What once prepared us now paralyzes us."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 42,
+  "lines": [
+   "How do you know this will happen?",
+   "Are you predicting, or weighing the evidence?",
+   "What other outcomes are possible?",
+   "Have your past predictions always been accurate?",
+   "What could you do to make a good outcome more likely?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 50,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“You do not even know what will happen tomorrow!”",
+   "“Instead, you ought to say, ‘If the Lord is willing, we will live and do this or that.’”",
+   "*James 4:14–15"
+  ]
+ },
+ {
+  "name": "plan",
+  "kind": "navy",
+  "head": "PLAN, DON'T PREDICT",
+  "size": 50,
+  "lines": [
+   "Responsible planning prepares for what might happen.",
+   "Fortune telling pretends to know what will happen.",
+   "*Do what is in your control. Trust God with the rest."
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "cream",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“I know I’ll fail the interview.”",
+   "*becomes",
+   "“I might be nervous, but I’ve prepared, and I don’t know how it will go.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "navy",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 44,
+  "lines": [
+   "Write down each negative prediction.",
+   "Estimate how likely it really is.",
+   "List other possible outcomes and what you can control.",
+   "*Later, check whether it came true."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]

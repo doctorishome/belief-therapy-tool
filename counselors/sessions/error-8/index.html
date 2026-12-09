@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear This Error in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../../members/cognitive-error-08-fortune-telling.html">&larr; Back to Fortune Telling</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear This Error in Action</h1>
+<p class="sub">Cognitive Error 8: Fortune Telling &middot; about 3 minutes</p>
+<div class="note">A dramatized session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="layla.jpg" class="on" data-k="main" alt="An East Asian man counselor in a navy sweater leans forward attentively while Layla, a young Lebanese American woman in a cream blouse, sits with her arms folded, looking down with a worried expression">
+<div class="cap" id="cap">Cognitive Error 8: Fortune Telling</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="200" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>“I know I’ll freeze in the interview.”</li>
+<li>“How do you know this will happen?”</li>
+<li>Prediction or evidence?</li>
+<li>Checking her track record of predictions.</li>
+<li>Other possible outcomes, and what she can control.</li>
+<li>James 4 and Matthew 6:34: tomorrow belongs to God.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Cognitive Error 8: Fortune Telling. Fortune telling predicts the future with certainty it hasn’t earned, usually a negative future. The person treats an uncertain tomorrow as though it were already decided. In this scene, Layla, a thirty-one-year-old accountant, has an interview next week for a senior position at her firm.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Last week you said you were thinking about withdrawing your application.</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[resigned]</i> I’m going to. There’s no point. I know I’ll freeze in the interview. I’ll get flustered, they’ll see I’m not senior material, and I won’t get it. I’ll be stuck in the same job forever.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> You sound very sure.</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[pause]</i> ... I am sure. I can see exactly how it’s going to go.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[thoughtful]</i> Let’s pause. Layla is about to withdraw from an opportunity because of a prediction. The interview hasn’t happened yet. What do you think the counselor will ask her? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Layla, how do you know this will happen?</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[hesitant]</i> ... I just know. I get nervous in interviews.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Are you predicting the future, or evaluating the evidence you have?</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[pause]</i> ... Predicting, I guess.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Have your past predictions always been accurate? Think about your last interview.</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[thinking]</i> ... For this job. Five years ago. I was sure I’d bomb that too. <i class="dir">[pause]</i> ... They offered it to me the next day.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> And the CPA exam?</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[slowly]</i> ... I told my husband I’d fail at least two sections. I passed all four the first time.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> So, what other outcomes are possible next week?</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[thinking]</i> ... I could be nervous and still do fine. I could not get it this time but make a good impression for next time. Or I could get it.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Which of those can you influence?</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[steadier]</i> ... I can prepare. Practice answers. My supervisor offered to do a mock interview with me.</p>
+<p class="nar"><b>Narrator:</b> The counselor asked how Layla knew what would happen, and checked her track record of predictions. Then he helped her list other outcomes and focus on what is within her control. Responsible planning is different from pretending to know the future.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> James speaks to this in chapter 4. “You do not even know what will happen tomorrow! What is your life? You are a mist that appears for a little while and then vanishes. Instead, you ought to say, If the Lord is willing, we will live and do this or that.” And Jesus himself said, in Matthew 6:34, “Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own.”</p>
+<p class="lin"><b>Layla:</b> <i class="dir">[thoughtful]</i> ... I’ve been acting like I already know what tomorrow holds. And I don’t.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Here’s an assignment. Write down your prediction about the interview. Estimate how likely it really is. List the other possible outcomes and what’s in your control. Then, after the interview, come back to your prediction and see how accurate it was.</p>
+<p class="nar"><b>Narrator:</b> Let’s review. The counselor asked how Layla knew the outcome, distinguished prediction from evidence, and reviewed how often her past predictions came true. He helped her consider other outcomes and focus on what she could do. Withdrawing would have made her prediction come true. James 4 and Jesus’ words in Matthew 6:34 called for humility about the future and trust in God, and the assignment will let Layla test her prediction against what actually happens.</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[["part0.mp3", 0.0], ["part1.mp3", 90.044], ["part2.mp3", 180.088]],TOTAL=200.07;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
