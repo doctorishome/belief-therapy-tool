@@ -1,0 +1,133 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 9",
+  "title": "Personalization",
+  "sub": "Taking Too Much Responsibility"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*It's my fault · I must have · because of me",
+   "“My friend seems unhappy. I must have done something.”",
+   "“My children are struggling because I failed as a parent.”",
+   "“If someone is upset, I caused it.”"
+  ]
+ },
+ {
+  "name": "spotlight",
+  "kind": "navy",
+  "head": "THE SPOTLIGHT",
+  "size": 46,
+  "lines": [
+   "We see the world from the center of our own lives.",
+   "So we assume we are at the center of everyone else’s.",
+   "*Most of what others feel has little to do with us."
+  ]
+ },
+ {
+  "name": "caring",
+  "kind": "cream",
+  "head": "CARING IS NOT CAUSING",
+  "size": 46,
+  "lines": [
+   "Love makes us care deeply about others.",
+   "But caring does not make us the cause of their pain.",
+   "*We are responsible to them, not for them."
+  ]
+ },
+ {
+  "name": "guilt",
+  "kind": "cream",
+  "head": "TRUE GUILT AND FALSE GUILT",
+  "size": 44,
+  "lines": [
+   "True guilt: I did wrong. Confess, repair, and receive forgiveness.",
+   "False guilt: I feel responsible for what was never mine.",
+   "*Confession heals true guilt. Truth heals false guilt."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: noticing our own mistakes, and caring how others felt, kept the family and group safe.",
+   "Today: the same alertness makes us carry blame for things we did not cause.",
+   "*What once kept the peace now loads us with false guilt."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 42,
+  "lines": [
+   "What evidence shows you caused this?",
+   "What other factors could explain it?",
+   "Is this within your control?",
+   "What responsibility truly belongs to you?",
+   "What would you tell a friend who blamed himself?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 50,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Carry one another’s burdens, and in this way you will fulfill the law of Christ.”",
+   "“For each one should carry his own load.”",
+   "*Galatians 6:2, 5"
+  ]
+ },
+ {
+  "name": "pie",
+  "kind": "navy",
+  "head": "SHARE OUT THE RESPONSIBILITY",
+  "size": 44,
+  "lines": [
+   "List every cause that played a part.",
+   "Give each one its fair share.",
+   "*Put yourself last, and keep only your true share."
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "cream",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“My son is struggling because I failed him.”",
+   "*becomes",
+   "“My son is struggling for many reasons. My part is how I love and help him now.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "navy",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 44,
+  "lines": [
+   "Write down each time you blame yourself.",
+   "List the other causes that played a part.",
+   "Decide what share is truly yours.",
+   "*Act on your share. Give the rest to God."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]

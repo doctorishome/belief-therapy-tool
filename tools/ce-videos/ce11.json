@@ -1,0 +1,133 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 11",
+  "title": "Should Statements",
+  "sub": "Living by Rigid Rules"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*Should · must · ought · have to · supposed to",
+   "“I should never feel angry.”",
+   "“A good Christian would never doubt.”",
+   "“Life should be fair.”"
+  ]
+ },
+ {
+  "name": "direction",
+  "kind": "navy",
+  "head": "WHERE THE RULE POINTS",
+  "size": 44,
+  "lines": [
+   "Aimed at myself: guilt, shame, and anxiety.",
+   "Aimed at others: anger and resentment.",
+   "*Aimed at life: bitterness and despair."
+  ]
+ },
+ {
+  "name": "ellis",
+  "kind": "cream",
+  "head": "THREE COMMON DEMANDS",
+  "size": 44,
+  "lines": [
+   "I must do well and win everyone’s approval.",
+   "Others must treat me fairly.",
+   "*Life must be comfortable and easy."
+  ]
+ },
+ {
+  "name": "traditions",
+  "kind": "navy",
+  "head": "GOD’S COMMANDS OR HUMAN RULES?",
+  "size": 44,
+  "lines": [
+   "God’s commands are good, and we keep them by grace.",
+   "Many shoulds are traditions learned at home or in church.",
+   "*Ask where each rule came from."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: learning the group’s rules quickly, and keeping them, meant belonging and survival.",
+   "Today: the same rule-keeping turns preferences into demands.",
+   "*Breaking a rule still feels like danger."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 42,
+  "lines": [
+   "What rule are you holding yourself to?",
+   "Where did this rule come from?",
+   "Is it God’s command, or a human tradition?",
+   "Could anyone keep this rule all the time?",
+   "What would grace look like here?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 46,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Come to Me, all you who are weary and burdened, and I will give you rest.”",
+   "“For My yoke is easy and My burden is light.”",
+   "*Matthew 11:28, 30"
+  ]
+ },
+ {
+  "name": "prefer",
+  "kind": "navy",
+  "head": "FROM MUST TO PREFER",
+  "size": 48,
+  "lines": [
+   "“I must” becomes “I would prefer.”",
+   "The goal stays. The threat goes.",
+   "*Disappointment replaces panic. Concern replaces rage."
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "cream",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“A good Christian should never feel anxious.”",
+   "*becomes",
+   "“I would prefer to feel calm, and when I’m anxious, I can bring it to God.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "navy",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 44,
+  "lines": [
+   "Write down each should, must, or ought.",
+   "Note how you felt when it was broken.",
+   "Ask where the rule came from.",
+   "*Rewrite it as a preference."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]

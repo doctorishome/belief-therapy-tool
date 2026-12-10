@@ -1,0 +1,133 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 10",
+  "title": "Faulty Causal Reasoning",
+  "sub": "Seeing Causes That Aren't There"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*Ever since · because I · that's why",
+   "“I lost my job. God must be punishing me.”",
+   "“We argued, and then I got sick.”",
+   "“This is my lucky machine.”"
+  ]
+ },
+ {
+  "name": "after",
+  "kind": "navy",
+  "head": "AFTER THIS IS NOT BECAUSE OF THIS",
+  "size": 44,
+  "lines": [
+   "One event came first. The other came next.",
+   "That order alone proves nothing.",
+   "*Sequence is not cause."
+  ]
+ },
+ {
+  "name": "together",
+  "kind": "cream",
+  "head": "TOGETHER IS NOT CAUSE",
+  "size": 44,
+  "lines": [
+   "Ice cream sales and drownings both rise in summer.",
+   "Ice cream does not cause drowning. Hot weather drives both.",
+   "*Look for the hidden third factor."
+  ]
+ },
+ {
+  "name": "superstition",
+  "kind": "navy",
+  "head": "SUPERSTITION AND GAMBLING",
+  "size": 42,
+  "lines": [
+   "A reward that comes now and then is hard to forget.",
+   "So we repeat whatever we did just before it.",
+   "*Lucky socks and lucky machines are learned, not real."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: linking events, like “I ate this and got sick,” prevented harm the next time.",
+   "Today: the same quick linking sees causes and punishments that are not there.",
+   "*What once protected us now misleads us."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 42,
+  "lines": [
+   "What evidence shows one caused the other?",
+   "Could it be coincidence?",
+   "Could a third factor explain both?",
+   "How often did you do the same thing with no result?",
+   "Are you assigning motives to God without grounds?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 48,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Rabbi, who sinned, this man or his parents, that he was born blind?”",
+   "“Neither this man nor his parents sinned, but this happened so that the works of God would be displayed in him.”",
+   "*John 9:2–3"
+  ]
+ },
+ {
+  "name": "humble",
+  "kind": "navy",
+  "head": "BE HUMBLE ABOUT CAUSES",
+  "size": 46,
+  "lines": [
+   "Suffering is not always punishment.",
+   "Good events are not always rewards.",
+   "*Be slow to name God’s reasons."
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "cream",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“I lost my job, so God is punishing me.”",
+   "*becomes",
+   "“I lost my job, and I don’t know all the reasons. God has not stopped loving me.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "navy",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 44,
+  "lines": [
+   "Write down a cause you are sure of.",
+   "List the evidence for and against it.",
+   "List other possible causes.",
+   "*Count the times it didn’t happen."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]

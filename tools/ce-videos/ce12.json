@@ -1,0 +1,133 @@
+[
+ {
+  "name": "title",
+  "kind": "title",
+  "eyebrow": "COGNITIVE ERROR 12",
+  "title": "Labeling",
+  "sub": "Turning One Moment into an Identity"
+ },
+ {
+  "name": "listen",
+  "kind": "cream",
+  "head": "LISTEN FOR",
+  "italic": true,
+  "lines": [
+   "*I am a… · I’m such a… · He is a…",
+   "“I failed the test. I am a failure.”",
+   "“He forgot my birthday. He is selfish.”",
+   "“I lost my temper. I am a terrible mother.”"
+  ]
+ },
+ {
+  "name": "moment",
+  "kind": "navy",
+  "head": "A MOMENT IS NOT AN IDENTITY",
+  "size": 46,
+  "lines": [
+   "A label takes one moment and makes it permanent.",
+   "It leaves no room for growth, change, or grace.",
+   "*Describe the behavior, not the person."
+  ]
+ },
+ {
+  "name": "core",
+  "kind": "cream",
+  "head": "THE ROAD TO CORE FALSE BELIEFS",
+  "size": 44,
+  "lines": [
+   "Overgeneralizing says: “This will always happen.”",
+   "Labeling says: “This is who I am.”",
+   "*“I am worthless” and “I am unlovable” are labels."
+  ]
+ },
+ {
+  "name": "team",
+  "kind": "navy",
+  "head": "SHOULDS AND LABELS WORK AS A TEAM",
+  "size": 44,
+  "lines": [
+   "The should sets the rule: “I should never fail.”",
+   "The label gives the verdict: “I am a failure.”",
+   "*Challenge the rule and the verdict."
+  ]
+ },
+ {
+  "name": "design",
+  "kind": "cream",
+  "head": "WHY GOD BUILT US THIS WAY",
+  "size": 46,
+  "lines": [
+   "Long ago: sorting people quickly as safe or dangerous, friend or enemy, could save a life.",
+   "Today: the same quick sorting stamps a permanent label on ourselves and others.",
+   "*What once protected us now condemns us."
+  ]
+ },
+ {
+  "name": "challenge",
+  "kind": "cream",
+  "head": "CHALLENGE IT",
+  "italic": true,
+  "size": 42,
+  "lines": [
+   "What exactly happened? Describe the behavior.",
+   "Does one action define a whole person?",
+   "What evidence does not fit the label?",
+   "Who first gave you this label?",
+   "How does God describe those who belong to Him?"
+  ]
+ },
+ {
+  "name": "scripture",
+  "kind": "cream",
+  "head": "",
+  "italic": true,
+  "size": 46,
+  "foot": "BEREAN STANDARD BIBLE",
+  "lines": [
+   "“Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!”",
+   "“For we are God’s workmanship, created in Christ Jesus to do good works.”",
+   "*2 Corinthians 5:17; Ephesians 2:10"
+  ]
+ },
+ {
+  "name": "describe",
+  "kind": "navy",
+  "head": "DESCRIBE, DON’T LABEL",
+  "size": 44,
+  "lines": [
+   "Specific, not sweeping.",
+   "About the behavior, not the person.",
+   "*Leaving room for change."
+  ]
+ },
+ {
+  "name": "replace",
+  "kind": "cream",
+  "head": "REPLACE IT",
+  "size": 50,
+  "lines": [
+   "“I lost my temper. I am a terrible mother.”",
+   "*becomes",
+   "“I lost my temper this morning. I can apologize, and I can learn from it.”"
+  ]
+ },
+ {
+  "name": "practice",
+  "kind": "navy",
+  "head": "PRACTICE FOR ONE WEEK",
+  "size": 44,
+  "lines": [
+   "Write down each label you use.",
+   "Write the behavior that triggered it.",
+   "Rewrite it as a description of the behavior.",
+   "*List three facts that do not fit the label."
+  ]
+ },
+ {
+  "name": "end",
+  "kind": "end",
+  "eyebrow": "NEXT",
+  "title": "Hear This Error in Action",
+  "sub": "A counseling session"
+ }
+]
