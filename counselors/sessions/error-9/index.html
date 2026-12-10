@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear This Error in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../../members/cognitive-error-09-personalization.html">&larr; Back to Personalization</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear This Error in Action</h1>
+<p class="sub">Cognitive Error 9: Personalization &middot; about 3½ minutes</p>
+<div class="note">A dramatized session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="andres.jpg" class="on" data-k="main" alt="A Black woman counselor in a cream cardigan sits with a notebook and listens kindly while Andrés, a Colombian American electrician in a work shirt and jeans, leans forward with his hands clasped, looking down">
+<div class="cap" id="cap">Cognitive Error 9: Personalization</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="214" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>“It’s my fault. I failed him as a father.”</li>
+<li>“What evidence tells you that you caused this?”</li>
+<li>Other causes: the breakup, the anxiety, the choice of major.</li>
+<li>His brother and sister: same father, same overtime.</li>
+<li>Sorting responsibility: his, Mateo’s, shared, and no one’s.</li>
+<li>Galatians 6: carry one another’s burdens, and each carries his own load.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Cognitive Error 9: Personalization. Personalization takes on too much responsibility for events, or for other people’s choices, that have many causes, or may have nothing to do with us at all. It leads to excessive guilt, shame, and self-blame. In this scene, Andrés, a forty-eight-year-old electrician and father of three, is in his second session.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> You said on the phone that this has been a hard month.</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[heavy, clear]</i> My son Mateo dropped out of college. He’s nineteen. He told us last week he stopped going to classes in October. He’s sleeping all day, he won’t talk to us. <i class="dir">[pause]</i> ... It’s my fault. I worked too much when he was little. I failed him as a father.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> I can hear how much you love him.</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[voice tight]</i> ... I do. That’s why this is killing me.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[thoughtful]</i> Let’s pause. Andrés has taken the whole weight of his son’s struggles onto himself. What does the counselor need to help him sort out? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Andrés, what evidence tells you that you caused this?</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[firmly]</i> ... I wasn’t home enough. I worked overtime for years.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Why did you work overtime?</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[slowly]</i> ... So we could pay for the house. So the kids could go to a good school. So Mateo could go to college.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Are there other things that might explain what Mateo is going through?</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[thinking]</i> ... His girlfriend broke up with him in September. He’s been anxious since high school. And he picked engineering because his friends did, not because he wanted it.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> How about his brother and sister? Same father, same overtime.</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[pause]</i> ... They’re doing fine. My daughter is a nurse.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> So, let’s sort this out. What responsibility truly belongs to you? What belongs to Mateo? And what was beyond anyone’s control?</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[thoughtful]</i> ... Mine is how I respond now. Mateo’s is his choices. The breakup, the anxiety... nobody planned that.</p>
+<p class="nar"><b>Narrator:</b> The counselor didn’t tell Andrés he had no responsibility. She helped him look at other explanations, and then sort his responsibilities from shared ones, from Mateo’s own, and from circumstances beyond anyone’s control.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Paul holds two truths together in Galatians 6. “Carry one another’s burdens, and in this way you will fulfill the law of Christ.” And just a few verses later: “For each one should carry his own load.” We help carry each other’s burdens. But each person also carries his own load.</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[realizing]</i> ... So I can help carry Mateo’s burden. But I can’t carry his whole load for him.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> That’s it. Caring for someone isn’t the same as being responsible for everything that happens to them. Is there something constructive you could do this week?</p>
+<p class="lin"><b>Andrés:</b> <i class="dir">[steadier]</i> ... Take him to breakfast. Just listen. And ask if he’d see someone about the anxiety.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Here’s an assignment. When the guilt comes, write down what happened, what you actually did, what responsibility is yours, what belongs to someone else, what was beyond control, and whether there’s anything constructive to do now.</p>
+<p class="nar"><b>Narrator:</b> Let’s review. The counselor honored Andrés’s love for his son while asking what evidence showed he caused the problem. She helped him consider other causes and sort responsibility into what is his, what is shared, what is Mateo’s, and what no one controls. Galatians 6 showed that carrying one another’s burdens is not the same as carrying another person’s whole load. And Andrés left with something constructive to do.</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[["part0.mp3", 0.0], ["part1.mp3", 90.044], ["part2.mp3", 180.088]],TOTAL=214.05;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
