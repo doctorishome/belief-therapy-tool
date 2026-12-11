@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear This Error in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../../members/cognitive-error-12-labeling.html">&larr; Back to Labeling</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear This Error in Action</h1>
+<p class="sub">Cognitive Error 12: Labeling &middot; about 3½ minutes</p>
+<div class="note">A dramatized session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="meseret.jpg" class="on" data-k="main" alt="An East Asian man counselor in a charcoal sweater leans forward and listens while Meseret, an Ethiopian American woman in a green blouse and head wrap, sits with her hand over her mouth, regretful">
+<div class="cap" id="cap">Cognitive Error 12: Labeling</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="214" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>“I am a terrible mother. I’m just an angry person.”</li>
+<li>Describe the behavior, not the label.</li>
+<li>What she did afterward: apologized and made a shoe spot together.</li>
+<li>Evidence that doesn’t fit the label.</li>
+<li>Where the label first came from.</li>
+<li>2 Corinthians 5 and Ephesians 2: God’s name for His people.</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Cognitive Error 12: Labeling. Labeling turns a single event or behavior into a fixed identity. Instead of saying, “I made a mistake,” the person concludes, “I am a failure.” Listen for words like I am a, I’m such a, and he is a. In this scene, Meseret, a forty-year-old nurse and mother of three, is in her third session.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> How was your week?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[frustrated, clear]</i> Bad. Thursday morning, we were late for school again. My son couldn’t find his shoes, and I yelled at him. Loud. He cried the whole way to school. I am a terrible mother. I’m just an angry person. That’s who I am.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> That morning clearly still weighs on you.</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[pause]</i> ... I keep seeing his face.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[thoughtful]</i> Let’s pause. Meseret lost her temper one morning. In her mind, that moment has become her identity: a terrible mother, an angry person. What do you think the counselor will want to separate? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Meseret, let’s start with what exactly happened. Describe the behavior, not the label.</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[slowly]</i> ... I raised my voice at my son because we were late and he couldn’t find his shoes.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> And after you dropped him off?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[thinking]</i> ... I called the school at lunch and asked to talk to him. I told him I was sorry. That night, we made a shoe spot by the door together.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Does one action on Thursday morning define a whole person?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[hesitant]</i> ... It feels like it does.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> What evidence doesn’t fit the label “terrible mother”?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[thinking]</i> ... I read to them every night. I sit up with them when they’re sick. I took my daughter to every one of her physical therapy appointments last year.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> And who first called you an angry person?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[pause]</i> ... My aunt, after I moved here as a teenager. I talked back once, and she said, “You’re just an angry girl.” I guess I believed her.</p>
+<p class="nar"><b>Narrator:</b> The counselor asked for a description of the behavior instead of the label. He looked for evidence that didn’t fit, and asked where the label first came from. A label takes one moment and makes it permanent. It leaves no room for growth, for change, or for grace.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> God gives His people a different name. In Second Corinthians 5, Paul says, “Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!” And Ephesians 2 says, “For we are God’s workmanship, created in Christ Jesus to do good works, which God prepared in advance as our way of life.” Which name do you want to live from?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[moved]</i> ... His.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> So, how could you describe Thursday accurately?</p>
+<p class="lin"><b>Meseret:</b> <i class="dir">[steadier]</i> ... “I lost my temper this morning. I apologized, and I can learn from it. I’m a loving mother who had a hard morning.”</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[unhurried]</i> Here’s an assignment. This week, write down each label you use, for yourself or for others. Write the behavior that triggered it. Rewrite it as a description of the behavior only. Then list three facts that don’t fit the label.</p>
+<p class="nar"><b>Narrator:</b> Let’s review. The counselor helped Meseret describe the behavior instead of applying a label. He asked whether one action defines a whole person, and helped her find the evidence that didn’t fit. They traced the label back to its source. Second Corinthians 5 and Ephesians 2 gave her God’s description of her identity. Accurate descriptions are specific, about behavior, and leave room for change. Labels do the opposite.</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[["part0.mp3", 0.0], ["part1.mp3", 90.044], ["part2.mp3", 180.088]],TOTAL=214.62;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear This Error in Action | Belief Counseling</title>
+<style>
+body{margin:0;background:#fbf8f2;color:#2b2b2b;font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:#8A6A1F;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#1F3864}
+h1{color:#1F3864;font-size:30px;margin:18px 0 4px} h2{color:#1F3864;font-size:22px;margin:30px 0 8px}
+h3{color:#1F3864;font-size:19px;margin:26px 0 6px;border-bottom:1px solid #e3d8c3;padding-bottom:3px}
+.sub{color:#6b5a35;font:15px Arial,sans-serif;margin:0 0 14px}
+.note{font:14px Arial,sans-serif;color:#555;background:#f1ebde;border-left:4px solid #8A6A1F;padding:8px 12px;margin:12px 0}
+.stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.18);aspect-ratio:16/9;background:#ddd}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.stage img.on{opacity:1}
+.cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:600 15px Arial,sans-serif;padding:24px 14px 10px}
+.player{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:12px 14px;margin-top:12px}
+.ctrls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ctrls button{background:#1F3864;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 15px Arial,sans-serif;cursor:pointer;min-width:96px}
+.ctrls button.play{background:#8A6A1F;min-width:110px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font:14px Arial,sans-serif;color:#555}
+.bar input{flex:1;accent-color:#8A6A1F}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.parts button{background:#f1ebde;border:1px solid #d9c9a6;color:#4a3c1a;border-radius:14px;padding:3px 11px;font:13px Arial,sans-serif;cursor:pointer}
+.parts button.cur{background:#8A6A1F;color:#fff;border-color:#8A6A1F}
+ul.listen li{margin:4px 0}
+.script p{margin:8px 0} .nar{background:#f6f2ea;padding:6px 10px;border-radius:4px} .nar b{color:#8A6A1F} .cou b{color:#1F3864} .lin b{color:#7A2E2E}
+i.dir{color:#888;font-size:14px}
+.foot{font:13px Arial,sans-serif;color:#777;margin-top:30px;border-top:1px solid #e3d8c3;padding-top:10px}
+@media print{.player,.stage,.top,.btn{display:none}}
+</style></head><body><div class="wrap" id="top">
+<div class="top"><a class="btn dark" href="../../../members/cognitive-error-11-should-statements.html">&larr; Back to Should Statements</a><button class="btn" onclick="document.getElementById('script').scrollIntoView({behavior:'smooth'})">Read the script</button></div>
+<h1>Hear This Error in Action</h1>
+<p class="sub">Cognitive Error 11: Should Statements &middot; about 4 minutes</p>
+<div class="note">A dramatized session with a fictional client, voiced by AI, for training. A narrator pauses the scene to point out what the counselor is doing and why.</div>
+<div class="stage" id="stage">
+<img src="joy.jpg" class="on" data-k="main" alt="A Hispanic woman counselor in a gray cardigan listens while Joy, a Filipino American woman in a mustard sweater, sits with her hand on her chest and her eyes closed, anxious">
+<div class="cap" id="cap">Cognitive Error 11: Should Statements</div></div>
+<div class="player">
+<audio id="au" src="part0.mp3" preload="auto"></audio>
+<div class="ctrls"><button onclick="sk(-10)">&#8634; Back 10</button><button class="play" id="pp" onclick="tg()">&#9654; Play</button><button onclick="au.pause();go(0,false)">&#9632; Stop</button><button onclick="sk(10)">Forward 10 &#8635;</button></div>
+<div class="bar"><span id="t0">0:00</span><input type="range" id="rg" min="0" max="233" step="1" value="0"><span id="t1">0:00</span></div>
+</div>
+<h2>What to listen for</h2>
+<ul class="listen">
+<li>“A good Christian should never feel anxious.”</li>
+<li>Where did the rule come from: God’s command or a human tradition?</li>
+<li>Could anyone keep this rule all the time?</li>
+<li>Jesus was deeply troubled and distressed in Gethsemane.</li>
+<li>Matthew 11: a heavy yoke or Christ’s easy one.</li>
+<li>Changing “I must” to “I would prefer.”</li>
+</ul>
+<h2 id="script">The script</h2>
+<p><button class="btn" onclick="window.print()">Print the script</button></p>
+<div class="script">
+<p class="nar"><b>Narrator:</b> <i class="dir">[warm, measured]</i> Cognitive Error 11: Should Statements. Should statements are rigid rules we hold for ourselves, for other people, or for life. Listen for words like should, must, ought, and have to. When the rule is broken, we feel guilt and anxiety, or anger and resentment. In this scene, Joy, a thirty-six-year-old worship leader and mother of two, is in her second session.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Last week you mentioned panic attacks before Sunday services.</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[ashamed, clear]</i> Two more this month. Right before I walked on stage. And I’m so ashamed. A worship leader shouldn’t have panic attacks. A good Christian should never feel anxious. I should have more faith than this. I must be doing something wrong.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> That’s a lot of shoulds.</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[pause]</i> ... I hadn’t noticed. But yes. I live by them.</p>
+<p class="nar"><b>Narrator:</b> <i class="dir">[thoughtful]</i> Let’s pause. Joy is suffering from anxiety. But she is also suffering from the rules she holds about her anxiety. Each should adds shame on top of the fear. What might the counselor want to explore? <i class="dir">[long pause]</i> Listen.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Joy, let’s take one of them. “A good Christian should never feel anxious.” Where did that rule come from?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[thinking]</i> ... My mother, I think. When I was worried as a girl, she’d say, “Worry is a sin. Just pray harder.” And our church back home said the same thing.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Is that rule God’s command, or a human tradition?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[hesitant]</i> ... I always assumed it was God’s.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Jesus Himself was “deeply troubled and distressed” in the garden of Gethsemane, the night before He died. Was He failing as a believer?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[firmly]</i> ... No. Of course not.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Could anyone keep this rule, never feeling anxious, all the time?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[half laughing]</i> ... No one I know. Not even my pastor.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> So, what happens inside you when the rule is broken?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[slowly]</i> ... I feel guilty for being anxious. And then the guilt makes me more anxious. It spirals.</p>
+<p class="nar"><b>Narrator:</b> The counselor didn’t argue with Joy’s faith. She helped her name the rule, find where it came from, and ask whether it was God’s command or a human tradition. Jesus warned the religious leaders, “You have disregarded the commandment of God to keep the tradition of men.” Many shoulds sound spiritual but were learned from people.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Jesus gives a very different invitation in Matthew 11. “Come to Me, all you who are weary and burdened, and I will give you rest. Take My yoke upon you and learn from Me; for I am gentle and humble in heart, and you will find rest for your souls. For My yoke is easy and My burden is light.” Does your rule feel like an easy yoke?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[pause]</i> ... It feels like a heavy one.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> What if you changed “I must” to “I would prefer”? How might you say it?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[thoughtful]</i> ... “I would prefer to feel calm before I lead. But when I’m anxious, I can bring it to God, and He can still use me.”</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> How does that feel compared with the first one?</p>
+<p class="lin"><b>Joy:</b> <i class="dir">[relieved]</i> ... Like I can breathe.</p>
+<p class="cou"><b>Counselor:</b> <i class="dir">[warm]</i> Here’s an assignment. This week, write down each should, must, or ought you notice. Note how you felt when the rule was broken. Ask where the rule came from, and whether it’s God’s command or a human tradition. Then rewrite it as a preference.</p>
+<p class="nar"><b>Narrator:</b> Let’s review. The counselor noticed Joy’s should statements and helped her name one rigid rule. She asked where the rule came from, whether it was God’s command or a human tradition, and whether anyone could keep it. Jesus’s own distress in Gethsemane showed that anxiety is not failure. Matthew 11 contrasted a heavy, man-made yoke with Christ’s easy one. And changing “I must” to “I would prefer” kept the goal while removing the shame.</p>
+</div>
+<div class="foot">&copy; 2026 Brian Campbell, Ph.D. All rights reserved. Fictional client created for training; voices generated with AI. Scripture quotation from the Berean Standard Bible.<br><a href="#top">Back to top &uarr;</a></div>
+</div>
+<script>
+const au=document.getElementById('au'),pp=document.getElementById('pp'),rg=document.getElementById('rg');
+const SEG=[["part0.mp3", 0.0], ["part1.mp3", 90.044], ["part2.mp3", 180.088]],TOTAL=233.74;
+let si=0;
+function now(){return SEG[si][1]+(au.currentTime||0)}
+function go(t,play){t=Math.min(Math.max(0,t),TOTAL-0.5);let k=0;SEG.forEach((g,i)=>{if(t>=g[1])k=i});const off=t-SEG[k][1];
+ if(k!==si){si=k;au.src=SEG[k][0];au.addEventListener('loadedmetadata',function h(){au.removeEventListener('loadedmetadata',h);au.currentTime=off;if(play)au.play().catch(()=>{});upd()});au.load()}
+ else{au.currentTime=off;if(play)au.play().catch(()=>{})}upd(t)}
+function f(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function sk(d){go(now()+d,!au.paused)}
+function tg(){au.paused?au.play().catch(()=>{}):au.pause()}
+function upd(tt){const t=(typeof tt==='number')?tt:now();document.getElementById('t0').textContent=f(t);if(!rg.dragging)rg.value=t;
+pp.innerHTML=au.paused?'&#9654; Play':'&#10074;&#10074; Pause'}
+au.addEventListener('timeupdate',()=>upd());au.addEventListener('play',()=>upd());au.addEventListener('pause',()=>upd());
+au.addEventListener('ended',()=>{if(si<SEG.length-1){si++;au.src=SEG[si][0];au.load();au.play().catch(()=>{})}else{upd()}});
+document.getElementById('t1').textContent=f(TOTAL);
+rg.addEventListener('input',()=>{rg.dragging=true;document.getElementById('t0').textContent=f(rg.value)});
+rg.addEventListener('change',()=>{rg.dragging=false;go(+rg.value,!au.paused)});
+upd();
+</script><script>/* Inside the Wix page, show this page from its top. */(function(){try{if(window.top!==window){var t=document.getElementById("top")||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
