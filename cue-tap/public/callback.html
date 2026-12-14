@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signing in… · Cue Tap</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header><img src="/icons/icon-192.png" alt=""><div><h1>Cue Tap</h1></div></header>
+  <div class="card"><p id="m">Finishing your sign-in…</p></div>
+</main>
+<script>
+(async () => {
+  const m = document.getElementById('m');
+  const h = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', '/callback');
+  if (h.get('error') || !h.get('code')) { m.textContent = 'Sign-in was not completed. Please go back to Cue Tap and try again.'; return; }
+  try {
+    const r = await fetch('/api/login/finish', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: h.get('code'), state: h.get('state') }) });
+    const d = await r.json();
+    if (d.error === 'not_member') { m.textContent = 'You are signed in, but we could not find an active Counselors\' Room membership on your account. Cue Tap is included with membership.'; return; }
+    if (!d.ok) { m.textContent = 'Sign-in took too long or could not be finished. Please go back to Cue Tap and try again.'; return; }
+    if (localStorage.getItem('cuetap.linkId') === d.linkId) {
+      localStorage.setItem('cuetap.token', d.token);
+      localStorage.setItem('cuetap.name', d.name || '');
+      localStorage.removeItem('cuetap.linkId');
+      location.replace('/');
+      return;
+    }
+    m.innerHTML = '<strong>You are signed in.</strong><br>Now go back to Cue Tap. If you see <strong>Done</strong> at the top of this page, tap it.';
+  } catch (e) {
+    m.textContent = 'Something went wrong. Please go back to Cue Tap and try again.';
+  }
+})();
+</script>
+</body>
+</html>

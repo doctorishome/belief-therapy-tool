@@ -1,0 +1,21 @@
+{
+  "name": "cue-tap",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DEVICE", "class_name": "Device" },
+      { "name": "REGISTRY", "class_name": "Registry" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Device", "Registry"] }],
+  "vars": {
+    // Client ID of the Wix "OAuth app" on the Belief Counseling site (public, not a secret).
+    "WIX_CLIENT_ID": "",
+    // Leave empty to count any active pricing plan as membership, or list plan IDs separated by commas.
+    "MEMBER_PLAN_IDS": "",
+    "VAPID_SUBJECT": "https://www.beliefcounselor.com"
+  },
+  "observability": { "enabled": true }
+}

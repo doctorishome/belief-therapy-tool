@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cue Tap</title>
+<meta name="theme-color" content="#26344a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cue Tap">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="/icons/icon-192.png" alt="">
+    <div><h1>Cue Tap</h1><p class="sub">A gentle tap to relax, from Belief Counseling</p></div>
+  </header>
+
+  <p id="loading">Loading…</p>
+
+  <!-- iPhone in Safari: must add to Home Screen first -->
+  <section id="ios-install" class="card gold hidden">
+    <h2>First, add Cue Tap to your Home Screen</h2>
+    <p>iPhones only allow taps from Cue Tap after it is on your Home Screen.</p>
+    <ol class="steps">
+      <li>Tap the <strong>Share</strong> button (a square with an arrow pointing up). On newer iPhones, tap the three dots <strong>•••</strong> first, then <strong>Share</strong>.</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      <li>If you see <strong>Open as Web App</strong>, leave it turned on. Then tap <strong>Add</strong>.</li>
+      <li>Close Safari and open <strong>Cue Tap</strong> from your Home Screen.</li>
+    </ol>
+    <a class="btn plain" href="/help-iphone">Full iPhone instructions</a>
+  </section>
+
+  <section id="unsupported" class="card hidden">
+    <h2>This phone or browser can't receive taps</h2>
+    <p id="unsupported-why"></p>
+  </section>
+
+  <section id="preview" class="card hidden">
+    <h2>Preview</h2>
+    <p>This is a private test copy of Cue Tap. It works the same as the member version, without signing in.</p>
+    <button id="previewbtn" class="primary">Begin</button>
+    <p id="preview-msg" class="msg hidden"></p>
+  </section>
+
+  <section id="signed-out" class="card hidden">
+    <h2>Sign in</h2>
+    <p>Cue Tap is part of your Counselors' Room membership. Sign in with the email and password you use on beliefcounselor.com.</p>
+    <button id="signin" class="primary">Sign in</button>
+    <p id="signin-wait" class="note hidden">After you sign in, come back to this page. It will update by itself.</p>
+    <p id="signin-msg" class="msg hidden"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <p id="status" class="status off">Cue Tap is off.</p>
+      <p id="hello" class="note"></p>
+      <p id="app-msg" class="msg hidden"></p>
+    </div>
+
+    <div class="card">
+      <label for="words">Your cue words</label>
+      <input type="text" id="words" maxlength="80" placeholder="Let go … Let God">
+      <p class="note">These words appear with every tap.</p>
+
+      <h2>How often</h2>
+      <div class="choice">
+        <label><input type="radio" name="mode" value="fixed" checked><span>Fixed timing</span></label>
+        <label><input type="radio" name="mode" value="random"><span>Random timing</span></label>
+      </div>
+      <div id="fixed-box">
+        <label for="everyMin">Tap me every</label>
+        <select id="everyMin"></select>
+      </div>
+      <div id="random-box" class="hidden">
+        <label for="perHour">Tap me about</label>
+        <select id="perHour"></select>
+      </div>
+
+      <h2>Active hours</h2>
+      <div class="row">
+        <div><label for="start">From</label><input type="time" id="start" value="08:00"></div>
+        <div><label for="end">Until</label><input type="time" id="end" value="21:00"></div>
+      </div>
+      <p class="note" id="tznote"></p>
+
+      <button id="startbtn" class="start">Start</button>
+      <button id="savebtn" class="primary hidden">Save changes</button>
+      <button id="stopbtn" class="plain hidden">Stop</button>
+      <button id="testbtn" class="plain">Send a test tap</button>
+    </div>
+
+    <p class="note">Need help? <a href="/help-iphone">iPhone instructions</a> · <a href="/help-android">Android instructions</a></p>
+    <button id="signout" class="linkish">Sign out of Cue Tap</button>
+  </section>
+
+  <footer>© Dr. Brian Campbell · Belief Counseling · beliefcounselor.com</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
