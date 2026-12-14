@@ -5,8 +5,9 @@ Usage: python3 add_toc.py INPUT.pdf OUTPUT.pdf
 
 Reads the PDF's existing bookmarks (chapters and their sub-headings), draws
 Contents pages in the manual's own fonts and colors, puts them in front of
-page 1, and makes every entry a link to its heading. Nothing else in the
-document changes. Run it again after any rebuild of the manual's PDF.
+page 1, and makes every entry a link to its heading. Every page after the
+Contents also gets a small "Back to Contents" link at the top right, in the
+header line. Nothing else in the document changes. Run it again after any rebuild of the manual's PDF.
 """
 import io
 import sys
@@ -157,6 +158,25 @@ def draw(pages, shift):
     return buf, links
 
 
+BACK_TEXT = "Back to Contents"
+BACK_Y = 747.6      # same line as the running header
+
+
+def add_link(writer, page, rect, target, left, top):
+    annot = DictionaryObject({
+        NameObject("/Type"): NameObject("/Annot"),
+        NameObject("/Subtype"): NameObject("/Link"),
+        NameObject("/Rect"): ArrayObject([FloatObject(v) for v in rect]),
+        NameObject("/Border"): ArrayObject([NumberObject(0)] * 3),
+        NameObject("/Dest"): ArrayObject([
+            target.indirect_reference, NameObject("/XYZ"),
+            FloatObject(left), FloatObject(top), NumberObject(0)]),
+    })
+    if "/Annots" not in page:
+        page[NameObject("/Annots")] = ArrayObject()
+    page["/Annots"].append(writer._add_object(annot))
+
+
 def main(src, dst):
     reader = pypdf.PdfReader(src)
     entries = outline_entries(reader)
@@ -170,19 +190,25 @@ def main(src, dst):
         writer.insert_page(pg, index=i)
 
     for L in links:
-        annot = DictionaryObject({
-            NameObject("/Type"): NameObject("/Annot"),
-            NameObject("/Subtype"): NameObject("/Link"),
-            NameObject("/Rect"): ArrayObject([FloatObject(v) for v in L["rect"]]),
-            NameObject("/Border"): ArrayObject([NumberObject(0)] * 3),
-            NameObject("/Dest"): ArrayObject([
-                writer.pages[L["page"] + n].indirect_reference, NameObject("/XYZ"),
-                FloatObject(L["left"]), FloatObject(L["top"]), NumberObject(0)]),
-        })
-        page = writer.pages[L["toc_page"]]
-        if "/Annots" not in page:
-            page[NameObject("/Annots")] = ArrayObject()
-        page["/Annots"].append(writer._add_object(annot))
+        add_link(writer, writer.pages[L["toc_page"]], L["rect"],
+                 writer.pages[L["page"] + n], L["left"], L["top"])
+
+    # "Back to Contents" at the top right of every page after the Contents.
+    ob = io.BytesIO()
+    c = canvas.Canvas(ob, pagesize=(W, H))
+    c.setFillColor(BLUE)
+    c.setFont("SansBold", 9)
+    c.drawRightString(RIGHT, BACK_Y, BACK_TEXT)
+    c.showPage()
+    c.save()
+    ob.seek(0)
+    overlay = pypdf.PdfReader(ob).pages[0]
+    tw = pdfmetrics.stringWidth(BACK_TEXT, "SansBold", 9)
+    back_rect = (RIGHT - tw - 4, BACK_Y - 4, RIGHT + 4, BACK_Y + 10)
+    for i in range(n, len(writer.pages)):
+        page = writer.pages[i]
+        page.merge_page(overlay)
+        add_link(writer, page, back_rect, writer.pages[0], LEFT, H)
 
     # A "Contents" bookmark at the top of the sidebar outline.
     item_ref = writer.add_outline_item("Contents", 0, fit=Fit.xyz(left=LEFT, top=H, zoom=0))
