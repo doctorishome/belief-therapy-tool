@@ -5,6 +5,8 @@
 //   cc-start-free-week -> Wix checkout for the Clinical Companion plan ($14.95/month)
 //   cc-login           -> Wix log-in window
 //   navigate {path}    -> move to another page of this site (for example "/" = public home page)
+//   cc-practice-cases? / cc-practice? -> Practice Room (counselors/practice-room.html, /blank-11?tip=practice-room);
+//                        backend practiceCases / practiceChat, admin-only until PRACTICE_OPEN_TO_MEMBERS is true
 //   cc-member-status?  -> answers {type:'cc-member-status', member:true/false} (Weekly Tips lock)
 // A link like /blank-11?tip=tip-demonic-possession opens counselors/<tip>.html in the box
 // (used by the weekly tip emails; only simple names made of letters, numbers and dashes).
@@ -13,7 +15,7 @@
 import { currentMember, authentication } from 'wix-members-frontend';
 import { checkout, orders } from 'wix-pricing-plans-frontend';
 import wixLocationFrontend from 'wix-location-frontend';
-import { getMembersTip } from 'backend/cc-membership.web';
+import { getMembersTip, practiceCases, practiceChat } from 'backend/cc-membership.web';
 
 const GH = 'https://doctorishome.github.io/belief-therapy-tool/counselors/';
 const PLAN_ID = 'e3d1c25e-0e6e-4ced-a2c3-32af360e23df';   // "Clinical Companion": $14.95/month, no free trial (checked Nov 17, 2026)
@@ -65,6 +67,14 @@ $w.onReady(async function () {
       let r = { ok: false, reason: 'members-only' };
       try { r = await getMembersTip(d.slug); } catch (e) {}
       $w('#html1').postMessage({ type: 'cc-tip', slug: d.slug, ok: !!r.ok, html: r.ok ? r.html : '', reason: r.reason || '' });
+    } else if (d.type === 'cc-practice-cases?') {
+      let r = { ok: false, reason: 'error' };
+      try { r = await practiceCases(); } catch (e) {}
+      $w('#html1').postMessage({ type: 'cc-practice-cases', ok: !!r.ok, cases: r.cases || [], reason: r.reason || '' });
+    } else if (d.type === 'cc-practice?' && typeof d.caseId === 'string') {
+      let r = { ok: false, reason: 'error' };
+      try { r = await practiceChat(d.caseId, d.history); } catch (e) {}
+      $w('#html1').postMessage({ type: 'cc-practice', reqId: d.reqId, ok: !!r.ok, text: r.text || '', reason: r.reason || '' });
     } else if (d.type === 'cc-member-status?') {
       $w('#html1').postMessage({ type: 'cc-member-status', member: await isMember() });
     } else if (d.type === 'cc-login') {

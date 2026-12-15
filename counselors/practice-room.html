@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Practice Room</title><style>
+:root{--navy:#12284c;--navy2:#1d3a6b;--gold:#c9a227;--cream:#faf6ec;--ink:#1f2a3a;--mut:#5b6678;--line:#e3dcc6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:18px}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:26px 18px 20px;text-align:center;border-bottom:3px solid var(--gold)}
+.top h1{margin:0 0 4px;font-size:1.7rem}.top p{margin:0 auto;max-width:700px;color:#dfe6f2;font-size:1rem}
+.wrap{max-width:820px;margin:0 auto;padding:18px 14px 30px}
+.box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:14px 0}
+.box h2{margin:0 0 6px;color:var(--navy);font-size:1.2rem}.box p{margin:6px 0;color:var(--mut)}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;border:0;border-radius:24px;padding:10px 20px;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;border:1px solid var(--navy2);color:var(--navy2);font-weight:normal}
+.btn:disabled{opacity:.5;cursor:default}
+#log{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;min-height:300px;max-height:60vh;overflow-y:auto}
+.msg{margin:10px 0;display:flex}.msg div{padding:10px 14px;border-radius:14px;max-width:85%;white-space:pre-wrap}
+.msg.client div{background:#eef2f8;border:1px solid #d6deeb}.msg.student{justify-content:flex-end}.msg.student div{background:#fdf4d6;border:1px solid #ecd98f}
+.msg.coach div{background:#f2f7ef;border:1px solid #c9dcbf;max-width:100%}.who{display:block;font-size:.75rem;color:var(--mut);margin-bottom:2px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase}
+.row{display:flex;gap:8px;margin-top:10px}textarea{flex:1;font:inherit;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:64px;resize:vertical}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.note{color:var(--mut);font-size:.85rem;margin-top:10px}
+.wait{color:var(--mut);font-style:italic}
+</style></head><body>
+<div class="top"><h1>Practice Room</h1><p>Interview a practice client. The client is played by AI from a written case file, so you can practice your first-session questions safely.</p></div>
+<div class="wrap">
+  <div id="status" class="box"><p class="wait">Opening the Practice Room…</p></div>
+  <div id="pick" class="box" hidden><h2>Choose a practice client</h2><div id="cases"></div></div>
+  <div id="room" hidden>
+    <div class="box"><h2 id="caseTitle"></h2><p id="caseIntro"></p></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="row"><textarea id="say" placeholder="Type what you would say to the client, then press Send"></textarea></div>
+    <div class="tools">
+      <button class="btn" id="send">Send</button>
+      <button class="btn alt" id="coach" title="Step out and ask a consultant how the interview is going">Ask the coach</button>
+      <button class="btn alt" id="back" title="Return to the client">Back to the client</button>
+      <button class="btn alt" id="save">Save the conversation</button>
+      <button class="btn alt" id="restart">Start over</button>
+    </div>
+    <p class="note">This is a practice client, not a real person. Nothing you type is saved on the website. Press Ask the coach at any time for a consultant's view, and Back to the client to continue the interview.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var cases=[],cur=null,history=[],busy=false,reqId=0,gotCases=false;
+  var $=function(id){return document.getElementById(id)};
+  function send(m){try{window.parent.postMessage(m,'*')}catch(e){}}
+  function status(t){$('status').hidden=false;$('status').innerHTML='<p>'+t+'</p>'}
+  function add(who,text){var d=document.createElement('div');d.className='msg '+who;var b=document.createElement('div');var w=document.createElement('span');w.className='who';
+    w.textContent=who==='student'?'You':who==='coach'?'Consultant':(cur?cur.clientName:'Client');b.appendChild(w);b.appendChild(document.createTextNode(text));d.appendChild(b);$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;return d}
+  function start(c){cur=c;history=[{who:'client',text:c.opening||''}];$('pick').hidden=true;$('status').hidden=true;$('room').hidden=false;
+    $('caseTitle').textContent=c.title;$('caseIntro').textContent=c.intro||'';$('log').innerHTML='';if(c.opening)add('client',c.opening);$('say').focus()}
+  function showCases(){if(cases.length===1){start(cases[0]);return}$('status').hidden=true;$('pick').hidden=false;var box=$('cases');box.innerHTML='';
+    cases.forEach(function(c){var p=document.createElement('p');var b=document.createElement('button');b.className='btn';b.textContent=c.title;b.onclick=function(){start(c)};p.appendChild(b);
+      var s=document.createElement('span');s.textContent=' '+(c.intro||'');p.appendChild(s);box.appendChild(p)})}
+  function ask(text){if(busy||!cur)return;text=String(text||'').trim();if(!text)return;busy=true;setBusy(true);
+    var isCoach=/^coach$/i.test(text);add('student',isCoach?'(Asks the coach)':/^back$/i.test(text)?'(Back to the client)':text);history.push({who:'student',text:text});
+    var w=add('client','…');w.classList.add('wait');var id=++reqId;
+    var t=setTimeout(function(){if(id!==reqId)return;w.remove();add('coach','The answer is taking too long. Please press Send again.');history.pop();busy=false;setBusy(false)},60000);
+    pending={id:id,w:w,t:t};send({type:'cc-practice?',reqId:id,caseId:cur.id,history:history})}
+  var pending=null;
+  function setBusy(b){['send','coach','back'].forEach(function(k){$(k).disabled=b})}
+  window.addEventListener('message',function(e){var m=e.data;if(!m||typeof m!=='object')return;
+    if(m.type==='cc-practice-cases'){gotCases=true;if(!m.ok){status(m.reason==='members-only'?'The Practice Room is for members of the Counselors’ Room. Please log in with your membership.':'The Practice Room could not open. Please try again later.');return}
+      cases=m.cases||[];if(!cases.length){status('No practice clients are ready yet.');return}showCases()}
+    if(m.type==='cc-practice'&&pending&&m.reqId===pending.id){clearTimeout(pending.t);pending.w.remove();var p=pending;pending=null;
+      if(m.ok){var coach=/^\s*consultant:/i.test(m.text);add(coach?'coach':'client',m.text.replace(/^\s*consultant:\s*/i,''));history.push({who:'client',text:m.text})}
+      else{history.pop();add('coach',m.reason==='members-only'?'The Practice Room is for members of the Counselors’ Room.':'Sorry, the answer did not come through. Please press Send again.')}
+      busy=false;setBusy(false)}});
+  $('send').onclick=function(){var v=$('say').value;$('say').value='';ask(v)};
+  $('say').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
+  $('coach').onclick=function(){ask('COACH')};$('back').onclick=function(){ask('BACK')};
+  $('restart').onclick=function(){if(cur&&confirmRestart())start(cur)};
+  function confirmRestart(){return history.length<=1||window.confirm('Start the interview over? The conversation so far will be cleared.')}
+  $('save').onclick=function(){if(!cur)return;var lines=['Practice Room: '+cur.title,''];history.forEach(function(h){lines.push((h.who==='student'?'You: ':(/^\s*consultant:/i.test(h.text)?'':cur.clientName+': '))+h.text);lines.push('')});
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.download='practice-'+cur.id+'.txt';document.body.appendChild(a);a.click();a.remove()};
+  var tries=0;(function hello(){if(gotCases||tries>8)return;tries++;send({type:'cc-practice-cases?'});setTimeout(hello,2500)})();
+  setTimeout(function(){if(!gotCases)status('The Practice Room opens inside the Counselors’ Room on beliefcounselor.com.')},22000);
+})();
+</script></body></html>
