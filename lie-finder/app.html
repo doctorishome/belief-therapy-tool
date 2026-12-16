@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex">
 <title>False Belief Finder</title>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="qrcode.js"></script>
 <style>
 :root{--navy:#1F3A68;--gold:#B8892E;--goldtext:#9A6F1E;--ink:#1E2430;--muted:#4A5160;--line:#E2D9C4;--ground:#F7F3EA}
 *{box-sizing:border-box}
@@ -37,7 +36,6 @@ textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #7FA0D6;ou
 .primary[disabled]{opacity:.6;cursor:wait}
 .outline{background:#fff;color:var(--navy)}
 .add{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.added{background:#2F6B4F;color:#fff;border-color:#2F6B4F}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .status{font-size:15px;color:#5A6170}
 .error{background:#FDECEC;border:1px solid #E6B3B3;color:#7A1F1F;border-radius:8px;padding:12px 16px}
@@ -54,29 +52,13 @@ textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #7FA0D6;ou
 .qs{display:flex;flex-direction:column;gap:6px;background:#FBF7EC;border-radius:8px;padding:12px 16px}
 .q{display:flex;gap:10px}.q b{color:var(--goldtext)}
 .missing{background:#fff;border:1px dashed #9AA9C4;border-radius:10px;padding:14px 18px}
-.plan{background:var(--navy);color:#fff;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.planitem{display:flex;align-items:center;gap:14px;background:#2A4A7E;border-radius:8px;padding:12px 16px}
 .soft{color:#D6DEEC}
 .goldbtn{background:#E8C77A;color:var(--ink);border-color:#E8C77A}
 .whitebtn{background:transparent;color:#fff;border-color:#fff}
-.remove{background:transparent;color:#fff;border:1px solid #9FB3D6;min-height:36px;font-size:14px;padding:0 12px;margin-left:auto}
 .note{font-size:15px;color:#5A6170}
 .hidden{display:none!important}
-#printplan{display:none}
-@media print{
-  body{background:#fff}
-  main{display:none}
-  #printplan{display:block;padding:24px;font:13pt/1.5 Georgia,serif;color:#000}
-  #printplan h1{font-size:22pt;color:#1F3A68}
-  .pp{display:flex;gap:18px;align-items:flex-start;border-top:1px solid #999;padding:14px 0;break-inside:avoid}
-  .pp img{width:110px;height:110px}
-}
-.planitem>div:first-child{flex:1}
-.emailpick{display:inline-flex;align-items:center;gap:6px;color:#fff;font:15px Arial,sans-serif;white-space:nowrap;cursor:pointer}
-.emailpick input{width:18px;height:18px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
 a.btn.disabled{opacity:.5;cursor:not-allowed}
-#emailnote.warn{color:#ffd68a;font-weight:bold}
 .trial{background:#EEF2F8;border:1px solid #C9D4E6;border-left:5px solid var(--navy);border-radius:8px;padding:12px 16px;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .trial.done{background:#FBF3E1;border-color:#E8D3A3;border-left-color:var(--gold)}
 .trial .btn{min-height:40px}
@@ -163,7 +145,7 @@ a.btn.disabled{opacity:.5;cursor:not-allowed}
       <h2 class="serif">Likely lies for this client</h2>
       <button type="button" class="btn outline" id="back">Back to my notes</button>
     </div>
-    <p style="color:#3A4252">These are starting points, not conclusions. Confirm each one with your client before adding it to the treatment plan.</p>
+    <p style="color:#3A4252">These are starting points, not conclusions. Confirm each one with your client.</p>
     <div id="safety" class="safety hidden"><strong>Address this first</strong><p id="safetytext"></p></div>
     <div id="signs" class="signs hidden"><strong style="color:var(--navy)">Where the signs are strongest</strong><p id="signstext"></p></div>
     <div id="results" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -174,20 +156,7 @@ a.btn.disabled{opacity:.5;cursor:not-allowed}
     </div>
   </section>
 
-  <section class="plan" id="plan">
-    <div><h2 class="serif" style="color:#fff;font-size:26px">Treatment plan</h2><span class="soft" id="plancount"></span></div>
-    <div id="planlist" style="display:flex;flex-direction:column;gap:10px"></div>
-    <div class="row">
-      <button type="button" class="btn goldbtn" id="print">Print the plan with scan codes</button>
-      <a class="btn goldbtn" id="emailcards" href="#" target="_blank" rel="noopener">Send these cards to my client</a>
-    </div>
-    <p class="soft" id="emailnote" style="font-size:15px">Tick up to 2 cards to email. Your own email program opens with the same message as the card’s “Share this information” button: the lie, the truth, a Scripture, and a link to the full card with its homework, songs and audio. Add your client’s email address and press Send.</p>
-    <p class="soft" style="font-size:15px">To send just one card and its homework, open the card and click <strong>“Share this information.”</strong></p>
-    <p class="soft" style="font-size:15px">The printout lists each lie with a scan code. The client scans it with a phone camera to open the belief card, songs, audio and homework.</p>
-  </section>
 </main>
-
-<div id="printplan"></div>
 
 <script>
 (function(){
@@ -201,9 +170,6 @@ a.btn.disabled{opacity:.5;cursor:not-allowed}
     ['Spiritual/Religious','Church experiences, view of God, teaching']];
   var checked = {};
   var byId = {};
-  var plan = [];
-  var emailPick = [];   // ids of plan cards ticked for the email (2 at most)
-  var cardInfo = {};    // id -> {truth, verse} read from the card page
   var current = [];
   var connected = false;
   var waiting = false;
@@ -303,7 +269,6 @@ a.btn.disabled{opacity:.5;cursor:not-allowed}
     drawResults();
     show('formview', false); show('resultview', true); window.scrollTo(0,0);
   }
-  function inPlan(id){ return plan.some(function(p){return p.id===id;}); }
   function drawResults(){
     var box=$('results'); box.innerHTML='';
     current.forEach(function(b){
@@ -324,125 +289,10 @@ a.btn.disabled{opacity:.5;cursor:not-allowed}
       var row=el('div','row');
       if(card){ var v=el('a','btn outline','View belief card'); v.href=card; v.target='_blank'; v.rel='noopener'; row.appendChild(v); }
       else { row.appendChild(el('span','note','No card yet for this belief')); }
-      var on=inPlan(b.id);
-      var add=el('button','btn '+(on?'added':'add'), on?'✓ In treatment plan':'+ Add to treatment plan'); add.type='button';
-      add.onclick=function(){ togglePlan({id:b.id, belief:info.belief||b.belief, card:card}); };
-      row.appendChild(add); a.appendChild(row);
+      a.appendChild(row);
       box.appendChild(a);
     });
   }
-  function togglePlan(item){
-    if(inPlan(item.id)){
-      plan=plan.filter(function(p){return p.id!==item.id;});
-      emailPick=emailPick.filter(function(i){return i!==item.id;});
-    } else {
-      plan.push(item);
-      if(item.card){ loadCardInfo(item); if(emailPick.length<2) emailPick.push(item.id); }
-    }
-    drawPlan(); drawResults();
-  }
-
-  // Email to the client: read each card's truth and key verse from the card page itself.
-  var PREFIX={Belief:'spiritual',Psych:'psych',Bio:'bio',Core:'core',Inter:'inter',Marriage:'marriage',Socio:'socio',Cult:'culture'};
-  function shortLink(card){
-    var m=String(card||'').match(/\/(Belief|Psych|Bio|Core|Inter|Marriage|Socio|Cult)-(\d+)-[^\/]*\.html$/);
-    return m ? 'https://www.beliefcounselor.com/card/'+PREFIX[m[1]]+'-'+parseInt(m[2],10) : card;
-  }
-  function txt(n){ return n ? n.textContent.replace(/\s+/g,' ').trim() : ''; }
-  function loadCardInfo(item){
-    if(cardInfo[item.id]) return;
-    cardInfo[item.id]={truth:'',verse:'',done:false};
-    updateEmailLink();
-    fetch(item.card).then(function(r){return r.text();}).then(function(h){
-      var d=new DOMParser().parseFromString(h,'text/html');
-      var key=d.querySelector('.key'), verse='';
-      if(key){
-        var ref=txt(key.querySelector('.ref'));
-        var k=key.cloneNode(true); var rr=k.querySelector('.ref'); if(rr) rr.remove();
-        var words=txt(k).replace(/^[“"\s]+|[”"\s.]+$/g,'');
-        if(words) verse='“'+words+'”'+(ref?' '+ref:'');
-      }
-      cardInfo[item.id]={truth:txt(d.querySelector('p.truth')), verse:verse, done:true};
-      updateEmailLink();
-    }).catch(function(){ cardInfo[item.id].done=true; updateEmailLink(); });
-  }
-  function updateEmailLink(){
-    var a=$('emailcards'); if(!a) return;
-    var picks=plan.filter(function(p){return p.card && emailPick.indexOf(p.id)>=0;});
-    if(!picks.length){ a.textContent='Send these cards to my client'; a.classList.add('disabled'); a.setAttribute('aria-disabled','true'); a.href='#'; return; }
-    // Wait until each chosen card's truth and Scripture have been read, so the email is complete.
-    if(picks.some(function(p){ return !(cardInfo[p.id]&&cardInfo[p.id].done); })){
-      picks.forEach(loadCardInfo);
-      a.textContent='Preparing the email…'; a.classList.add('disabled'); a.setAttribute('aria-disabled','true'); a.href='#'; return;
-    }
-    a.textContent='Send these cards to my client';
-    a.classList.remove('disabled'); a.removeAttribute('aria-disabled');
-    // Level 0: full verse; 1: verse reference only; 2: no truth either (only if a very long card needs it).
-    function build(level){
-      // Same wording as the "Share this information" button on each belief card.
-      var body='I pray that this Belief Counseling information might be helpful:';
-      picks.forEach(function(p,i){
-        var c=cardInfo[p.id]||{};
-        if(picks.length>1) body+='\n\n'+(i+1)+'.';
-        body+='\n\nThe lie: "'+p.belief+'"';
-        if(c.truth && level<2) body+='\n\nThe truth: '+c.truth;
-        if(c.verse) body+='\n\nScripture: '+(level===0 ? c.verse : (c.verse.match(/\(([^()]*)\)\s*$/)||[,''])[1] || c.verse);
-        body+='\n\nRead the full card, with its homework, songs and audio:\n'+shortLink(p.card);
-      });
-      body+='\n\nFor a general overview of Belief Counseling, see:\nhttps://www.beliefcounselor.com/overview';
-      body+='\n\nThis educational resource is not a diagnosis or a substitute for professional care.';
-      return 'mailto:?subject='+encodeURIComponent('Belief Counseling information you may find helpful')+'&body='+encodeURIComponent(body);
-    }
-    var href=build(0); if(href.length>2000) href=build(1); if(href.length>2000) href=build(2);
-    a.href=href;
-  }
-  function drawPlan(){
-    var box=$('planlist'); box.innerHTML='';
-    plan.forEach(function(p){
-      var d=el('div','planitem');
-      var t=el('div'); var s=el('strong',null,'“'+p.belief+'”'); s.style.display='block'; t.appendChild(s);
-      t.appendChild(el('span','soft', p.card?'Belief card, homework, songs and audio':'No card yet'));
-      d.appendChild(t);
-      if(p.card){
-        var lab=el('label','emailpick'); var cb=document.createElement('input'); cb.type='checkbox';
-        cb.checked=emailPick.indexOf(p.id)>=0;
-        cb.onchange=function(){
-          if(cb.checked){
-            if(emailPick.length>=2){ cb.checked=false; $('emailnote').textContent='Please choose up to 2 cards per email, so the Scripture fits. To send more, send this email first, then choose the next two.'; $('emailnote').classList.add('warn'); return; }
-            emailPick.push(p.id);
-          } else { emailPick=emailPick.filter(function(i){return i!==p.id;}); }
-          $('emailnote').classList.remove('warn'); updateEmailLink();
-        };
-        lab.appendChild(cb); lab.appendChild(document.createTextNode(' Email')); d.appendChild(lab);
-      }
-      var x=el('button','btn remove','Remove'); x.type='button'; x.onclick=function(){ togglePlan(p); }; d.appendChild(x);
-      box.appendChild(d);
-    });
-    if(!plan.length) box.appendChild(el('p','soft','Add a lie from the results once you’ve confirmed it with your client.'));
-    $('plancount').textContent = plan.length===1 ? '1 confirmed lie' : plan.length+' confirmed lies';
-    $('print').disabled=!plan.length;
-    updateEmailLink();
-  }
-  drawPlan();
-  $('emailcards').addEventListener('click', function(e){ if(this.classList.contains('disabled')) e.preventDefault(); });
-
-  // Printout with scan codes
-  $('print').onclick=function(){
-    var pp=$('printplan'); pp.innerHTML='';
-    pp.appendChild(el('h1',null,'My Belief Counseling Plan'));
-    pp.appendChild(el('p',null,'These are the false beliefs we will work on together. Scan a code with your phone camera to open that belief card, with its songs, audio and homework.'));
-    plan.forEach(function(p){
-      var row=el('div','pp');
-      if(p.card && window.qrcode){
-        var q=qrcode(0,'M'); q.addData(p.card); q.make();
-        var img=document.createElement('img'); img.src=q.createDataURL(6,2); img.alt='Scan code for this belief card'; row.appendChild(img);
-      }
-      var t=el('div'); var h=el('strong',null,'“'+p.belief+'”'); h.style.cssText='display:block;font-size:15pt';
-      t.appendChild(h); if(p.card) t.appendChild(el('div',null,p.card)); row.appendChild(t); pp.appendChild(row);
-    });
-    pp.appendChild(el('p',null,'Date: ____________________'));
-    window.print();
-  };
 
   // Sample results (preview only): first test case, approved Oct 21, 2026
   $('sample').onclick=function(){
