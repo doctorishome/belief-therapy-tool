@@ -2013,6 +2013,8 @@ Consequently, a biological response that serves a protective function is not nec
 
 Christian counseling therefore seeks more than the reduction of psychological distress. It seeks to help individuals develop beliefs and behaviors consistent with truth, wisdom, love, responsibility, and the character of Christ.
 
+What does it mean to flourish? Flourishing is more than feeling better or being free of symptoms. To flourish is to develop the characteristics of the Creator of the universe, as He revealed Himself in Jesus Christ. Christ is the perfect model of spiritual and psychological wholeness. As a person grows more loving, humble, truthful, forgiving, self-controlled, hopeful, and at peace, he or she is flourishing as God intended. This is a direction of growth, not a state of perfection: thinking, feeling, choosing, relating, and behaving more as Christ did. The Theory article Christlike Characteristics of a Mentally Healthy Christian describes each of these characteristics and how it looks in a mentally healthy Christian.
+
 
 # 18. Limits of the Model and Questions for Research
 
