@@ -571,3 +571,4 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
   SEO titles "<Page> | Belief Counseling" + own descriptions.
 - Global footer text #text2 now: "© 2026 Belief Counseling | Privacy Policy | Terms of Use | Refund Policy | Disclaimer" with Wix page links on each name.
 - Business Info email set to brian@beliefcounselor.com (site-properties business-contact API).
+- 2026-12-21 (18:19Z): Brian changed his mind: keep membership locked until he moves on to the next semester (he has promoted the free parts to his students). Plan e3d1c25e set back to PRIVATE, buyable:false. Sign-up button changes reverted (all buttons read "Membership opens soon" again). Only the visible lock (buttons) actually stops purchases; Wix says buyable:false isn't enforced.
