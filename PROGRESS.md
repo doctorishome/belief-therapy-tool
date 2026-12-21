@@ -562,3 +562,12 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 - 2026-12-20: Christlike article: the 35 trait words in section 1 (Abiding ... Truthful) now in bold, at Brian's request. PDF + Word replaced at the same address; backups in backups/2026-12-20/.
 - 2026-12-21: Christlike article: new section 4 'Character and Scripture Reference' at the end (Brian's table: 35 characteristics, Christlike Expression, Mental-Health Expression, five Scriptures each, wording as he gave it). Section 2 table kept. 21 pages; Theory page blurb updated. Backups in backups/2026-12-21/.
 - 2026-12-21: Launch fixes (Brian said "Start the fixes"). Plan e3d1c25e renamed "Counselors' Room Membership" with new perks (False Belief Finder, belief cards/forms, DSM-5-TR practice cases, weekly tip, teaching videos); still PRIVATE and buyable:false; same ID, so code that checks PLAN_ID is unaffected. Google descriptions added and published (page-only) for /blank-6, /help, /blank-11 (blank-11 still noindex). In the editor (saved, NOT published, Brian must click Publish): deleted old sign-up section #section5 from For Counselors (old $29.25/$29.95 free-week text; page code's collapse() is in try/catch); /blank-6 renamed /scriptures-for-your-belief (Wix adds the redirect) and Questioning Beliefs page code (qptfu.js) Next link updated to the new address. /blank-11 left as is (reviewer link, tip emails, room links use it).
+
+## Dec 21 2026 — legal pages added in the Wix editor (saved, NOT published; Brian presses Publish)
+- Contact email in all four legal files: brian@beliefcounselor.com (Zoho mailbox; Wix DNS MX -> Zoho). Built by build_legal.py.
+- New Wix pages (made by duplicating Find Help, then the Privacy page): Privacy Policy (luio4, /privacy-policy), Terms of Use (yzrg5, /terms-of-use), Refund Policy (ljbyh, /refund-policy), Disclaimer (gvqhi, /disclaimer). Not in the menu.
+  Each has one embed #html1 (Website address = legal/<page>.html on GitHub Pages), robot box removed, page code is a 4-line stub.
+  Embed heights desktop/1100/tablet/mobile: Privacy 2700/3000/3000/4500, Terms 2900/3100/3100/4800, Refund 1150/1200/1200/1550, Disclaimer 1750/1850/1850/2800. If a legal text gets longer, raise these.
+  SEO titles "<Page> | Belief Counseling" + own descriptions.
+- Global footer text #text2 now: "© 2026 Belief Counseling | Privacy Policy | Terms of Use | Refund Policy | Disclaimer" with Wix page links on each name.
+- Business Info email set to brian@beliefcounselor.com (site-properties business-contact API).
