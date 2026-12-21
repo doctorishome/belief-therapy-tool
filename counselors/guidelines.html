@@ -169,7 +169,7 @@ table.ap td:first-child{color:#7a1f1f}
 <script>
 (function(){var boxes=[].slice.call(document.querySelectorAll('.vlock[data-locked]'));if(!boxes.length)return;
 var JOIN="https://www.beliefcounselor.com/blank-11",asked=0,member=false;
-function lock(b){b.innerHTML='<div class="vl"><span>&#128274;</span><b>Members-only guideline</b><p>Members can read every guideline, watch its video, and hear its counseling scene.</p><a class="btn" href="membership.html">Become a member</a><p style="font-size:.9rem;margin:10px 0 0">Already a member? <a target="_top" href="'+JOIN+'">Log in</a></p></div>';}
+function lock(b){b.innerHTML='<div class="vl"><span>&#128274;</span><b>Members-only guideline</b><p>Membership opens soon. Members will be able to read every guideline, watch its video, and hear its counseling scene.</p><span class="btn soon" aria-disabled="true">Membership opens soon</span><p style="font-size:.9rem;margin:10px 0 0">Already a member? <a target="_top" href="'+JOIN+'">Log in</a></p></div>';}
 boxes.forEach(lock);
 window.addEventListener('message',function(e){var m=e.data;if(!m)return;
  if(m.type==='cc-member-status'&&m.member&&!member){member=true;boxes.forEach(function(b){window.parent.postMessage({type:'cc-tip?',slug:b.getAttribute('data-locked')},'*');});}

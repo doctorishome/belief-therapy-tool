@@ -571,4 +571,3 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
   SEO titles "<Page> | Belief Counseling" + own descriptions.
 - Global footer text #text2 now: "© 2026 Belief Counseling | Privacy Policy | Terms of Use | Refund Policy | Disclaimer" with Wix page links on each name.
 - Business Info email set to brian@beliefcounselor.com (site-properties business-contact API).
-- 2026-12-21 (18:15Z): Brian said "Let's go ahead and open it up". Plan e3d1c25e "Counselors' Room Membership" ($14.95/mo) set PUBLIC and buyable:true (revision 9). Sign-up buttons restored: membership.html "Become a Member" (data-msg cc-start-free-week -> page code checkout.startOnlinePurchase), "not open yet" note removed; landing.html buttons now "Become a Member" (to membership.html); members-only lock boxes (guidelines, videos, process, members-tip, weekly-tips) link to membership.html. Script: open_membership.py (in task scratch). No Wix publish needed for these.
