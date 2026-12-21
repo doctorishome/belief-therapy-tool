@@ -18,7 +18,7 @@ import wixLocationFrontend from 'wix-location-frontend';
 import { getMembersTip, practiceCases, practiceChat } from 'backend/cc-membership.web';
 
 const GH = 'https://doctorishome.github.io/belief-therapy-tool/counselors/';
-const PLAN_ID = 'e3d1c25e-0e6e-4ced-a2c3-32af360e23df';   // "Clinical Companion": $14.95/month, no free trial (checked Nov 17, 2026)
+const PLAN_ID = 'e3d1c25e-0e6e-4ced-a2c3-32af360e23df';   // "Counselors' Room Membership" (formerly "Clinical Companion"): $14.95/month, no free trial (renamed Dec 21, 2026)
 const REQUIRE_PAID = true;    // keep in step with masterPage.js
 const ADMIN_ROLE_ID = '00000000-0000-0000-0000-000000000001'; // Wix's built-in "Admin" role
 
