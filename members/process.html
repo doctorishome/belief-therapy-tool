@@ -70,7 +70,7 @@ a.card.cc h3{color:var(--gold)}a.card.cc p{color:#dfe6f2}
 private Wix collection ProTips (ids video-lesson-N-name) through the For Counselors page code, only for members. */
 (function(){var boxes=[].slice.call(document.querySelectorAll('.vid[data-locked]'));if(!boxes.length)return;
 var JOIN="https://www.beliefcounselor.com/blank-11",asked=0,member=false;
-function lock(b){b.querySelector('.vlock').innerHTML='<div class="vl"><span>&#128274;</span><b>Members-only video</b><p>Membership opens soon. Members will be able to watch every lesson.</p><span class="btn soon" aria-disabled="true">Membership opens soon</span><p style="font-size:.9rem;margin:10px 0 0">Already a member? <a target="_top" href="'+JOIN+'">Log in</a></p></div>';}
+function lock(b){b.querySelector('.vlock').innerHTML='<div class="vl"><span>&#128274;</span><b>Members-only video</b><p>Members can watch every lesson.</p><a class="btn" href="../counselors/membership.html">Become a member</a><p style="font-size:.9rem;margin:10px 0 0">Already a member? <a target="_top" href="'+JOIN+'">Log in</a></p></div>';}
 boxes.forEach(lock);
 window.addEventListener('message',function(e){var m=e.data;if(!m)return;
  if(m.type==='cc-member-status'&&m.member&&!member){member=true;boxes.forEach(function(b){window.parent.postMessage({type:'cc-tip?',slug:b.getAttribute('data-locked')},'*');});}
