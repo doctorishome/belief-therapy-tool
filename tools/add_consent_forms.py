@@ -2,7 +2,7 @@
 
     python3 tools/add_consent_forms.py
 
-The wording is taken from sections 4 to 9 of the New Client Packet (counselors/forms/New-Client-Packet-fillable.pdf).
+The wording is taken from sections 4 to 10 of the New Client Packet (section 10, Therapeutic Boundaries, added Dec 24, 2026) (counselors/forms/New-Client-Packet-fillable.pdf).
 Edit CONSENT below and run again; the script replaces everything between the CONSENT markers in the page.
 Field types: read (text to read: h heading, p paragraphs, l bullet list), check (a statement to agree to),
 one / many (choices), text, date. req=1 means it must be answered.
@@ -117,6 +117,20 @@ CONSENT = [
         ["Your signature", [
             check("c_conf_ok", "I have read this agreement, have had the chance to ask questions, and understand the nature and limits of confidentiality. I agree to begin counseling with this understanding."),
             *sign("c_conf")]],
+    ]},
+
+    {"id": "c_bound", "name": "Therapeutic Relationship and Professional Boundaries (Confidentiality Addendum)", "time": "read and sign",
+     "intro": "As part of our commitment to providing a safe, respectful, and effective therapeutic environment, the following clarifies the boundaries of the professional counseling relationship. Please check each item to show that you have read it.",
+     "sections": [
+        ["Please check each item", [
+            check("c_bound_1", "The counseling relationship is a professional, not a personal relationship. All interactions between the counselor and client must remain within the scope of therapy, and no additional relationships (for example, friendships, business relationships, or romantic relationships) should be sought or initiated by the counselor or client."),
+            check("c_bound_2", "Physical contact beyond a handshake is not part of the therapeutic process and will not be initiated by the counselor, and should not be initiated by the client."),
+            check("c_bound_3", "Any communications outside of the counseling session (e.g., phone, email) are limited to logistical matters such as scheduling. No personal or private conversations should be sought or engaged in by the counselor and/or client."),
+            check("c_bound_4", "Although sexual topics may be part of the counseling process, the client and the counselor must completely refrain from any attempts to be sexually provocative or seductive, or encourage or initiate a romantic or physical relationship."),
+            check("c_bound_5", "In order to promote a professional relationship, clients are requested to wear modest attire and refrain from wearing clothes that may be considered sexually provocative or seductive."),
+            check("c_bound_6", "If at any point you feel uncomfortable or unclear about the boundaries of our relationship, you are encouraged to raise this in session."),
+            check("c_bound_7", "Please understand that your counselor is ethically obligated to maintain firm professional boundaries, and any behavior that may be perceived as sexually suggestive or provocative by you, the client, may lead to termination of the counseling relationship and referral to another counselor (after appropriate discussion with you, the client).")]],
+        ["Your signature", [{"k": "c_bound_init", "t": "Initials", "type": "text", "req": 1}, *sign("c_bound")]],
     ]},
 
     {"id": "c_npp", "name": "Notice of Privacy Practices: Acknowledgment of Receipt", "time": "sign", "sections": [

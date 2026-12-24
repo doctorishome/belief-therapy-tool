@@ -1,8 +1,8 @@
 {
  "file": "New-Client-Packet-fillable.pdf",
- "pages": 9,
+ "pages": 10,
  "note": "Page numbers are 1-based in the fillable client file (no counselor cover sheet). Checkbox value is 'Yes' when ticked, 'Off' when not. rect is [x0,y0,x1,y1] in PDF points from the top-left.",
- "field_count": 188,
+ "field_count": 199,
  "fields": [
   {
    "name": "s1_full_name",
@@ -2532,6 +2532,149 @@
     558.3,
     421.5,
     572.8
+   ]
+  },
+  {
+   "name": "s9_boundaries_item1",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 1",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    168.0,
+    96,
+    182.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_item2",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 2",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    235.0,
+    96,
+    249.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_item3",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 3",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    271.0,
+    96,
+    285.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_item4",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 4",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    322.5,
+    96,
+    336.5
+   ]
+  },
+  {
+   "name": "s9_boundaries_item5",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 5",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    374.0,
+    96,
+    388.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_item6",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 6",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    410.0,
+    96,
+    424.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_item7",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials, item 7",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    66,
+    446.0,
+    96,
+    460.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_signature",
+   "type": "signature",
+   "page": 10,
+   "label": "Client (or parent/guardian) signature (type full name to sign, or sign by hand when printed)",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    220.6,
+    523.0,
+    435.6,
+    537.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_date",
+   "type": "date",
+   "page": 10,
+   "label": "Date (signature)",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    479.0,
+    523.0,
+    554.0,
+    537.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_printed_name",
+   "type": "text",
+   "page": 10,
+   "label": "Printed name",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    121.0,
+    545.0,
+    351.0,
+    559.0
+   ]
+  },
+  {
+   "name": "s9_boundaries_initials",
+   "type": "initials",
+   "page": 10,
+   "label": "Initials",
+   "section": "10. Therapeutic Relationship & Professional Boundaries (Confidentiality Addendum)",
+   "rect": [
+    402.2,
+    545.0,
+    475.8,
+    559.0
    ]
   }
  ]
