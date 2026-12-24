@@ -14,6 +14,8 @@ under this repository's card/ folder, and this script writes a small forwarding 
 (card/psych-61.html) that opens the real card. New cards need nothing in Wix: just run this
 script and push.
 
+It also runs add_qr_codes.py, which puts the printed QR code on each card's homework.
+
 Safe to run again: it replaces the block it added before.
 """
 import html
@@ -176,6 +178,19 @@ def main():
         write_stub(short, path)
         done += 1
     print("share button written to", done, "cards")
+    add_qr_codes_too()
+
+
+def add_qr_codes_too():
+    """Rebuilding a card also removes its printed QR code, so put it back here."""
+    try:
+        import segno  # noqa: F401
+    except ImportError:
+        print("QR codes NOT updated. Run:  python3 -m pip install segno   then:  python3 tools/add_qr_codes.py")
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import add_qr_codes
+    add_qr_codes.main()
 
 
 if __name__ == "__main__":
