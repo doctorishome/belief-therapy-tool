@@ -1,8 +1,8 @@
 """Add each card's QR code to its existing downloadable PDFs (one-time job, Dec 2026).
 
 The card pages got a printed QR code on Dec 24 2026 (tools/add_qr_codes.py). This script
-puts the same code, at the same spot (top right of the "Practicing the Truth" homework
-page), onto the PDFs that were already built, without rebuilding them:
+puts the same code, at the same spot (top right of the first homework page, "My Plan
+for Replacing"), onto the PDFs that were already built, without rebuilding them:
     <card>.pdf, <card>-Homework.pdf, and each topic's "All ... Cards and Homework" packet.
 
 Cards built later get the code from their HTML automatically when the print_*_cards.py
@@ -25,11 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from add_qr_codes import qr_svg  # noqa: E402
 from add_share_buttons import SITE, card_files  # noqa: E402
 
-QR = 54.0        # QR code size in points (0.75 inch)
-CAP_W = 76.0     # caption width in points
-GAP = 5.0
+QR = 38.0        # QR code size in points (about 0.53 inch; the PDFs have less room than the web print)
+CAP_W = 75.6     # caption width in points (1.05 inch)
+GAP = 4.5
 BLOCK_W = CAP_W + GAP + QR
-MARK = "Open this card on"
+MARK = "Scan to open this card"
 
 
 def page_words(pdf):
@@ -48,14 +48,14 @@ def page_words(pdf):
 
 
 def practicing_pages(pages):
-    """Pages whose big heading is 'Practicing the Truth', with the top of the 'Homework' tag line."""
+    """Pages whose big heading starts 'My Plan for Replacing', with the top of the 'Homework' tag line."""
     found = []
     for i, (w, h, words) in enumerate(pages):
-        for k in range(len(words) - 2):
-            a, b, c = words[k:k + 3]
-            if (a[4], b[4], c[4]) == ("Practicing", "the", "Truth") and a[3] - a[1] > 14 and a[1] < 200:
-                tag = [x for x in words if x[4].upper() == "HOMEWORK" and x[3] <= a[1] + 2 and a[1] - x[1] < 40]
-                top = min(x[1] for x in tag) if tag else a[1]
+        for k in range(len(words) - 3):
+            a, b, c, d = words[k:k + 4]
+            if (a[4], b[4], c[4], d[4]) == ("My", "Plan", "for", "Replacing") and a[3] - a[1] > 14 and a[1] < 200:
+                tag = [x for x in words if x[3] <= a[1] + 2 and 0 < a[1] - x[1] < 30]
+                top = (min(x[1] for x in tag) if tag else a[1]) - 1
                 found.append((i, top))
                 break
     return found
@@ -67,7 +67,7 @@ def place(page, top):
     right = w - left_margin
     left = right - BLOCK_W
     bottom = top + QR
-    clash = [x[4] for x in words if x[2] > left - 6 and x[0] < right and x[3] > top - 7 and x[1] < bottom + 10]
+    clash = [x[4] for x in words if x[2] > left - 6 and x[0] < right and x[3] > top and x[1] < bottom + 1]
     return left, clash
 
 
@@ -78,22 +78,21 @@ def overlay(w, h, left, top, short):
     doc = f"""<html><head><style>
 @page{{size:{w}pt {h}pt;margin:0}}body{{margin:0}}
 .b{{position:absolute;left:{left}pt;top:{top}pt;width:{BLOCK_W}pt;display:flex;align-items:center;gap:{GAP}pt;
-font:6.3pt/1.28 "Liberation Sans",Arial,Helvetica,sans-serif;color:#333;text-align:right}}
-.b span{{width:{CAP_W}pt}}.b b{{display:block;font-size:6.7pt;color:#000}}
+font:6pt/1.3 "Liberation Sans",Arial,Helvetica,sans-serif;color:#333;text-align:right}}
+.b span{{width:{CAP_W}pt}}.b b{{display:block;font-size:6.4pt;color:#000;margin-bottom:1.5pt}}
 .b svg{{display:block;width:{QR}pt;height:{QR}pt;flex:none}}</style></head><body><div class="b">
-<span><b>Open this card on your phone</b>Scan with your phone’s camera to find the songs, recordings and
-Scriptures.<br>{url.replace("https://www.", "")}</span>{qr_svg(url)}</div></body></html>"""
+<span><b>Scan to open this card on your phone</b>{url.replace("https://www.", "").replace("/card/", "/card/<wbr>")}</span>{qr_svg(url)}</div></body></html>"""
     return PdfReader(io.BytesIO(HTML(string=doc).write_pdf())).pages[0]
 
 
 def stamp(pdf, shorts, check=False):
-    """shorts: the card short name for each Practicing page, in order (one for a card PDF)."""
+    """shorts: the card short name for each homework page 1, in order (one for a card PDF)."""
     pages = page_words(pdf)
     if any(MARK in " ".join(x[4] for x in p[2]) for p in pages):
         return "already has it"
     spots = practicing_pages(pages)
     if len(spots) != len(shorts):
-        return f"PROBLEM: found {len(spots)} 'Practicing the Truth' pages, expected {len(shorts)}"
+        return f"PROBLEM: found {len(spots)} 'My Plan for Replacing' pages, expected {len(shorts)}"
     plan = []
     for (i, top), short in zip(spots, shorts):
         left, clash = place(pages[i], top)
@@ -135,14 +134,14 @@ def jobs():
 
 
 def packet_order_ok(packet, card_paths):
-    """Each 'Practicing' page must follow its own card's 'My Plan for Replacing' page."""
+    """Each homework page 1 must belong to its own card, in order."""
     pages = page_words(packet)
     spots = [i for i, _ in practicing_pages(pages)]
     plans = [i for i, p in enumerate(pages) if "My Plan for Replacing" in " ".join(x[4] for x in p[2])]
     if len(plans) != len(card_paths) or len(spots) != len(card_paths):
         return False
     for plan_i, spot_i, card in zip(plans, spots, card_paths):
-        if not plan_i < spot_i:
+        if not plan_i <= spot_i:
             return False
         text = " ".join(" ".join(x[4] for x in pages[j][2]) for j in (plan_i, plan_i + 1) if j < len(pages))
         words = re.findall(r"[A-Za-z]+", text)

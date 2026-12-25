@@ -36,7 +36,7 @@ Public pages avoid clinical terms.
    card's short link page in `card/` (for example beliefcounselor.com/card/psych-61). No Wix edit is needed.
    The same command also adds the printed QR code to each card's homework (`tools/add_qr_codes.py`, needs
    `python3 -m pip install segno` once). The code shows only on paper, at the top right of the
-   "Practicing the Truth" homework page, and opens the card's short link.
+   first homework page ("My Plan for Replacing"), and opens the card's short link.
 6. Commit and push. The Wix pages show the new GitHub files automatically. No Wix edit is needed.
 
 Other card families (Psychological, Marriage) use their own builders in `tools/` (`build_cards.py`, `build_marriage_cards.py`).
