@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Advanced DSM-5-TR and False Belief Training Cases</title><style>
+:root{--navy:#12284c;--navy2:#1d3a6b;--gold:#c9a227;--cream:#faf6ec;--ink:#1f2a3a;--mut:#5b6678;--line:#e3dcc6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:3px solid var(--gold);padding:22px 8px 14px;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:0;letter-spacing:-0.05em}
+.brand{color:#fff;font-weight:bold;font-size:clamp(18px,0.4vw + 14px,22px);margin:0 6px 0 0;letter-spacing:0;flex:0 0 auto;line-height:1.05}
+.brand small{display:block;color:var(--gold);font-weight:normal;font-size:.72em;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
+.nav .sep{flex:0 0 4px;width:4px;height:4px;margin:0 3px;border-radius:50%;background:#c9a227}.nav a.lf{font-size:clamp(17px,0.4vw + 13px,20px);line-height:1}.nav a{color:#e9edf5;text-decoration:none;font-size:clamp(17px,0.4vw + 13px,20px);line-height:1;padding:0;border-bottom:2px solid transparent;white-space:nowrap}
+@media(max-width:4000px){.nav{flex-wrap:wrap;justify-content:center;gap:10px 6px}.nav .brand{flex:1 0 100%;text-align:center;margin:0 0 2px}}/*.nav.wrapfix*/
+.nav a:hover,.nav a.on{color:#fff;border-color:var(--gold)}
+.nav a.on{color:var(--gold);font-weight:bold;border-bottom-width:3px}
+.nav a.pub{color:var(--gold);font-size:clamp(17px,0.4vw + 13px,20px);border:1px solid var(--gold);border-radius:20px;padding:1px 6px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:44px 22px 38px;text-align:center}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.7rem);margin:0 0 8px;line-height:1.2}
+.hero p{max-width:720px;margin:0 auto;font-size:1.1rem;color:#dfe6f2}
+.hero .eyebrow{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+.wrap{max-width:900px;margin:0 auto;padding:26px 20px 20px}
+h2{color:var(--navy);font-size:1.5rem;margin:34px 0 6px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+h3.group{color:var(--navy);font-size:1.02rem;letter-spacing:1px;text-transform:uppercase;margin:24px 0 8px}
+p.lead{color:var(--mut);margin:6px 0 12px}
+.item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0}
+.item h4{margin:0;color:var(--navy);font-size:1.08rem}
+.item p{margin:2px 0 0;color:var(--mut);font-size:.96rem}
+.item.pic{display:flex;gap:18px;align-items:center}
+.rvtop{display:flex;gap:18px;align-items:center}.rvtop .ph{flex:0 0 240px;line-height:0}.rvtop img{width:240px;height:135px;object-fit:cover;border-radius:6px;display:block}.rvsub{color:var(--gold);font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;margin:2px 0 4px}@media(max-width:620px){.rvtop{flex-direction:column;align-items:flex-start}.rvtop .ph,.rvtop img{width:100%;height:auto}}
+.rgs{columns:3 220px;column-gap:28px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.rg{break-inside:avoid;margin:0 0 12px}.rg h5{margin:0 0 4px;color:var(--navy);font-size:.84rem;letter-spacing:.3px}.rg ul{margin:0;padding-left:18px}.rg li{margin:2px 0;font-size:.95rem}.rg a{color:var(--navy)}
+.item.pic .ph{flex:0 0 240px;line-height:0}
+.item.pic img{width:240px;height:135px;object-fit:cover;border-radius:6px;display:block}
+@media(max-width:620px){.item.pic{flex-direction:column;align-items:flex-start}.item.pic .ph,.item.pic img{width:100%;height:auto}}
+.item .links{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.item .links a{font:bold .85rem Arial,Helvetica,sans-serif;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:20px;padding:4px 13px}
+.item .links a:first-child{background:var(--navy);color:#fff}
+.item .links a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.item.soon{border-left-color:var(--line);background:#fffdf7}
+.chip{display:inline-block;font:bold .68rem Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.vid{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.vid video{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:6px;background:#000}
+.vid h4{margin:0 0 8px;color:var(--navy);font-size:1.02rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+a.card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:16px 18px;box-shadow:0 2px 6px rgba(18,40,76,.06)}
+a.card:hover{box-shadow:0 6px 16px rgba(18,40,76,.16)}
+a.card h3{margin:0 0 4px;color:var(--navy);font-size:1.15rem}
+a.card p{margin:0;color:var(--mut);font-size:.96rem}
+a.card.cc{background:var(--navy);border-color:var(--gold)}
+a.card.cc h3{color:var(--gold)}a.card.cc p{color:#dfe6f2}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:6px 0 4px}
+.start a{display:block;text-decoration:none;background:var(--navy);border-left:5px solid var(--gold);border-radius:0 8px 8px 0;padding:13px 18px}
+.start a b{display:block;color:var(--gold);font-size:1.1rem}.start a span{color:#dfe6f2;font-size:.95rem}
+.start a:hover{background:var(--navy2)}
+.lock{background:#fff;border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin:14px 0;color:var(--navy);font-weight:bold}
+.foot{margin:40px 0 0;padding:20px;text-align:center;color:#c8d1e0;background:var(--navy);font-size:.85rem}
+.foot a{color:var(--gold)}
+
+@media(max-width:560px){.nav{padding:8px 10px 2px;gap:2px 6px}.nav a{font-size:.95rem}}
+
+.item ol.steps{margin:8px 0 0;padding-left:1.3em;list-style:decimal}
+.item ol.cases{margin:8px 0 0;padding-left:0;list-style:none}
+.item ol li{margin:10px 0}
+.item ol a{color:var(--navy2)}
+.item .fine{margin:12px 0 0;font-size:.84rem}
+.chip.keep{text-transform:none;letter-spacing:0;font-size:.75rem}
+.chip.free{color:var(--navy);border-color:var(--gold);background:#f8f1d8}
+.caserow{display:flex;gap:12px;align-items:center}
+.casenum{flex:0 0 1.4em;text-align:right;font-weight:bold;color:var(--navy)}
+.portrait{flex:0 0 88px;width:88px;height:88px;border-radius:50%;overflow:hidden;background:#f4efe3;border:2px solid var(--gold)}
+@media(max-width:560px){.portrait{flex-basis:72px;width:72px;height:72px}}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.casetext{min-width:0}
+.banner{margin:8px 0 16px}
+.banner img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 8px rgba(18,40,76,.12)}
+.banner figcaption{margin:6px 0 0;font:13px/1.4 Arial,Helvetica,sans-serif;color:var(--mut)}
+
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 30px}
+h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
+.lead2{color:var(--mut);margin:0 0 10px}
+.box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:16px 20px;margin:14px 0}
+.box p{margin:6px 0}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;border:0;border-radius:24px;padding:10px 20px;font-size:1rem;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn.alt{background:#fff;border:1px solid var(--navy2);color:var(--navy2);font-weight:normal}
+.btn:disabled{opacity:.5;cursor:default}
+#log{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;min-height:320px;max-height:65vh;overflow-y:auto}
+.msg{margin:10px 0;display:flex}.msg>div{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap}
+.msg.walt>div{background:#eef2f8;border:1px solid #d6deeb}
+.msg.sup>div{background:#f2f7ef;border:1px solid #c9dcbf;max-width:100%}
+.msg.student{justify-content:flex-end}.msg.student>div{background:#fdf4d6;border:1px solid #ecd98f}
+.who{display:block;font-size:.75rem;color:var(--mut);margin-bottom:2px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase}
+.wait{color:var(--mut);font-style:italic}
+.row{display:flex;gap:8px;margin-top:10px}textarea{flex:1;font:inherit;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:70px;resize:vertical}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.count{margin-left:auto;color:var(--mut);font-size:.9rem}
+.count.low{color:#9a3412;font-weight:bold}
+.fine{color:var(--mut);font-size:.85rem}
+.owner{margin-top:16px;padding:10px 14px;border:1px dashed var(--mut);border-radius:8px;font-size:.9rem;color:var(--mut)}
+@media print{.nav,.tools,.row,.owner,.foot,#top-actions,.noprint{display:none!important}#log{max-height:none;overflow:visible;border:0}body{background:#fff}}
+</style><style>
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:12px;padding:28px 26px;margin:18px 0;border-bottom:4px solid var(--gold)}
+.hero .kick{color:var(--gold);font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px}
+.hero h1{margin:0 0 10px;font-size:1.75rem;line-height:1.25}
+.hero p{margin:0;color:#dfe6f2;font-size:1.05rem}
+.box h2{color:var(--navy);margin:0 0 8px;font-size:1.25rem}
+.box ul,.box ol{margin:6px 0 0;padding-left:1.3em}.box li{margin:6px 0}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.price{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+.price.best{border:2px solid var(--gold);background:#fffaf0}
+.price h3{margin:0;color:var(--navy);font-size:1.1rem}
+.price .amt{font-size:1.9rem;color:var(--navy);font-weight:bold;margin:8px 0 2px}
+.price .per{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:.75rem;font-weight:bold;border-radius:12px;padding:2px 10px;margin-bottom:6px}
+.draftnote{background:#fff4e5;border:1px dashed #c47a00;border-radius:8px;padding:10px 14px;color:#7a4a00;font-size:.9rem}
+</style></head><body><div class="nav"><div class="brand">Belief Counseling<small>Counselors’ Room</small></div><a href="../members/index.html">Welcome</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/false-belief-finder" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>False Beliefs</a><i class="sep" aria-hidden="true"></i><a href="../members/belief-counseling.html">Belief Counseling</a><i class="sep" aria-hidden="true"></i><a href="../members/theory.html">Theory</a><i class="sep" aria-hidden="true"></i><a href="../members/process.html">Process</a><i class="sep" aria-hidden="true"></i><a href="../counselors/guidelines.html">Guidelines</a><i class="sep" aria-hidden="true"></i><a class="on" href="../members/assessment.html">Assessment</a><i class="sep" aria-hidden="true"></i><a href="../members/disorders.html">Disorders</a><i class="sep" aria-hidden="true"></i><a href="../members/tips.html">Tips</a><i class="sep" aria-hidden="true"></i><a href="../members/library.html">Library</a><i class="sep" aria-hidden="true"></i><a class="lf" target="_top" href="https://www.beliefcounselor.com/counselor-scriptures" style="display:inline-flex;align-items:center;gap:3px;background:transparent;color:#e9edf5;font-weight:normal;border:1px solid #c9a227;text-decoration:none;border-radius:20px;padding:0 4px"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Scriptures</a><i class="sep" aria-hidden="true"></i><a class="pub" target="_blank" rel="noopener" href="https://www.beliefcounselor.com">Public Site ↗</a></div><script>/* Inside the Wix Counselors’ Room, ask the Wix page to open these menu links. The address still works if this file is opened on its own. */(function(){if(!window.parent||window.parent===window)return;var root=document.querySelector(".nav");if(!root)return;root.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a||!root.contains(a))return;var href=a.getAttribute("href")||"";if(href.indexOf("https://www.beliefcounselor.com")!==0)return;var u;try{u=new URL(href);}catch(err){return;}e.preventDefault();window.parent.postMessage({type:"navigate",path:(u.pathname||"/")+u.search+u.hash},"*");});})();</script>
+
+<div class="wrap">
+  <p class="draftnote noprint">Draft for Dr. Campbell's review. Prices and buttons are not live yet.</p>
+  <div class="hero">
+    <p class="kick">A unique training opportunity</p>
+    <h1>Advanced Training in DSM-5-TR Diagnosis and Identifying False Beliefs</h1>
+    <p>Live practice cases for counselors, built on Dr. Brian Campbell's 25 years of assessment and integrated Christian counseling.</p>
+  </div>
+
+  <div class="box">
+    <h2>Practice the way you will work with real clients</h2>
+    <p>In each case you interview a fictional client, played by AI, while an AI Supervisor coaches you step by step. The Supervisor works from Dr. Campbell's own diagnostic process, case material and answer keys, so the feedback you get reflects how an experienced psychologist thinks through a case.</p>
+    <p>You don't read about diagnosis. You do it: you form hypotheses, ask the questions, weigh the evidence and commit to a diagnosis, then see how your work compares with the answer key.</p>
+  </div>
+
+  <div class="box">
+    <h2>What each case takes you through</h2>
+    <ol>
+      <li><b>Initial hypotheses:</b> from the case page, name the diagnoses to explore and the false beliefs you suspect.</li>
+      <li><b>The interview:</b> a functional analysis of the problem, a safety check, and questions to confirm or rule out each diagnosis.</li>
+      <li><b>A careful DSM-5-TR diagnostic process:</b> Dr. Campbell's nine-step method, from symptoms and duration to rule-outs and specifiers.</li>
+      <li><b>Belief Mining:</b> trace the false beliefs from the surface belief down to the core belief, and where they came from.</li>
+      <li><b>Challenge and replace:</b> question the main false belief and replace it with truth from Scripture.</li>
+      <li><b>Results:</b> the correct primary diagnosis and any other diagnoses, what to rule out, the Z codes, a summary of the important false beliefs, the matching belief cards, the Supervisor's feedback on your work, and a full report to print or save.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h2>Start free with Walt</h2>
+    <p>Training Case 1, Walt, a 58-year-old band director who says he is "just tired," is included free with the Counselors' Room Membership. It is the best way to see how the cases work before you choose more.</p>
+  </div>
+
+  <h2 style="color:var(--navy);margin:24px 0 4px">Choose your cases</h2>
+  <div class="prices">
+    <div class="price"><h3>One case</h3><p class="amt">$9.95</p><p class="per">Pick any case</p><button class="btn" disabled>Coming soon</button></div>
+    <div class="price"><h3>Five cases</h3><p class="amt">$39.95</p><p class="per">About $8 a case</p><button class="btn" disabled>Coming soon</button></div>
+    <div class="price best"><span class="tag">Best value</span><h3>All 20 cases</h3><p class="amt">$79.95</p><p class="per">About $4 a case</p><button class="btn" disabled>Coming soon</button></div>
+  </div>
+
+  <div class="box">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Each case runs right here in the Counselors' Room. There is nothing to download and no AI account to set up.</li>
+      <li>Your conversation is saved, so you can stop and come back to finish.</li>
+      <li>Each case allows up to 100 messages across its two sessions, which is plenty to reach the diagnosis and feedback.</li>
+      <li>Every client is fictional. This is educational training. It does not replace clinical supervision, and you should never enter real client names or details.</li>
+    </ul>
+  </div>
+</div>
+<div class="foot">Educational training for counselors. Never enter real client names or details. · © Brian Campbell, Ph.D. · <a href="https://www.beliefcounselor.com/help" target="_top">Help &amp; Support</a></div><script>/* When moving between pages inside the Wix page, show the new page from its top. */(function(){try{if(window.top!==window&&document.referrer&&new URL(document.referrer).host===location.host){var t=document.body.firstElementChild||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>
