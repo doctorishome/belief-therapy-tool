@@ -82,7 +82,22 @@ async function hasBoughtCase(memberId, caseId) {
 async function loadCase(caseId) {
   caseId = String(caseId || '');
   if (!/^[a-z0-9-]+$/.test(caseId)) return null;
-  try { return await wixData.get(CASES, caseId, OPTS); } catch (e) { return null; }
+  let c = null;
+  try { c = await wixData.get(CASES, caseId, OPTS); } catch (e) { return null; }
+  // A new case file can be dropped in as a temporary Media Manager file (caseFileUrl).
+  // The first time the case opens, its text is copied into the private item and the link cleared.
+  if (c && !c.caseText && c.caseFileUrl) {
+    try {
+      const res = await fetch(c.caseFileUrl, { method: 'get' });
+      const text = res.ok ? await res.text() : '';
+      if (text.length > 1000) {
+        c.caseText = text;
+        c.caseFileUrl = '';
+        c = await wixData.update(CASES, c, OPTS);
+      }
+    } catch (e) { console.error('Practice case import failed', e); }
+  }
+  return c;
 }
 
 // Checks who may use this case. Returns { ok, who, c } or { ok:false, reason }.
