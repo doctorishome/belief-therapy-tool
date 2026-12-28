@@ -12,7 +12,7 @@
 //   for members (the owner can clear one with practiceReset).
 // - 100 messages per practice (MESSAGE_LIMIT), plus a few extra for the
 //   final diagnosis and the printable REPORT (HARD_LIMIT).
-// - The AI: if the secret ANTHROPIC_API_KEY exists in the Secrets Manager,
+// - The AI: if the secret ANTHROPIC_API_KEY (or Anthropic_API_Key) exists in the Secrets Manager,
 //   the site calls Claude directly and pays Anthropic per use (about $1 a
 //   practice). If not, it uses Wix's built-in AI and its monthly AI credits
 //   (about 1 credit per reply).
@@ -46,7 +46,7 @@ const BUSY_MINUTES = 4;
 const CASES = 'PracticeCases';
 const SESSIONS = 'PracticeSessions';
 const ACCESS = 'PracticeAccess';
-const KEY_NAME = 'ANTHROPIC_API_KEY';
+const KEY_NAMES = ['ANTHROPIC_API_KEY', 'Anthropic_API_Key'];   // either spelling in the Secrets Manager
 const OPTS = { suppressAuth: true };
 
 async function whoIsAsking() {
@@ -156,11 +156,14 @@ function countNote(n) {
 }
 
 async function getKey() {
-  try {
-    const raw = await elevate(secrets.getSecretValue)(KEY_NAME);
-    const v = typeof raw === 'string' ? raw : raw && raw.value;
-    return v ? String(v).trim() : '';
-  } catch (e) { return ''; }
+  for (const name of KEY_NAMES) {
+    try {
+      const raw = await elevate(secrets.getSecretValue)(name);
+      const v = typeof raw === 'string' ? raw : raw && raw.value;
+      if (v && String(v).trim()) return String(v).trim();
+    } catch (e) { /* try the next name */ }
+  }
+  return '';
 }
 
 // One call to Claude. Returns { ok, text, usage, route } or { ok:false, reason }.
