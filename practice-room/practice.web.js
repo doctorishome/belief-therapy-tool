@@ -35,7 +35,7 @@ import { currentMember } from 'wix-members-backend';
 import { members } from 'wix-members.v2';
 import { orders } from 'wix-pricing-plans.v2';
 
-const PRACTICE_OPEN_TO_MEMBERS = false;
+const PRACTICE_OPEN_TO_MEMBERS = true;
 const MEMBER_PLAN_IDS = ['e3d1c25e-0e6e-4ced-a2c3-32af360e23df', '5bc05d5f-005d-49ad-88b3-91cd1de583e7'];
 const ADMIN_ROLE_ID = '00000000-0000-0000-0000-000000000001';
 const MODEL = 'claude-sonnet-5-6';
