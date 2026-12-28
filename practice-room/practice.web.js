@@ -52,7 +52,7 @@ const OPTS = { suppressAuth: true };
 async function whoIsAsking() {
   let memberId = '';
   try {
-    const cur = await members.getCurrentMember();
+    const cur = /** @type {any} */ (await members.getCurrentMember());
     const m = cur && cur.member ? cur.member : cur;
     memberId = m && m._id ? String(m._id) : '';
   } catch (e) { memberId = ''; }
@@ -66,7 +66,7 @@ async function whoIsAsking() {
   if (!admin) {
     try {
       const list = await orders.memberListOrders();
-      member = ((list && list.orders) || []).some((o) => o && MEMBER_PLAN_IDS.includes(o.planId) && (o.status === 'ACTIVE' || o.statusNew === 'ACTIVE'));
+      member = ((list && list.orders) || []).some((/** @type {any} */ o) => o && MEMBER_PLAN_IDS.includes(o.planId) && (o.status === 'ACTIVE' || o.statusNew === 'ACTIVE'));
     } catch (e) { member = false; }
   }
   return { memberId, admin, member };
