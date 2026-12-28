@@ -1,0 +1,277 @@
+// ---------------------------------------------------------------------------
+// Practice Room, version 2 (Dec 28, 2026): AI training cases with a Supervisor.
+// Paste this whole file into the site's Backend as  backend/practice.web.js
+//
+// How it works
+// - Each case file lives in the private CMS collection "PracticeCases"
+//   (fields: title, clientName, intro, opening, caseText, casePageUrl, free, order).
+//   Members never see the file; only the AI does.
+// - Each member's conversation is saved in the private collection
+//   "PracticeSessions" (one item per member per case), so they can leave
+//   and come back. A member gets ONE practice per case: there is no "start over"
+//   for members (the owner can clear one with practiceReset).
+// - 100 messages per practice (MESSAGE_LIMIT), plus a few extra for the
+//   final diagnosis and the printable REPORT (HARD_LIMIT).
+// - The AI: if the secret ANTHROPIC_API_KEY exists in the Secrets Manager,
+//   the site calls Claude directly and pays Anthropic per use (about $1 a
+//   practice). If not, it uses Wix's built-in AI and its monthly AI credits
+//   (about 1 credit per reply).
+// - Wix gives the page only 14 seconds to wait for the back end. Long replies
+//   keep running and are saved; the page then checks back (practicePoll).
+//
+// Who can use it
+// - PRACTICE_OPEN_TO_MEMBERS = false: only the site owner/admin (draft).
+// - true: a case marked free (Walt) opens for active Counselors' Room members;
+//   other cases open when the PracticeAccess collection lists the member
+//   (filled in once case pricing is set up).
+// ---------------------------------------------------------------------------
+import { Permissions, webMethod } from 'wix-web-module';
+import { fetch } from 'wix-fetch';
+import { secrets } from 'wix-secrets-backend.v2';
+import { elevate } from 'wix-auth';
+import { httpClient, auth } from '@wix/essentials';
+import wixData from 'wix-data';
+import { currentMember } from 'wix-members-backend';
+import { members } from 'wix-members.v2';
+import { orders } from 'wix-pricing-plans.v2';
+
+const PRACTICE_OPEN_TO_MEMBERS = false;
+const MEMBER_PLAN_IDS = ['e3d1c25e-0e6e-4ced-a2c3-32af360e23df', '5bc05d5f-005d-49ad-88b3-91cd1de583e7'];
+const ADMIN_ROLE_ID = '00000000-0000-0000-0000-000000000001';
+const MODEL = 'claude-sonnet-5-6';
+const MESSAGE_LIMIT = 100;
+const HARD_LIMIT = 105;
+const MAX_REPLY_TOKENS = 8000;
+const BUSY_MINUTES = 4;
+const CASES = 'PracticeCases';
+const SESSIONS = 'PracticeSessions';
+const ACCESS = 'PracticeAccess';
+const KEY_NAME = 'ANTHROPIC_API_KEY';
+const OPTS = { suppressAuth: true };
+
+async function whoIsAsking() {
+  let memberId = '';
+  try {
+    const cur = await members.getCurrentMember();
+    const m = cur && cur.member ? cur.member : cur;
+    memberId = m && m._id ? String(m._id) : '';
+  } catch (e) { memberId = ''; }
+  if (!memberId) return { memberId: '', admin: false, member: false };
+  let admin = false;
+  try {
+    const roles = await currentMember.getRoles();
+    admin = (roles || []).some((r) => r._id === ADMIN_ROLE_ID || r.title === 'Admin');
+  } catch (e) { admin = false; }
+  let member = false;
+  if (!admin) {
+    try {
+      const list = await orders.memberListOrders();
+      member = ((list && list.orders) || []).some((o) => o && MEMBER_PLAN_IDS.includes(o.planId) && (o.status === 'ACTIVE' || o.statusNew === 'ACTIVE'));
+    } catch (e) { member = false; }
+  }
+  return { memberId, admin, member };
+}
+
+async function hasBoughtCase(memberId, caseId) {
+  for (const id of [memberId + '_' + caseId, memberId + '_all']) {
+    try { if (await wixData.get(ACCESS, id, OPTS)) return true; } catch (e) { /* none */ }
+  }
+  return false;
+}
+
+async function loadCase(caseId) {
+  caseId = String(caseId || '');
+  if (!/^[a-z0-9-]+$/.test(caseId)) return null;
+  try { return await wixData.get(CASES, caseId, OPTS); } catch (e) { return null; }
+}
+
+// Checks who may use this case. Returns { ok, who, c } or { ok:false, reason }.
+async function gate(caseId) {
+  const who = await whoIsAsking();
+  if (!who.memberId) return { ok: false, reason: 'sign-in' };
+  const c = await loadCase(caseId);
+  if (!c || !c.caseText) return { ok: false, reason: 'not-found' };
+  if (who.admin) return { ok: true, who, c };
+  if (!PRACTICE_OPEN_TO_MEMBERS) return { ok: false, reason: 'not-open' };
+  if (c.free ? who.member : await hasBoughtCase(who.memberId, c._id)) return { ok: true, who, c };
+  return { ok: false, reason: c.free ? 'members-only' : 'not-bought' };
+}
+
+function sessionId(memberId, caseId) { return memberId + '_' + caseId; }
+
+async function loadSession(memberId, c) {
+  try {
+    const s = await wixData.get(SESSIONS, sessionId(memberId, c._id), OPTS);
+    if (s) return s;
+  } catch (e) { /* new */ }
+  return null;
+}
+
+function newSession(memberId, c) {
+  return {
+    _id: sessionId(memberId, c._id), title: c.title || c._id, memberId, caseId: c._id,
+    status: 'open', count: 0, pending: false, pendingSince: null, lastError: '',
+    // What the member sees.
+    shown: [{ who: 'ai', text: c.opening || '' }],
+    // What the AI is sent (text only). The first two turns stand for "upload the file, type OK".
+    turns: [{ role: 'user', content: 'OK' }, { role: 'assistant', content: c.opening || 'Welcome.' }],
+    usage: { replies: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, route: '' },
+  };
+}
+
+function publicView(s, who, c) {
+  return {
+    ok: true,
+    admin: !!(who && who.admin),
+    caseInfo: { id: c._id, title: c.title, intro: c.intro || '', casePageUrl: c.casePageUrl || '' },
+    shown: s.shown, count: s.count, limit: MESSAGE_LIMIT, hardLimit: HARD_LIMIT,
+    status: s.status, pending: !!s.pending && !stale(s), lastError: s.lastError || '',
+  };
+}
+
+function stale(s) {
+  return !s.pendingSince || (Date.now() - new Date(s.pendingSince).getTime()) > BUSY_MINUTES * 60000;
+}
+
+// A note the practice page adds to each message, so the Supervisor knows the count.
+function countNote(n) {
+  if (n >= MESSAGE_LIMIT) return '\n\n(Practice page: message ' + n + '. The ' + MESSAGE_LIMIT + '-message limit is reached.)';
+  if (n >= 80) return '\n\n(Practice page: message ' + n + ' of ' + MESSAGE_LIMIT + '; ' + (MESSAGE_LIMIT - n) + ' left.)';
+  return '\n\n(Practice page: message ' + n + ' of ' + MESSAGE_LIMIT + '.)';
+}
+
+async function getKey() {
+  try {
+    const raw = await elevate(secrets.getSecretValue)(KEY_NAME);
+    const v = typeof raw === 'string' ? raw : raw && raw.value;
+    return v ? String(v).trim() : '';
+  } catch (e) { return ''; }
+}
+
+// One call to Claude. Returns { ok, text, usage, route } or { ok:false, reason }.
+async function askClaude(c, turns) {
+  const key = await getKey();
+  const messages = turns.map((t) => ({ role: t.role, content: t.content }));
+  let res, route;
+  if (key) {
+    route = 'own-key';
+    const body = {
+      model: MODEL,
+      max_tokens: MAX_REPLY_TOKENS,
+      system: [{ type: 'text', text: c.caseText, cache_control: { type: 'ephemeral', ttl: '1h' } }],
+      cache_control: { type: 'ephemeral', ttl: '1h' },
+      output_config: { effort: 'medium' },
+      fallbacks: 'default',
+      messages,
+    };
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'post',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-beta': 'server-side-fallback-2026-07-01',
+      },
+      body: JSON.stringify(body),
+    });
+  } else {
+    route = 'wix-credits';
+    const request = {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: MODEL, max_tokens: MAX_REPLY_TOKENS, system: c.caseText, messages }),
+    };
+    const url = 'https://www.wixapis.com/anthropic/v1/messages';
+    try { res = await auth.elevate(httpClient.fetchWithAuth)(url, request); }
+    catch (e) { res = await httpClient.fetchWithAuth(url, request); }
+  }
+  const raw = await res.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch (e) { data = {}; }
+  if (!res.ok) {
+    console.error('Practice AI error', route, res.status, raw.slice(0, 400));
+    return { ok: false, reason: 'ai-error' };
+  }
+  if (data.stop_reason === 'refusal') return { ok: false, reason: 'refusal' };
+  const text = (data.content || []).filter((x) => x && x.type === 'text').map((x) => x.text).join('').trim();
+  if (!text) return { ok: false, reason: 'ai-error' };
+  console.log('Practice AI usage', route, JSON.stringify(data.usage || {}));
+  return { ok: true, text, usage: data.usage || {}, route };
+}
+
+// Opens the practice: the member's saved conversation, or the welcome.
+export const practiceOpen = webMethod(Permissions.Anyone, async (caseId) => {
+  const g = await gate(caseId);
+  if (!g.ok) return g;
+  const s = (await loadSession(g.who.memberId, g.c)) || newSession(g.who.memberId, g.c);
+  return publicView(s, g.who, g.c);
+});
+
+// Checks back on a reply that took longer than the page could wait.
+export const practicePoll = webMethod(Permissions.Anyone, async (caseId) => {
+  const g = await gate(caseId);
+  if (!g.ok) return g;
+  const s = (await loadSession(g.who.memberId, g.c)) || newSession(g.who.memberId, g.c);
+  return publicView(s, g.who, g.c);
+});
+
+// The member sends one message; the reply is saved and returned.
+export const practiceSend = webMethod(Permissions.Anyone, async (caseId, text) => {
+  const g = await gate(caseId);
+  if (!g.ok) return g;
+  text = String(text || '').trim().slice(0, 3000);
+  if (!text) return { ok: false, reason: 'empty' };
+  let s = await loadSession(g.who.memberId, g.c);
+  const fresh = !s;
+  if (!s) s = newSession(g.who.memberId, g.c);
+  if (s.status === 'closed' || s.count >= HARD_LIMIT) return { ok: false, reason: 'closed' };
+  if (s.pending && !stale(s)) return { ok: false, reason: 'busy' };
+
+  const n = s.count + 1;
+  s.count = n;
+  s.shown.push({ who: 'student', text });
+  s.turns.push({ role: 'user', content: text + countNote(n) });
+  s.pending = true;
+  s.pendingSince = new Date();
+  s.lastError = '';
+  s = fresh ? await wixData.insert(SESSIONS, s, OPTS) : await wixData.update(SESSIONS, s, OPTS);
+
+  let r;
+  try { r = await askClaude(g.c, s.turns); } catch (e) { console.error('Practice AI call failed', e); r = { ok: false, reason: 'ai-error' }; }
+
+  if (!r.ok) {
+    // Take the message back, so the member can send it again.
+    s.count = n - 1;
+    s.shown.pop();
+    s.turns.pop();
+    s.pending = false;
+    s.lastError = r.reason;
+    await wixData.update(SESSIONS, s, OPTS);
+    return { ok: false, reason: r.reason, text };
+  }
+  s.shown.push({ who: 'ai', text: r.text });
+  s.turns.push({ role: 'assistant', content: r.text });
+  s.pending = false;
+  const u = s.usage || {};
+  u.replies = (u.replies || 0) + 1;
+  u.input = (u.input || 0) + (r.usage.input_tokens || 0);
+  u.output = (u.output || 0) + (r.usage.output_tokens || 0);
+  u.cacheRead = (u.cacheRead || 0) + (r.usage.cache_read_input_tokens || 0);
+  u.cacheWrite = (u.cacheWrite || 0) + (r.usage.cache_creation_input_tokens || 0);
+  u.route = r.route;
+  s.usage = u;
+  if (/\(c\) Dr\. Brian Campbell/.test(r.text)) s.status = 'finished';
+  if (s.count >= HARD_LIMIT) s.status = 'closed';
+  await wixData.update(SESSIONS, s, OPTS);
+  return publicView(s, g.who, g.c);
+});
+
+// Owner only: clears a practice so it can be run again (for testing, or a second try for a student).
+export const practiceReset = webMethod(Permissions.Anyone, async (caseId, memberId) => {
+  const g = await gate(caseId);
+  if (!g.ok || !g.who.admin) return { ok: false, reason: 'owner-only' };
+  const target = memberId ? String(memberId) : g.who.memberId;
+  try { await wixData.remove(SESSIONS, sessionId(target, g.c._id), OPTS); } catch (e) { /* nothing saved */ }
+  const s = newSession(g.who.memberId, g.c);
+  return publicView(s, g.who, g.c);
+});
