@@ -31,7 +31,7 @@ MENU = [
     ("process.html", "Process", "The Process",
      "Three steps: Identify, Challenge, and Replace."),
     ("assessment.html", "Assessment", "Traditional Assessment",
-     "Diagnosis, intake, sample forms, and the first interview."),
+     "Diagnosis, intake, and sample forms, plus <strong style=\"color:#12284c\">live interactive AI-assisted clinical case studies</strong>."),
     ("disorders.html", "Disorders", "DSM-5-TR Disorders",
      "Teaching reviews of the major disorders: key features, what works, and Christian-integrated care."),
     ("tips.html", "Tips", "Professional Tips",
