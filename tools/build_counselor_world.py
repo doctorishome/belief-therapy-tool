@@ -174,7 +174,7 @@ page('welcome','Welcome to the Counselors’ Room','Learn Christian cognitive-be
  '<div class="card"><h3>Clinical Library</h3><p>Counselor-only background, assessment tools, and references behind every false-belief card on the public site.</p></div>'
  '<div class="card"><h3>DSM-5-TR Reviews</h3><p>Condensed teaching reviews of major DSM-5-TR disorders: key features, the most effective treatments with special attention to CBT, and research on Christian-integrated care, with full references.</p><p class="pdfs"><a href="reviews.html">See all reviews &rarr;</a></p></div>'
  '</div>'
- '<h2>About Dr. Campbell</h2><p>Brian Campbell, Ph.D., has spent 35 years in private practice, teaching, and writing. Belief Counseling grew from that work: a Christian cognitive-behavioral approach that helps clients name the lies behind their pain and replace them with truth from God’s Word.</p>'
+ '<h2>About Dr. Campbell</h2><p>Brian Campbell, Ph.D., has 35 years of assessment experience and 25 years of integrated counseling using Christian Cognitive-Behavioral Therapy (CCBT), now called Belief Counseling. Belief Counseling grew from that work: a Christian cognitive-behavioral approach that helps clients name the lies behind their pain and replace them with truth from God’s Word.</p>'
  '<div class="scrip">“Do not be conformed to this world, but be transformed by the renewing of your mind.” <b>Romans 12:2</b></div>',
  extra_css=WELCOME_CSS, foot=foot_with_help())
 # 2 Process

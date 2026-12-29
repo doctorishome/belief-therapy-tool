@@ -35,7 +35,7 @@ MENU = [
     ("disorders.html", "Disorders", "DSM-5-TR Disorders",
      "Teaching reviews of the major disorders: key features, what works, and Christian-integrated care."),
     ("tips.html", "Tips", "Professional Tips",
-     "Tips, case studies, theory, and insights from 35 years of practice."),
+     "Tips, case studies, theory, and insights from 35 years of experience."),
     ("library.html", "Library", "Library",
      "Books, videos, articles, and forms."),
 ]
