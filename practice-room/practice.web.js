@@ -27,6 +27,9 @@
 //   can buy. A one- or ten-case pack gives credits; the member spends a credit on
 //   the case they choose (a PracticeAccess item memberId_caseId). The 20-case pack
 //   opens every case. Credits are worked out from the member's paid orders.
+// - Free cases over time (Brian, Dec 28): while a member keeps the Counselors' Room
+//   Membership, case 2 opens free at sign-up and one more case opens every
+//   FREE_EVERY_DAYS days after that, counted from that member's own sign-up date.
 // ---------------------------------------------------------------------------
 import { Permissions, webMethod } from 'wix-web-module';
 import { fetch } from 'wix-fetch';
@@ -46,6 +49,8 @@ const MESSAGE_LIMIT = 100;
 const HARD_LIMIT = 105;
 const MAX_REPLY_TOKENS = 8000;
 const BUSY_MINUTES = 4;
+const FREE_EVERY_DAYS = 14;   // one free case every other week
+const FIRST_SCHEDULED_ORDER = 2; // case 2 opens at sign-up, case 3 two weeks later, and so on
 const CASES = 'PracticeCases';
 const SESSIONS = 'PracticeSessions';
 const ACCESS = 'PracticeAccess';
@@ -65,7 +70,7 @@ async function whoIsAsking() {
     const m = cur && cur.member ? cur.member : cur;
     memberId = m && m._id ? String(m._id) : '';
   } catch (e) { memberId = ''; }
-  if (!memberId) return { memberId: '', admin: false, member: false, orders: [] };
+  if (!memberId) return { memberId: '', admin: false, member: false, memberSince: null, orders: [] };
   let admin = false;
   try {
     const roles = await currentMember.getRoles();
@@ -79,7 +84,14 @@ async function whoIsAsking() {
     active = ((list && list.orders) || []).filter((/** @type {any} */ o) => o && (o.status === 'ACTIVE' || o.statusNew === 'ACTIVE'));
     member = active.some((o) => MEMBER_PLAN_IDS.includes(o.planId));
   } catch (e) { member = false; }
-  return { memberId, admin, member, orders: active };
+  // The member's sign-up date: the start of their current membership.
+  let memberSince = null;
+  for (const o of active) {
+    if (!MEMBER_PLAN_IDS.includes(o.planId)) continue;
+    const d = new Date(o.startDate || o._createdDate || o.createdDate || 0);
+    if (!isNaN(d.getTime()) && d.getTime() > 0 && (!memberSince || d < memberSince)) memberSince = d;
+  }
+  return { memberId, admin, member, memberSince, orders: active };
 }
 
 // The member's case credits: { all, total, used, left, opened: [caseIds] }.
@@ -100,6 +112,14 @@ async function caseCredits(who) {
   } catch (e) { opened = []; }
   const used = opened.length;
   return { all, total, used, left: Math.max(0, total - used), opened };
+}
+
+// The day a case opens free for this member (Date), or null.
+function freeOpenDate(c, who) {
+  if (!who.member || !who.memberSince || c.free) return null;
+  const order = Number(c.order || 0);
+  if (order < FIRST_SCHEDULED_ORDER) return null;
+  return new Date(who.memberSince.getTime() + (order - FIRST_SCHEDULED_ORDER) * FREE_EVERY_DAYS * 86400000);
 }
 
 async function hasBoughtCase(who, caseId) {
@@ -137,10 +157,12 @@ async function gate(caseId) {
   if (!c || !c.caseText) return { ok: false, reason: 'not-found' };
   if (who.admin) return { ok: true, who, c };
   if (!PRACTICE_OPEN_TO_MEMBERS) return { ok: false, reason: 'not-open' };
+  const freeOn = freeOpenDate(c, who);
+  if (!c.free && freeOn && freeOn.getTime() <= Date.now()) return { ok: true, who, c };
   if (c.free ? who.member : await hasBoughtCase(who, c._id)) return { ok: true, who, c };
   if (c.free) return { ok: false, reason: 'members-only' };
   const cr = await caseCredits(who);
-  return { ok: false, reason: 'not-bought', credits: cr.left, member: who.member, caseInfo: { id: c._id, title: c.title, clientName: c.clientName || '', intro: c.intro || '', casePageUrl: c.casePageUrl || '' } };
+  return { ok: false, reason: 'not-bought', credits: cr.left, member: who.member, freeOn: freeOn ? freeOn.toISOString() : '', caseInfo: { id: c._id, title: c.title, clientName: c.clientName || '', intro: c.intro || '', casePageUrl: c.casePageUrl || '' } };
 }
 
 function sessionId(memberId, caseId) { return memberId + '_' + caseId; }
@@ -332,7 +354,8 @@ export const practiceUnlock = webMethod(Permissions.Anyone, async (caseId) => {
   if (!who.memberId) return { ok: false, reason: 'sign-in' };
   const c = await loadCase(caseId);
   if (!c || !c.caseText) return { ok: false, reason: 'not-found' };
-  if (c.free || who.admin || await hasBoughtCase(who, c._id)) return openView(caseId);
+  const freeOn = freeOpenDate(c, who);
+  if (c.free || who.admin || (freeOn && freeOn.getTime() <= Date.now()) || await hasBoughtCase(who, c._id)) return openView(caseId);
   const cr = await caseCredits(who);
   if (cr.left < 1) return { ok: false, reason: 'no-credits', credits: 0 };
   try {
@@ -360,5 +383,9 @@ export const practiceMyCases = webMethod(Permissions.Anyone, async () => {
   const who = await whoIsAsking();
   if (!who.memberId) return { ok: false, reason: 'sign-in' };
   const cr = await caseCredits(who);
-  return { ok: true, member: who.member || who.admin, admin: who.admin, all: cr.all, left: cr.left, opened: cr.opened };
+  return {
+    ok: true, member: who.member || who.admin, admin: who.admin, all: cr.all, left: cr.left, opened: cr.opened,
+    memberSince: who.member && who.memberSince ? who.memberSince.toISOString() : '',
+    freeEveryDays: FREE_EVERY_DAYS, firstScheduledOrder: FIRST_SCHEDULED_ORDER,
+  };
 });

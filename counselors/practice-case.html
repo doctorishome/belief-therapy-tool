@@ -143,9 +143,10 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
     if(closed)$('count').textContent='This practice is complete.'}
   function locked(m){var t=(m.caseInfo&&m.caseInfo.title)||'this case';
     if(m.caseInfo&&m.caseInfo.title)$('title').textContent=m.caseInfo.title;if(m.caseInfo&&m.caseInfo.intro)$('intro').textContent=m.caseInfo.intro;
-    if(m.credits>0){status('This case is not open yet. You have '+m.credits+' case credit'+(m.credits===1?'':'s')+' left.<br><br><button type="button" class="btn" id="useCredit">Use 1 credit to open '+t.replace(/^Training Case \d+: /,'')+'</button>');
+    var fd=m.freeOn?new Date(m.freeOn):null,free=fd&&!isNaN(fd)?'This case opens free for you on '+fd.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+', as long as you keep your membership. ':'';
+    if(m.credits>0){status(free+'You can open it now with one of your '+m.credits+' case credit'+(m.credits===1?'':'s')+'.<br><br><button type="button" class="btn" id="useCredit">Use 1 credit to open '+t.replace(/^Training Case \d+: /,'')+'</button>');
       $('useCredit').onclick=function(){this.disabled=true;this.textContent='Opening…';post({type:'cc-prac2-unlock?'})};return}
-    if(m.member)status('This case is sold separately: one case, ten cases, or all 20.<br><br><a class="btn" target="_top" href="https://www.beliefcounselor.com/blank-11?tip=practice-cases">Get more cases</a>');
+    if(m.member)status((free||'This case is not open yet. ')+'To open it sooner, get a case pack: one case, ten cases, or all 20.<br><br><a class="btn" target="_top" href="https://www.beliefcounselor.com/blank-11?tip=practice-cases">Get more cases</a>');
     else status('The practice cases are for Counselors’ Room members. Membership opens soon.')}
   function open(s){state=s;$('status').hidden=true;$('room').hidden=false;$('title').textContent=s.caseInfo.title||'Live Diagnosis Practice';if(s.caseInfo.intro)$('intro').textContent=s.caseInfo.intro;
     if(s.caseInfo.casePageUrl)$('casePage').href=s.caseInfo.casePageUrl;else $('top-actions').hidden=true;$('owner').hidden=!s.admin;render();if(s.pending)startPoll()}

@@ -2,7 +2,7 @@
 // Practice Room v2 relay. Add to the page code of the Counselors' Room page
 // (/blank-11, file ceafa.js):
 // 1) At the top, next to the other imports:
-import { practiceOpen, practiceSend, practicePoll, practiceReset, practiceUnlock, practiceBuyCheck } from 'backend/practice.web';
+import { practiceOpen, practiceSend, practicePoll, practiceReset, practiceUnlock, practiceBuyCheck, practiceMyCases } from 'backend/practice.web';
 import { checkout } from 'wix-pricing-plans-frontend';
 // 2) Inside the existing  $w('#html1').onMessage((event) => { ... })  handler,
 //    add this one line near the top (after `const d = event.data;` or similar):
@@ -18,6 +18,7 @@ async function practiceRelay(d) {
     else if (kind === 'send') r = await practiceSend(d.caseId, d.text);
     else if (kind === 'unlock') r = await practiceUnlock(d.caseId);
     else if (kind === 'buy') r = await practiceBuy(d.pack);
+    else if (kind === 'mine') r = await practiceMyCases();
   } catch (e) {
     // Wix stops waiting after about 14 seconds; the reply keeps going and is saved.
     r = { ok: false, reason: 'still-working' };
