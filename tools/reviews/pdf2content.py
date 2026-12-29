@@ -38,7 +38,7 @@ for idx, (pno, ws) in enumerate(lines):
     col = first['non_stroking_color'] or (0,)
     if re.fullmatch(r'\d+', txt) and top > 700: continue          # page number
     if size >= 20: title.append(txt); continue
-    if idx < 4 and 'Clinical Companion Knowledge Library' in txt: continue
+    if idx < 4 and ('Clinical Companion Knowledge Library' in txt or 'Counselors’ Room Library' in txt): continue
     is_head = size >= 12 and 'Bold' in first['fontname'] and isinstance(col, tuple) and len(col) == 3 and col[2] > 0.4
     if is_head:
         cur = None

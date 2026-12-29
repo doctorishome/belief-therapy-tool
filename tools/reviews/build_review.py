@@ -76,7 +76,7 @@ def link(p, url, text, size):
 
 
 d.add_paragraph(C.TITLE, style='Title')
-runs(d.add_paragraph(), 'Clinical Companion Knowledge Library: for counselors and counseling students', italic=True)
+runs(d.add_paragraph(), 'Counselors’ Room Library: for counselors and counseling students', italic=True)
 _p = d.add_paragraph(); _p.paragraph_format.space_after = Pt(0); runs(_p, '**Brian Campbell, Ph.D.**', size=10)
 runs(d.add_paragraph(), 'Prepared with AI research and drafting assistance; content directed, reviewed, and approved by the author. © 2026 Brian Campbell, Ph.D. All rights reserved.', size=8.5, italic=True)
 STY = {'P': None, 'B': 'List Bullet', 'B2': 'List Bullet 2', 'N': 'List Number'}
@@ -180,7 +180,7 @@ for _, au, yr, ti, jo, vo, iss, pg, doi in ([] if getattr(C, 'RAW_REFS', None) e
         r = p.add_run(jo + (', ' + vo if vo else '')); r.italic = True; r.font.size = Pt(S)
         r = p.add_run((f'({iss})' if iss else '') + (f', {pg}' if pg else '') + '. '); r.font.size = Pt(S)
     link(p, 'https://doi.org/' + doi, 'https://doi.org/' + doi, S)
-runs(d.add_paragraph(), getattr(C, 'FINAL_NOTE', f'Prepared for Clinical Companion (Brian Campbell). Teaching overview only. Clinically review before use. Not a substitute for the DSM-5-TR or clinical judgment. All {n} references and DOIs verified via {SRC} ({VERIFIED}). Effect sizes as reported in the cited sources.'), size=8, italic=True)
+runs(d.add_paragraph(), getattr(C, 'FINAL_NOTE', f'Prepared for the Counselors’ Room (Brian Campbell). Teaching overview only. Clinically review before use. Not a substitute for the DSM-5-TR or clinical judgment. All {n} references and DOIs verified via {SRC} ({VERIFIED}). Effect sizes as reported in the cited sources.'), size=8, italic=True)
 d.styles['Footer'].font.size = Pt(8)
 for s in d.sections:
     fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER

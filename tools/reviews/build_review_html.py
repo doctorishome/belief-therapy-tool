@@ -77,7 +77,7 @@ def build(folder, outname=None):
     docx = folder / f'{C.FILE}.docx'
     body = subprocess.run(['pandoc', str(docx), '-t', 'html', '--wrap=none'], capture_output=True, text=True, check=True).stdout
     # drop the byline paragraphs (shown in the page header instead)
-    for pat in [r'<p><em>Clinical Companion Knowledge Library[^<]*</em></p>\s*', r'<p><strong>Brian Campbell, Ph\.D\.</strong></p>\s*',
+    for pat in [r'<p><em>(?:Clinical Companion Knowledge|Counselors’ Room) Library[^<]*</em></p>\s*', r'<p><strong>Brian Campbell, Ph\.D\.</strong></p>\s*',
                 r'<p><em>Prepared with AI research[^<]*</em></p>\s*']:
         body = re.sub(pat, '', body, count=1)
     body = re.sub(r'<a href="(https?://[^"]+)"', r'<a target="_blank" rel="noopener" href="\1"', body)
@@ -86,7 +86,7 @@ def build(folder, outname=None):
     if i > 0:
         j = body.find('</h1>', i) + 5
         body = body[:j] + '<div class="refs">' + body[j:] + '</div>'
-        body = re.sub(r'(<p><em>Prepared for Clinical Companion.*?</p>)</div>$', r'</div><p class="final">\1</p>', body.strip(), flags=re.S)
+        body = re.sub(r'(<p><em>Prepared for (?:the Counselors’ Room|Clinical Companion).*?</p>)</div>$', r'</div><p class="final">\1</p>', body.strip(), flags=re.S)
     toc = []
     for lvl, hid, txt in re.findall(r'<h([12]) id="([^"]+)">(.*?)</h[12]>', body):
         toc.append(f'<a class="{'sub' if lvl == '2' else ''}" href="#{hid}">{re.sub(r'<[^>]+>', '', txt)}</a>')
@@ -97,7 +97,7 @@ def build(folder, outname=None):
 <style>{NAVCSS}
 {CSS}</style></head><body>{NAV}
 <div class="hero"><div class="eyebrow">DSM-5-TR Teaching Review</div><h1>{html.escape(title)}</h1>
-<p>Clinical Companion Knowledge Library: for counselors and counseling students</p>
+<p>Counselors’ Room Library: for counselors and counseling students</p>
 <p class="by">Brian Campbell, Ph.D.</p>
 <p class="ai">Prepared with AI research and drafting assistance; content directed, reviewed, and approved by the author. © 2026 Brian Campbell, Ph.D. All rights reserved.</p></div>
 <div class="tools" id="top"><a class="btn" id="back" href="../../members/assessment.html#rvlist">&#8592; Back</a><a class="btn ghost" href="{C.FILE}.pdf" target="_blank" rel="noopener">Download or print the PDF</a><button type="button" class="btn ghost tocbtn" id="tocbtn" aria-expanded="false">&#9776; Contents</button></div>
