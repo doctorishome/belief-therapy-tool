@@ -165,7 +165,7 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
 (function(){
   var note=document.getElementById('buyNote');var waiting=null;
   function show(t){note.hidden=false;note.innerHTML=t}
-  var MSG={'sign-in':'Please log in to the website first, then press the button again.','members-only':'Practice case packs are for Counselors’ Room members. Membership opens soon.','have-all':'You already have all 20 cases. Open any case from the <a href="../members/live-practice.html">practice cases page</a>.'};
+  var MSG={'sign-in':'Please log in to the website first, then press the button again.','members-only':'Practice case packs are for Counselors’ Room members. <a href="membership.html">Become a member</a>, then press the button again.','have-all':'You already have all 20 cases. Open any case from the <a href="../members/live-practice.html">practice cases page</a>.'};
   Array.prototype.forEach.call(document.querySelectorAll('button[data-pack]'),function(b){b.onclick=function(){
     if(!window.parent||window.parent===window){show('Please open this page inside the Counselors’ Room on beliefcounselor.com to buy cases.');return}
     show('Opening the secure checkout…');clearTimeout(waiting);

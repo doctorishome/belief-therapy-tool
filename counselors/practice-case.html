@@ -147,7 +147,7 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
     if(m.credits>0){status(free+'You can open it now with one of your '+m.credits+' case credit'+(m.credits===1?'':'s')+'.<br><br><button type="button" class="btn" id="useCredit">Use 1 credit to open '+t.replace(/^Training Case \d+: /,'')+'</button>');
       $('useCredit').onclick=function(){this.disabled=true;this.textContent='Opening…';post({type:'cc-prac2-unlock?'})};return}
     if(m.member)status((free||'This case is not open yet. ')+'To open it sooner, get a case pack: one case, ten cases, or all 20.<br><br><a class="btn" target="_top" href="https://www.beliefcounselor.com/blank-11?tip=practice-cases">Get more cases</a>');
-    else status('The practice cases are for Counselors’ Room members. Membership opens soon.')}
+    else status('The practice cases are for Counselors’ Room members. Walt is free with membership.<br><br><a class="btn" href="membership.html">Become a member</a>')}
   function open(s){state=s;$('status').hidden=true;$('room').hidden=false;$('title').textContent=s.caseInfo.title||'Live Diagnosis Practice';if(s.caseInfo.intro)$('intro').textContent=s.caseInfo.intro;
     if(s.caseInfo.casePageUrl)$('casePage').href=s.caseInfo.casePageUrl;else $('top-actions').hidden=true;$('owner').hidden=!s.admin;render();if(s.pending)startPoll()}
   function send(text){text=String(text||'').trim();if(!text||busy||!state||state.pending)return;busy=true;
