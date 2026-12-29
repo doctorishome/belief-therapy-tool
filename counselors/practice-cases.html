@@ -78,6 +78,7 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
 .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;border:0;border-radius:24px;padding:10px 20px;font-size:1rem;cursor:pointer;font-family:inherit;text-decoration:none}
 .btn.alt{background:#fff;border:1px solid var(--navy2);color:var(--navy2);font-weight:normal}
 .btn:disabled{opacity:.5;cursor:default}
+.buynote{background:#fff;border:1px solid #c9a227;border-radius:8px;padding:12px 16px;margin:14px 0 0;font-size:1rem}
 #log{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;min-height:320px;max-height:65vh;overflow-y:auto}
 .msg{margin:10px 0;display:flex}.msg>div{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap}
 .msg.walt>div{background:#eef2f8;border:1px solid #d6deeb}
@@ -142,14 +143,16 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
 
   <h2 style="color:var(--navy);margin:24px 0 4px">Choose your cases</h2>
   <div class="prices">
-    <div class="price"><h3>One case</h3><p class="amt">$9.95</p><p class="per">Pick any case</p><button class="btn" disabled>Coming soon</button></div>
-    <div class="price"><h3>Ten cases</h3><p class="amt">$49.95</p><p class="per">About $5 a case</p><button class="btn" disabled>Coming soon</button></div>
-    <div class="price best"><span class="tag">Best value</span><h3>All 20 cases</h3><p class="amt">$79.95</p><p class="per">About $4 a case</p><button class="btn" disabled>Coming soon</button></div>
+    <div class="price"><h3>One case</h3><p class="amt">$9.95</p><p class="per">Pick any case</p><button class="btn" type="button" data-pack="one">Buy</button></div>
+    <div class="price"><h3>Ten cases</h3><p class="amt">$49.95</p><p class="per">About $5 a case</p><button class="btn" type="button" data-pack="ten">Buy</button></div>
+    <div class="price best"><span class="tag">Best value</span><h3>All 20 cases</h3><p class="amt">$79.95</p><p class="per">About $4 a case</p><button class="btn" type="button" data-pack="all">Buy</button></div>
   </div>
+  <p id="buyNote" class="buynote" hidden></p>
 
   <div class="box">
     <h2>Good to know</h2>
     <ul>
+      <li>Case packs are for Counselors' Room members and are paid once. After you buy, open any case from the practice cases page. With one or ten cases, you choose which cases to open, one credit each. All 20 opens every case.</li>
       <li>Each case runs right here in the Counselors' Room. There is nothing to download and no AI account to set up.</li>
       <li>Your conversation is saved, so you can stop and come back to finish.</li>
       <li>Each case allows up to 100 messages across its two sessions, which is plenty to reach the diagnosis and feedback.</li>
@@ -157,4 +160,20 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
     </ul>
   </div>
 </div>
+<script>
+(function(){
+  var note=document.getElementById('buyNote');var waiting=null;
+  function show(t){note.hidden=false;note.innerHTML=t}
+  var MSG={'sign-in':'Please log in to the website first, then press the button again.','members-only':'Practice case packs are for Counselors’ Room members. Membership opens soon.','have-all':'You already have all 20 cases. Open any case from the <a href="../members/live-practice.html">practice cases page</a>.'};
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-pack]'),function(b){b.onclick=function(){
+    if(!window.parent||window.parent===window){show('Please open this page inside the Counselors’ Room on beliefcounselor.com to buy cases.');return}
+    show('Opening the secure checkout…');clearTimeout(waiting);
+    waiting=setTimeout(function(){show('The checkout did not open. Please refresh the page and try again.')},30000);
+    window.parent.postMessage({type:'cc-prac2-buy?',pack:b.getAttribute('data-pack'),reqId:Date.now()},'*')}});
+  window.addEventListener('message',function(e){var m=e.data;if(!m||m.type!=='cc-prac2-buy')return;clearTimeout(waiting);
+    if(m.ok&&m.paid)show('Thank you! Your cases are ready. Go to the <a href="../members/live-practice.html">practice cases page</a>, choose a case, and press Start the practice.');
+    else if(m.ok)show('Your checkout was not finished, so nothing was charged. You can press the button again anytime.');
+    else show(MSG[m.reason]||'Sorry, the checkout could not open. Please try again later.')});
+})();
+</script>
 <div class="foot">Educational training for counselors. Never enter real client names or details. · © Brian Campbell, Ph.D. · <a href="https://www.beliefcounselor.com/help" target="_top">Help &amp; Support</a></div><script>/* When moving between pages inside the Wix page, show the new page from its top. */(function(){try{if(window.top!==window&&document.referrer&&new URL(document.referrer).host===location.host){var t=document.body.firstElementChild||document.body;t.scrollIntoView({block:"start"});}}catch(e){}})();</script></body></html>

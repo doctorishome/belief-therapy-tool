@@ -21,9 +21,12 @@
 //
 // Who can use it
 // - PRACTICE_OPEN_TO_MEMBERS = false: only the site owner/admin (draft).
-// - true: a case marked free (Walt) opens for active Counselors' Room members;
-//   other cases open when the PracticeAccess collection lists the member
-//   (filled in once case pricing is set up).
+// - true: a case marked free (Walt) opens for active Counselors' Room members.
+//   Other cases are sold in packs (hidden one-time pricing plans, CASE_PACKS):
+//   one case $9.95, ten cases $49.95, all 20 cases $79.95. Only active members
+//   can buy. A one- or ten-case pack gives credits; the member spends a credit on
+//   the case they choose (a PracticeAccess item memberId_caseId). The 20-case pack
+//   opens every case. Credits are worked out from the member's paid orders.
 // ---------------------------------------------------------------------------
 import { Permissions, webMethod } from 'wix-web-module';
 import { fetch } from 'wix-fetch';
@@ -48,6 +51,12 @@ const SESSIONS = 'PracticeSessions';
 const ACCESS = 'PracticeAccess';
 const KEY_NAMES = ['ANTHROPIC_API_KEY', 'Anthropic_API_Key'];   // either spelling in the Secrets Manager
 const OPTS = { suppressAuth: true };
+// The case packs (hidden one-time pricing plans).
+const CASE_PACKS = {
+  one: { planId: 'b0107b59-c74c-4d9f-87e0-f57312055d15', credits: 1 },
+  ten: { planId: 'cd925d2f-fd0d-4132-99f1-d1bc14cf81b8', credits: 10 },
+  all: { planId: 'c4680609-590f-47fd-8b92-1865fcfb7d46', credits: 0, all: true },
+};
 
 async function whoIsAsking() {
   let memberId = '';
@@ -56,27 +65,47 @@ async function whoIsAsking() {
     const m = cur && cur.member ? cur.member : cur;
     memberId = m && m._id ? String(m._id) : '';
   } catch (e) { memberId = ''; }
-  if (!memberId) return { memberId: '', admin: false, member: false };
+  if (!memberId) return { memberId: '', admin: false, member: false, orders: [] };
   let admin = false;
   try {
     const roles = await currentMember.getRoles();
     admin = (roles || []).some((r) => r._id === ADMIN_ROLE_ID || r.title === 'Admin');
   } catch (e) { admin = false; }
   let member = false;
-  if (!admin) {
-    try {
-      const list = await orders.memberListOrders();
-      member = ((list && list.orders) || []).some((/** @type {any} */ o) => o && MEMBER_PLAN_IDS.includes(o.planId) && (o.status === 'ACTIVE' || o.statusNew === 'ACTIVE'));
-    } catch (e) { member = false; }
-  }
-  return { memberId, admin, member };
+  /** @type {any[]} */
+  let active = [];
+  try {
+    const list = /** @type {any} */ (await orders.memberListOrders());
+    active = ((list && list.orders) || []).filter((/** @type {any} */ o) => o && (o.status === 'ACTIVE' || o.statusNew === 'ACTIVE'));
+    member = active.some((o) => MEMBER_PLAN_IDS.includes(o.planId));
+  } catch (e) { member = false; }
+  return { memberId, admin, member, orders: active };
 }
 
-async function hasBoughtCase(memberId, caseId) {
-  for (const id of [memberId + '_' + caseId, memberId + '_all']) {
-    try { if (await wixData.get(ACCESS, id, OPTS)) return true; } catch (e) { /* none */ }
+// The member's case credits: { all, total, used, left, opened: [caseIds] }.
+async function caseCredits(who) {
+  let total = 0;
+  let all = false;
+  for (const o of who.orders || []) {
+    for (const k of Object.keys(CASE_PACKS)) {
+      const pk = CASE_PACKS[k];
+      if (o.planId === pk.planId) { if (pk.all) all = true; else total += pk.credits; }
+    }
   }
-  return false;
+  /** @type {string[]} */
+  let opened = [];
+  try {
+    const r = await wixData.query(ACCESS).eq('memberId', who.memberId).limit(100).find(OPTS);
+    opened = r.items.map((/** @type {any} */ i) => String(i.caseId || ''));
+  } catch (e) { opened = []; }
+  const used = opened.length;
+  return { all, total, used, left: Math.max(0, total - used), opened };
+}
+
+async function hasBoughtCase(who, caseId) {
+  try { if (await wixData.get(ACCESS, who.memberId + '_' + caseId, OPTS)) return true; } catch (e) { /* none */ }
+  const cr = await caseCredits(who);
+  return cr.all;
 }
 
 async function loadCase(caseId) {
@@ -108,8 +137,10 @@ async function gate(caseId) {
   if (!c || !c.caseText) return { ok: false, reason: 'not-found' };
   if (who.admin) return { ok: true, who, c };
   if (!PRACTICE_OPEN_TO_MEMBERS) return { ok: false, reason: 'not-open' };
-  if (c.free ? who.member : await hasBoughtCase(who.memberId, c._id)) return { ok: true, who, c };
-  return { ok: false, reason: c.free ? 'members-only' : 'not-bought' };
+  if (c.free ? who.member : await hasBoughtCase(who, c._id)) return { ok: true, who, c };
+  if (c.free) return { ok: false, reason: 'members-only' };
+  const cr = await caseCredits(who);
+  return { ok: false, reason: 'not-bought', credits: cr.left, member: who.member, caseInfo: { id: c._id, title: c.title, clientName: c.clientName || '', intro: c.intro || '', casePageUrl: c.casePageUrl || '' } };
 }
 
 function sessionId(memberId, caseId) { return memberId + '_' + caseId; }
@@ -138,7 +169,7 @@ function publicView(s, who, c) {
   return {
     ok: true,
     admin: !!(who && who.admin),
-    caseInfo: { id: c._id, title: c.title, intro: c.intro || '', casePageUrl: c.casePageUrl || '' },
+    caseInfo: { id: c._id, title: c.title, clientName: c.clientName || '', intro: c.intro || '', casePageUrl: c.casePageUrl || '' },
     shown: s.shown, count: s.count, limit: MESSAGE_LIMIT, hardLimit: HARD_LIMIT,
     status: s.status, pending: !!s.pending && !stale(s), lastError: s.lastError || '',
   };
@@ -218,12 +249,13 @@ async function askClaude(c, turns) {
 }
 
 // Opens the practice: the member's saved conversation, or the welcome.
-export const practiceOpen = webMethod(Permissions.Anyone, async (caseId) => {
+async function openView(caseId) {
   const g = await gate(caseId);
   if (!g.ok) return g;
   const s = (await loadSession(g.who.memberId, g.c)) || newSession(g.who.memberId, g.c);
   return publicView(s, g.who, g.c);
-});
+}
+export const practiceOpen = webMethod(Permissions.Anyone, async (caseId) => openView(caseId));
 
 // Checks back on a reply that took longer than the page could wait.
 export const practicePoll = webMethod(Permissions.Anyone, async (caseId) => {
@@ -292,4 +324,41 @@ export const practiceReset = webMethod(Permissions.Anyone, async (caseId, member
   try { await wixData.remove(SESSIONS, sessionId(target, g.c._id), OPTS); } catch (e) { /* nothing saved */ }
   const s = newSession(g.who.memberId, g.c);
   return publicView(s, g.who, g.c);
+});
+
+// The member spends one case credit to open a case they chose.
+export const practiceUnlock = webMethod(Permissions.Anyone, async (caseId) => {
+  const who = await whoIsAsking();
+  if (!who.memberId) return { ok: false, reason: 'sign-in' };
+  const c = await loadCase(caseId);
+  if (!c || !c.caseText) return { ok: false, reason: 'not-found' };
+  if (c.free || who.admin || await hasBoughtCase(who, c._id)) return openView(caseId);
+  const cr = await caseCredits(who);
+  if (cr.left < 1) return { ok: false, reason: 'no-credits', credits: 0 };
+  try {
+    await wixData.insert(ACCESS, { _id: who.memberId + '_' + c._id, memberId: who.memberId, caseId: c._id, source: 'credit', openedOn: new Date() }, OPTS);
+  } catch (e) { /* already opened */ }
+  return openView(caseId);
+});
+
+// Before a purchase: only active Counselors' Room members (or the owner) can buy a case pack.
+export const practiceBuyCheck = webMethod(Permissions.Anyone, async (pack) => {
+  const pk = CASE_PACKS[String(pack || '')];
+  if (!pk) return { ok: false, reason: 'error' };
+  const who = await whoIsAsking();
+  if (!who.memberId) return { ok: false, reason: 'sign-in' };
+  if (!who.admin && !who.member) return { ok: false, reason: 'members-only' };
+  if (pk.all) {
+    const cr = await caseCredits(who);
+    if (cr.all) return { ok: false, reason: 'have-all' };
+  }
+  return { ok: true, planId: pk.planId };
+});
+
+// What the member has: credits left and whether they hold all 20 cases.
+export const practiceMyCases = webMethod(Permissions.Anyone, async () => {
+  const who = await whoIsAsking();
+  if (!who.memberId) return { ok: false, reason: 'sign-in' };
+  const cr = await caseCredits(who);
+  return { ok: true, member: who.member || who.admin, admin: who.admin, all: cr.all, left: cr.left, opened: cr.opened };
 });

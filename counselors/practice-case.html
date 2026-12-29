@@ -125,14 +125,15 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
   var $=function(id){return document.getElementById(id)};
   var state=null,busy=false,reqId=0,pollTimer=null,pollUntil=0,gotOpen=false;
   function post(m){m.reqId=++reqId;m.caseId=caseId;try{window.parent.postMessage(m,'*')}catch(e){}}
+  function clientName(){return (state&&state.caseInfo&&state.caseInfo.clientName)||(caseId.charAt(0).toUpperCase()+caseId.slice(1))}
   function status(html){$('status').hidden=false;$('status').innerHTML='<p>'+html+'</p>'}
-  var REASONS={'sign-in':'Please log in to the website to use the practice cases.','members-only':'This practice case is included with the Counselors’ Room Membership. Please log in with your membership.','not-bought':'This case is not in your account yet.','not-open':'The practice cases are not open yet. Please check back soon.','not-found':'This practice case could not be found.'};
+  var REASONS={'sign-in':'Please log in to the website to use the practice cases.','members-only':'This practice case is included with the Counselors’ Room Membership. Please log in with your membership.','not-bought':'This case is not in your account yet. <a target="_top" href="https://www.beliefcounselor.com/blank-11?tip=practice-cases">Get more cases</a>','no-credits':'You have no case credits left. <a target="_top" href="https://www.beliefcounselor.com/blank-11?tip=practice-cases">Get more cases</a>','not-open':'The practice cases are not open yet. Please check back soon.','not-found':'This practice case could not be found.'};
   // Split one AI reply into Walt / Supervisor parts by their spoken cues.
-  function parts(text){var out=[],cur=null;String(text||'').split(/\n/).forEach(function(line){var m=line.match(/^\s*\**\s*(Walt says:|Supervisor here:)\s*\**\s*(.*)$/i);
-      if(m){cur={who:/^walt/i.test(m[1])?'walt':'sup',lines:[m[2]]};out.push(cur)}else{if(!cur){cur={who:'sup',lines:[]};out.push(cur)}cur.lines.push(line)}});
+  function parts(text){var out=[],cur=null;String(text||'').split(/\n/).forEach(function(line){var m=line.match(/^\s*\**\s*([A-Za-z][A-Za-z'’-]* says:|Supervisor here:)\s*\**\s*(.*)$/i);
+      if(m){cur={who:/^supervisor/i.test(m[1])?'sup':'walt',lines:[m[2]]};out.push(cur)}else{if(!cur){cur={who:'sup',lines:[]};out.push(cur)}cur.lines.push(line)}});
     return out.map(function(p){return{who:p.who,text:p.lines.join('\n').replace(/^\s+|\s+$/g,'')}}).filter(function(p){return p.text})}
   function bubble(who,text){var d=document.createElement('div');d.className='msg '+who;var b=document.createElement('div');var w=document.createElement('span');w.className='who';
-    w.textContent=who==='student'?'You':who==='walt'?'Walt':'Supervisor';b.appendChild(w);b.appendChild(document.createTextNode(text));d.appendChild(b);$('log').appendChild(d);return d}
+    w.textContent=who==='student'?'You':who==='walt'?clientName():'Supervisor';b.appendChild(w);b.appendChild(document.createTextNode(text));d.appendChild(b);$('log').appendChild(d);return d}
   function render(){var log=$('log');log.innerHTML='';(state.shown||[]).forEach(function(m){if(m.who==='student')bubble('student',m.text);else parts(m.text).forEach(function(p){bubble(p.who,p.text)})});
     if(state.pending){var w=bubble('sup','Thinking… longer replies, like the results, can take a minute.');w.classList.add('wait')}
     log.scrollTop=log.scrollHeight;
@@ -140,6 +141,12 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
     var closed=state.status==='closed';$('report').hidden=state.status!=='finished';
     ['send','ok','coach','report'].forEach(function(k){$(k).disabled=busy||state.pending||closed});$('say').disabled=closed;
     if(closed)$('count').textContent='This practice is complete.'}
+  function locked(m){var t=(m.caseInfo&&m.caseInfo.title)||'this case';
+    if(m.caseInfo&&m.caseInfo.title)$('title').textContent=m.caseInfo.title;if(m.caseInfo&&m.caseInfo.intro)$('intro').textContent=m.caseInfo.intro;
+    if(m.credits>0){status('This case is not open yet. You have '+m.credits+' case credit'+(m.credits===1?'':'s')+' left.<br><br><button type="button" class="btn" id="useCredit">Use 1 credit to open '+t.replace(/^Training Case \d+: /,'')+'</button>');
+      $('useCredit').onclick=function(){this.disabled=true;this.textContent='Opening…';post({type:'cc-prac2-unlock?'})};return}
+    if(m.member)status('This case is sold separately: one case, ten cases, or all 20.<br><br><a class="btn" target="_top" href="https://www.beliefcounselor.com/blank-11?tip=practice-cases">Get more cases</a>');
+    else status('The practice cases are for Counselors’ Room members. Membership opens soon.')}
   function open(s){state=s;$('status').hidden=true;$('room').hidden=false;$('title').textContent=s.caseInfo.title||'Live Diagnosis Practice';if(s.caseInfo.intro)$('intro').textContent=s.caseInfo.intro;
     if(s.caseInfo.casePageUrl)$('casePage').href=s.caseInfo.casePageUrl;else $('top-actions').hidden=true;$('owner').hidden=!s.admin;render();if(s.pending)startPoll()}
   function send(text){text=String(text||'').trim();if(!text||busy||!state||state.pending)return;busy=true;
@@ -147,7 +154,7 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
   function startPoll(){pollUntil=Date.now()+240000;clearTimeout(pollTimer);pollTimer=setTimeout(poll,4000)}
   function poll(){post({type:'cc-prac2-poll?'})}
   window.addEventListener('message',function(e){var m=e.data;if(!m||typeof m!=='object'||typeof m.type!=='string'||m.type.indexOf('cc-prac2-')!==0)return;
-    if(m.type==='cc-prac2-open'||m.type==='cc-prac2-reset'){gotOpen=true;if(m.ok)open(m);else status(REASONS[m.reason]||'The practice could not open. Please try again later.');return}
+    if(m.type==='cc-prac2-open'||m.type==='cc-prac2-reset'||m.type==='cc-prac2-unlock'){gotOpen=true;if(m.ok)open(m);else if(m.reason==='not-bought')locked(m);else status(REASONS[m.reason]||'The practice could not open. Please try again later.');return}
     if(m.type==='cc-prac2-send'){if(m.ok){busy=false;open(m);return}
       if(m.reason==='still-working'){startPoll();return}
       busy=false;state.shown.pop();state.count--;state.pending=false;if(m.text&&!$('say').value)$('say').value=m.text;render();
@@ -164,7 +171,7 @@ h1.pt{color:var(--navy);font-size:1.6rem;margin:18px 0 4px}
   $('reset').onclick=function(){if(window.confirm('Clear your own practice of this case and start again? (Owner only. Members cannot do this.)'))post({type:'cc-prac2-reset?'})};
   $('word').onclick=function(){if(!state)return;var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')};
     var h='<html><head><meta charset="utf-8"><title>'+esc(state.caseInfo.title)+'</title></head><body style="font-family:Georgia,serif"><h1>'+esc(state.caseInfo.title)+'</h1>';
-    state.shown.forEach(function(m){if(m.who==='student')h+='<p><b>You:</b> '+esc(m.text)+'</p>';else parts(m.text).forEach(function(p){h+='<p><b>'+(p.who==='walt'?'Walt':'Supervisor')+':</b> '+esc(p.text)+'</p>'})});
+    state.shown.forEach(function(m){if(m.who==='student')h+='<p><b>You:</b> '+esc(m.text)+'</p>';else parts(m.text).forEach(function(p){h+='<p><b>'+(p.who==='walt'?clientName():'Supervisor')+':</b> '+esc(p.text)+'</p>'})});
     h+='</body></html>';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword'}));a.download=(state.caseInfo.title||'practice').replace(/[^A-Za-z0-9 ]/g,'')+'.doc';document.body.appendChild(a);a.click();a.remove()};
   var tries=0;(function hello(){if(gotOpen||tries>8)return;tries++;post({type:'cc-prac2-open?'});setTimeout(hello,2500)})();
   setTimeout(function(){if(!gotOpen)status('The practice opens inside the Counselors’ Room on beliefcounselor.com. Please log in there.')},22000);
