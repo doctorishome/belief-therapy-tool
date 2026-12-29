@@ -1,0 +1,76 @@
+<script>
+/* Counselors' Room box fits its page on phones (Dec 29, 2026).
+   The Room pages (GitHub, counselors/room-phone.js) send their height. On phones (750px wide
+   or less) this makes the Wix box exactly that tall, so the page scrolls like the rest of the
+   site with no inner scroll bar. Computers and tablets keep the box as set in the editor.
+   Pages: /blank-11 (For Counselors) and /false-belief-finder. */
+(function () {
+  if (window.__bcRoomGrow) return; window.__bcRoomGrow = true;
+  var PHONE = 750, ORIGIN = "https://doctorishome.github.io";
+  var cur = { frame: null, h: 0, at: 0 };
+  function onRoomPage() { var p = location.pathname.replace(/\/+$/, ""); return p === "/blank-11" || p === "/false-belief-finder"; }
+  function phone() { return window.innerWidth <= PHONE; }
+  function boxOf(f) { return f && f.closest ? f.closest('[id^="comp-"]') : null; }
+  function frameOf(src) { var fs = document.getElementsByTagName("iframe"); for (var i = 0; i < fs.length; i++) { if (fs[i].contentWindow === src) return fs[i]; } return null; }
+  function isGrown(f) { var b = boxOf(f); return !!(b && b.getAttribute("data-bc-grown")); }
+  function grow(f, h) {
+    var b = boxOf(f); if (!b) return;
+    b.style.setProperty("height", h + "px", "important");
+    b.style.setProperty("aspect-ratio", "auto", "important");
+    b.style.setProperty("min-height", "0px", "important");
+    b.style.setProperty("max-height", "none", "important");
+    b.setAttribute("data-bc-grown", "1");
+    f.style.setProperty("height", "100%", "important");
+  }
+  function reset(f) {
+    var b = boxOf(f);
+    if (b && b.getAttribute("data-bc-grown")) {
+      ["height", "aspect-ratio", "min-height", "max-height"].forEach(function (k) { b.style.removeProperty(k); });
+      b.removeAttribute("data-bc-grown");
+    }
+    if (f) f.style.removeProperty("height");
+  }
+  function apply() { var f = cur.frame; if (!f) return; if (cur.h && phone() && onRoomPage()) grow(f, cur.h); else reset(f); view(); }
+  function view() {
+    var f = cur.frame; if (!f || !f.contentWindow) return;
+    var r = f.getBoundingClientRect();
+    try {
+      f.contentWindow.postMessage({ type: "bc-room-view", grown: isGrown(f),
+        top: Math.round(Math.max(0, -r.top)), vh: Math.round(Math.max(100, window.innerHeight - Math.max(0, r.top))) }, ORIGIN);
+    } catch (e) {}
+  }
+  var raf = 0;
+  function viewSoon() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; view(); }); }
+  window.addEventListener("scroll", viewSoon, { passive: true });
+  window.addEventListener("resize", function () { apply(); });
+  window.addEventListener("message", function (e) {
+    if (e.origin !== ORIGIN) return;
+    var d = e.data; if (!d || typeof d !== "object") return;
+    if (d.type !== "bc-room-height" && d.type !== "bc-room-scroll") return;
+    var f = frameOf(e.source); if (!f) return;
+    if (cur.frame !== f) {
+      cur.frame = f; cur.h = 0;
+      f.addEventListener("load", function () {
+        /* A new page opened in the box: show it from its top. */
+        var r = f.getBoundingClientRect();
+        if (isGrown(f) && r.top < 0) window.scrollTo(0, r.top + window.pageYOffset);
+      });
+    }
+    if (d.type === "bc-room-height") {
+      var h = Math.round(+d.h); if (!(h > 200 && h < 100000)) return;
+      cur.h = h; cur.at = Date.now(); apply();
+    } else {
+      var y = +d.y; if (!(y >= 0) || !isGrown(f)) return;
+      var r2 = f.getBoundingClientRect();
+      window.scrollTo({ top: r2.top + window.pageYOffset + y, behavior: "smooth" });
+    }
+  });
+  /* A page without the height script (or none at all): give the box back its usual size. */
+  setInterval(function () {
+    if (!cur.frame) return;
+    if (!document.body.contains(cur.frame) || !onRoomPage()) { reset(cur.frame); cur.frame = null; cur.h = 0; return; }
+    if (document.visibilityState === "visible" && cur.h && Date.now() - cur.at > 9000) { cur.h = 0; apply(); }
+  }, 3000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") cur.at = Date.now(); });
+})();
+</script>
