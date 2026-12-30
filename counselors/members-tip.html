@@ -97,4 +97,4 @@ window.addEventListener('message',function(e){var m=e.data;if(!m||m.type!=='cc-t
 function ask(){if(done)return;if(window.parent===window||!/^[a-z0-9-]+$/.test(slug)||tries>=3){locked();return;}
   tries++;try{window.parent.postMessage({type:'cc-tip?',slug:slug},'*');}catch(e){}setTimeout(ask,2500);}
 ask();
-</script></body></html>
+</script><script src="/belief-therapy-tool/counselors/video-nodownload.js" defer></script></body></html>
