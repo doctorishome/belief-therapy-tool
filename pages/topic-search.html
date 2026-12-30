@@ -12,8 +12,12 @@
   h1{font:bold 34px/1.2 Georgia,serif;color:var(--navy);margin:8px 0 6px}
   .sub{color:var(--muted);margin:0 0 16px;font-size:17px}
   .embed h1,.embed .sub{display:none}
-  .box{display:flex;gap:10px}
-  input[type=search]{flex:1;font:18px Arial,sans-serif;padding:12px 14px;border:1.5px solid var(--gold);border-radius:8px;outline:none}
+  .box{display:flex;gap:10px;margin:0}
+  input[type=search]{flex:1;min-width:0;font:18px Arial,sans-serif;padding:12px 14px;border:1.5px solid var(--gold);border-radius:8px;outline:none}
+  .go{flex:none;font:bold 17px Arial,sans-serif;color:#fff;background:var(--navy);border:1.5px solid var(--navy);border-radius:8px;padding:0 24px;cursor:pointer}
+  .go:hover{background:#2c4a74;border-color:#2c4a74}
+  .go:focus-visible{outline:3px solid rgba(168,134,79,.5);outline-offset:2px}
+  @media (max-width:420px){.go{padding:0 14px;font-size:16px}input[type=search]{font-size:17px;padding:11px 12px}}
   input[type=search]:focus{box-shadow:0 0 0 3px rgba(168,134,79,.2)}
   .levels{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
   .levels button{font:14px Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:16px;padding:5px 12px;cursor:pointer}
@@ -38,7 +42,7 @@
 <body><div class="wrap">
 <h1>Which topic would you like to obtain information on?</h1>
 <p class="sub">Type one or two words, such as <em>anxiety</em>, <em>anger</em>, <em>grief</em>, or <em>marriage</em>. You will see the belief cards on that topic, each with educational information and what Scripture says.</p>
-<div class="box"><input id="q" type="search" placeholder="Type a topic, such as anxiety…" aria-label="Search by topic" autocomplete="off"/></div>
+<form class="box" id="f" role="search"><input id="q" type="search" placeholder="Type a topic, such as anxiety…" aria-label="Search by topic" autocomplete="off" enterkeyhint="search"/><button class="go" type="submit">Search</button></form>
 <div class="levels" id="levels"></div>
 <p class="hint" id="hint">Topics you could look up: <a>anxiety</a> · <a>depression</a> · <a>anger</a> · <a>fear</a> · <a>worry</a> · <a>guilt</a> · <a>shame</a> · <a>grief</a> · <a>loss</a> · <a>alone</a> · <a>failure</a> · <a>worthless</a> · <a>rejected</a> · <a>marriage</a> · <a>divorce</a> · <a>parents</a> · <a>forgive</a> · <a>money</a> · <a>work</a> · <a>God</a></p>
 <p class="count" id="count"></p>
@@ -81,6 +85,7 @@ fetch('../lie-finder/master-list.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('count').textContent='The belief list could not be loaded. Please refresh the page.'});
 $('q').addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(run,200)});
 $('more').onclick=more;
+$('f').addEventListener('submit',e=>{e.preventDefault();clearTimeout(window._t);run();$('q').blur();$('count').scrollIntoView({behavior:'smooth',block:'nearest'})});
 [...$('hint').querySelectorAll('a')].forEach(a=>a.onclick=()=>{$('q').value=a.textContent;run()});
 </script>
 </body></html>
