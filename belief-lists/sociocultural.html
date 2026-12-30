@@ -148,12 +148,12 @@
 <body>
 <div class="wrap">
   <h1>Sociocultural False Beliefs</h1>
-  <p class="intro">The culture, community and society around us teach us what is normal, acceptable and valuable, often before we are old enough to question it. Choose a topic below, or search for a word or short sentence, to find beliefs that may have come from the world around you.</p>
+  <p class="intro">The culture, community and society around us teach us what is normal, acceptable and valuable, often before we are old enough to question it. Choose a topic below, or search for a word, to find beliefs that may have come from the world around a person.</p>
 
   <div class="note">Culture and tradition can carry much good. This page looks only at the messages that teach us something false about ourselves, others, or God. It does not replace professional help.</div>
 
-  <label class="search-label" for="search">Type a word or a short sentence</label>
-  <input id="search" type="text" autocomplete="off" placeholder="For example: shame, family, church, money, appearance, strong, outsider">
+  <label class="search-label" for="search">Type a word representing the topic that interests you.</label>
+  <input id="search" type="text" autocomplete="off" placeholder="For example: shame, family, church, money, appearance, strong, outsider"><p class="one-word" id="oneWord" hidden style="margin:6px 0 0;font:14px Arial,Helvetica,sans-serif;color:#8C6D3F">Please type a single word.</p>
 
   <div id="results" aria-live="polite"></div>
 
@@ -395,5 +395,6 @@
 </script>
 <div id="level-nav" data-level="sociocultural" data-stage="results" style="padding:0 16px 24px"></div>
 <script src="https://doctorishome.github.io/belief-therapy-tool/level-pages/level-nav.js?v=2"></script>
+<script>(function(){var el=document.getElementById("search"),n=document.getElementById("oneWord");if(!el)return;el.setAttribute("maxlength","25");el.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();if(n)n.hidden=false;}});window.addEventListener("input",function(e){if(e.target!==el)return;if(/\s/.test(el.value)){el.value=el.value.trim().split(/\s+/)[0];if(n)n.hidden=false;}},true);})();</script>
 </body>
 </html>

@@ -83,10 +83,10 @@ h1{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:40px;letter-spac
 <body>
 <div class="wrap">
 
-<p class="intro">Core false beliefs are the deep lies underneath much of our pain: lies about ourselves, other people, and the world. Choose a topic below, or search for a word or short sentence, to find the beliefs that may be driving what you feel.</p>
+<p class="intro">Core false beliefs are the deep lies underneath much of our pain: lies about ourselves, other people, and the world. Choose a topic below, or search for a word, to find the beliefs that may be driving painful emotions.</p>
 
-<p class="label">Type a word or a short sentence</p>
-<div class="searchbox"><input class="search" id="search" type="search" placeholder="For example: worthless, failure, perfect, trust, control, fault" autocomplete="off">
+<p class="label">Type a word representing the topic that interests you.</p>
+<div class="searchbox"><input class="search" id="search" type="search" placeholder="For example: worthless, failure, perfect, trust, control, fault" autocomplete="off"><p class="one-word" id="oneWord" hidden style="margin:6px 0 0;font:14px Arial,Helvetica,sans-serif;color:#8C6D3F">Please type a single word.</p>
 <div class="results" id="results"></div></div>
 
 <div class="choose"><span>Or choose a topic below</span><i></i></div>
@@ -230,5 +230,6 @@ var GROUPS = [
   });
 })();
 </script>
+<script>(function(){var el=document.getElementById("search"),n=document.getElementById("oneWord");if(!el)return;el.setAttribute("maxlength","25");el.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();if(n)n.hidden=false;}});window.addEventListener("input",function(e){if(e.target!==el)return;if(/\s/.test(el.value)){el.value=el.value.trim().split(/\s+/)[0];if(n)n.hidden=false;}},true);})();</script>
 </body>
 </html>

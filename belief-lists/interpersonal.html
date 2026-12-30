@@ -143,16 +143,18 @@
     .grid { grid-template-columns: 1fr; }
     .intro { font-size: 1.1rem; }
   }
+  .one-word{margin:6px 0 0;font:14px Arial,Helvetica,sans-serif;color:#8C6D3F}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="intro">How people have treated you, and how you have treated them, is not a verdict on who you are. Choose a topic below, or search for a word or short sentence, to find beliefs that can grow out of your closest relationships.</p>
+  <p class="intro">How people have treated someone is not a verdict on who they are. Choose a topic below, or search for a word, to find beliefs that can grow out of an individual's closest relationships.</p>
 
   <div class="note">Some of these beliefs come from painful or unsafe situations. This page does not replace professional help. If you are being hurt or threatened by someone, please see the safety information at the bottom of this page.</div>
 
-  <label class="search-label" for="search">Type a word or a short sentence</label>
-  <input id="search" type="text" autocomplete="off" placeholder="For example: mother, divorce, trust, lonely, forgive, church">
+  <label class="search-label" for="search">Type a word representing the topic that interests you.</label>
+  <input id="search" type="text" autocomplete="off" maxlength="25" placeholder="For example: mother, divorce, trust, lonely, forgive, church">
+  <p class="one-word" id="oneWord" hidden>Please type a single word.</p>
 
   <div id="results" aria-live="polite"></div>
 
@@ -388,7 +390,12 @@
   }
 
   build();
-  searchEl.addEventListener('input', search);
+  var oneWordEl = document.getElementById('oneWord');
+  searchEl.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); oneWordEl.hidden = false; } });
+  searchEl.addEventListener('input', function () {
+    if (/\s/.test(searchEl.value)) { searchEl.value = searchEl.value.trim().split(/\s+/)[0]; oneWordEl.hidden = false; }
+    search();
+  });
   window.addEventListener('resize', closePanel);
 })();
 </script>
