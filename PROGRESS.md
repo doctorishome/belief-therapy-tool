@@ -616,3 +616,8 @@ Welcome blank-11, Process blank-12, Tips blank-13, Theory blank-14, Cases blank-
 
 - 2026-12-30: Home page "About Dr. Campbell": spoken welcome button under his photo ("Hear a welcome from Dr. Campbell", 0:53), audio site/audio/dr-campbell-welcome.mp3 (from his iPhone recording, unedited). Adds ~90 px; Wix Home embed boxes still have room (page ~4560 at 1280w vs 5300 box).
 - Dec 30: whole site published 12:38 PM ET (Log In move went live). On phones the Log In bar's text/icon are white, so the strip above the Room was white on white. Section4 background on the Mobile breakpoint set to navy #1F3A5F in the editor (draft; Brian publishes).
+
+## 2026-12-30 — Site renamed "Belief Counseling Information" (Brian's yes)
+- site/home.html (live now): hero H1 "Belief Counseling Information"; tagline "An Educational Resource for Understanding Beliefs, Thoughts, Emotions, and Behavior"; dark box with Brian's educational statement + crisis line (988 / 911); hero sentence now "Dr. Campbell, a graduate-level professor, provides professional counselors with knowledge of Christian Cognitive-Behavioral Therapy (CCBT), which he has rebranded as "Belief Counseling.""; gold button "Find Information now →" / "Identify the topic you are interested in." (still /find-help); footer-note renamed.
+- Wix site display name (siteDisplayName) changed to "Belief Counseling Information" via API (default page titles {page.name} | {site.name}).
+- Wix editor DRAFT (waits on Brian's Publish): header text, footer short statement + crisis line, 25 custom SEO titles "| Belief Counseling Information", home JSON-LD names.
