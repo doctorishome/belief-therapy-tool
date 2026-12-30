@@ -390,10 +390,11 @@
   }
 
   build();
-  var oneWordEl = document.getElementById('oneWord');
-  searchEl.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); oneWordEl.hidden = false; } });
+  var oneWordEl = document.getElementById('oneWord'), lock = false, n = oneWordEl;
+  searchEl.addEventListener('keydown', function(e){var k=e.key;if(k===" "){e.preventDefault();lock=true;if(n)n.hidden=false;return;}if(k==="Backspace"||k==="Delete"){lock=false;return;}if(lock&&k&&k.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(n)n.hidden=false;}});
   searchEl.addEventListener('input', function () {
-    if (/\s/.test(searchEl.value)) { searchEl.value = searchEl.value.trim().split(/\s+/)[0]; oneWordEl.hidden = false; }
+    if (!searchEl.value) { lock = false; }
+    if (/\s/.test(searchEl.value)) { searchEl.value = searchEl.value.trim().split(/\s+/)[0]; lock = true; oneWordEl.hidden = false; }
     search();
   });
   window.addEventListener('resize', closePanel);
