@@ -236,5 +236,5 @@ function norm(s){return s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 
 <div id="level-nav" data-level="socioeconomic" data-stage="results" style="padding:0 16px 24px"></div>
 <script src="https://doctorishome.github.io/belief-therapy-tool/level-pages/level-nav.js?v=2"></script>
 <script>(function(){var el=document.getElementById("search"),n=document.getElementById("oneWord"),lock=false;if(!el)return;el.setAttribute("maxlength","25");el.addEventListener("keydown",function(e){var k=e.key;if(k===" "){e.preventDefault();lock=true;if(n)n.hidden=false;return;}if(k==="Backspace"||k==="Delete"){lock=false;return;}if(lock&&k&&k.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(n)n.hidden=false;}});window.addEventListener("input",function(e){if(e.target!==el)return;if(!el.value)lock=false;if(/\s/.test(el.value)){el.value=el.value.trim().split(/\s+/)[0];lock=true;if(n)n.hidden=false;}},true);})();</script>
-</body>
+<script src="https://doctorishome.github.io/belief-therapy-tool/site/card-site-links.js?v=1"></script></body>
 </html>

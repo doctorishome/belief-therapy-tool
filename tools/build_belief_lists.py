@@ -20,7 +20,7 @@ def build(name):
     sections=block(d['heading'], d['hint'], d['groups'])
     for s in d.get('sections') or []:
         sections+=block(s['heading'], s['hint'], s['groups'])
-    page=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><style>%s</style></head><body><p>%s</p><aside>%s</aside><p><label for="search">%s</label><input id="search" type="search" placeholder="%s"></p>%s<footer>%s</footer><script>%s</script></body></html>'
+    page=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><style>%s</style></head><body><p>%s</p><aside>%s</aside><p><label for="search">%s</label><input id="search" type="search" placeholder="%s"></p>%s<footer>%s</footer><script>%s</script><script src="https://doctorishome.github.io/belief-therapy-tool/site/card-site-links.js?v=1"></script></body></html>'
       %(e(d['heading'],quote=False),CSS,d['intro'],d['aside'],d['search_label'],e(d['placeholder']),sections,d['footer'],SCRIPT))
     out=ROOT/'belief-lists'/(name+'.html');out.write_text(page,encoding='utf-8');print(out.name,len(page))
 for n in (sys.argv[1:] or [p.stem for p in (ROOT/'tools/lists').glob('*.json')]): build(n)

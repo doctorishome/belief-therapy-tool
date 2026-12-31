@@ -16,9 +16,20 @@ script and push.
 
 It also runs add_qr_codes.py, which puts the printed QR code on each card's homework.
 
+Cards that are also on beliefcounselor.com (listed in tools/site-card-urls.json, card short name ->
+the end of its address on the site) get three more things, so Google and visitors use the site's copy:
+- the short link page (card/...) opens the card on beliefcounselor.com instead of GitHub;
+- the GitHub card page gets a "canonical" link to the site's copy and, when someone opens it on
+  github.io, sends them there (add ?stay=1 to the GitHub address to read the old copy; printing
+  and PDF building from the files here are not affected);
+- site/card-site-links.js is rebuilt; the belief list pages load it, and it opens the site's copy
+  when someone clicks a GitHub card link.
+A new card that is not on the site yet keeps working the old way until it is added to that file.
+
 Safe to run again: it replaces the block it added before.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -36,6 +47,16 @@ OLD_MARK = '<div class="card belief">'  # older Psychological cards (1-30) have 
 START = "<!-- share-button:start -->"
 END = "<!-- share-button:end -->"
 MAX_HREF = 1900
+SITE_MAP_FILE = ROOT / "tools" / "site-card-urls.json"
+SITE_MAP = json.loads(SITE_MAP_FILE.read_text(encoding="utf-8")) if SITE_MAP_FILE.exists() else {}
+HEAD_START = "<!-- site-copy:start -->"
+HEAD_END = "<!-- site-copy:end -->"
+LIST_SCRIPT = '<script src="https://doctorishome.github.io/belief-therapy-tool/site/card-site-links.js?v=1"></script>'
+
+
+def site_url(short):
+    slug = SITE_MAP.get(short)
+    return SITE + "/belief-cards/" + slug if slug else None
 
 PREFIX = {
     "Belief": "spiritual",
@@ -144,7 +165,7 @@ STUB = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 
 
 def write_stub(short, path):
-    url = PAGES + path.relative_to(ROOT).as_posix()
+    url = site_url(short) or (PAGES + path.relative_to(ROOT).as_posix())
     out = ROOT / "card" / (short + ".html")
     out.parent.mkdir(exist_ok=True)
     out.write_text(STUB.format(url=url), encoding="utf-8")
@@ -152,6 +173,50 @@ def write_stub(short, path):
     folder = ROOT / "card" / short
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(STUB.format(url=url), encoding="utf-8")
+
+
+def site_copy_head(page, short):
+    """Point Google and github.io visitors to the card's copy on beliefcounselor.com."""
+    page = re.sub(re.escape(HEAD_START) + r".*?" + re.escape(HEAD_END) + r"\n?", "", page, flags=re.S)
+    url = site_url(short)
+    if not url:
+        return page
+    block = (
+        HEAD_START + '<link rel="canonical" href="' + url + '">'
+        + '<script>if(location.hostname==="doctorishome.github.io"&&window.top===window&&!/[?&]stay=1/.test(location.search))'
+        + 'location.replace("' + url + '");</script>' + HEAD_END + "\n"
+    )
+    m = re.search(r"<head[^>]*>", page)
+    if not m:
+        return page
+    return page[:m.end()] + block + page[m.end():]
+
+
+def write_list_links():
+    """Rebuild site/card-site-links.js and make sure every belief list page loads it."""
+    files = {}
+    for path, short in card_files():
+        if short in SITE_MAP:
+            files[path.relative_to(CARDS).as_posix()] = SITE_MAP[short]
+    js = (
+        "/* Opens belief cards on beliefcounselor.com instead of the old GitHub copies.\n"
+        "   Made by tools/add_share_buttons.py from tools/site-card-urls.json. */\n"
+        "(function(){var M=" + json.dumps(files, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n"
+        "var P='https://doctorishome.github.io/belief-therapy-tool/belief-cards/',S='https://www.beliefcounselor.com/belief-cards/';\n"
+        "function fix(a){var h=a&&a.getAttribute&&a.getAttribute('href');if(!h||h.indexOf(P)!==0)return;var k=h.slice(P.length).split('#')[0].split('?')[0];try{k=decodeURIComponent(k)}catch(e){}if(M[k])a.setAttribute('href',S+M[k]);}\n"
+        "function all(){var l=document.querySelectorAll('a[href]');for(var i=0;i<l.length;i++)fix(l[i]);}\n"
+        "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a)fix(a);},true);\n"
+        "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();})();\n"
+    )
+    (ROOT / "site" / "card-site-links.js").write_text(js, encoding="utf-8")
+    n = 0
+    for lst in sorted((ROOT / "belief-lists").glob("*.html")):
+        page = lst.read_text(encoding="utf-8")
+        page = re.sub(r'<script src="[^"]*site/card-site-links\.js[^"]*"></script>\n?', "", page)
+        page = page.replace("</body>", LIST_SCRIPT + "</body>", 1) if "</body>" in page else page + LIST_SCRIPT
+        lst.write_text(page, encoding="utf-8")
+        n += 1
+    print("card links on the site:", len(files), "cards;", n, "list pages load site/card-site-links.js")
 
 
 def strip_old(page):
@@ -164,7 +229,7 @@ def strip_old(page):
 def main():
     if "--list" in sys.argv:
         for path, short in card_files():
-            print("/card/" + short + "\t" + PAGES + path.relative_to(ROOT).as_posix())
+            print("/card/" + short + "\t" + (site_url(short) or PAGES + path.relative_to(ROOT).as_posix()))
         return
     done = 0
     for path, short in card_files():
@@ -174,10 +239,12 @@ def main():
             print("skipped (no card marker):", path)
             continue
         page = page.replace(anchor, share_block(page, short) + anchor, 1)
+        page = site_copy_head(page, short)
         path.write_text(page, encoding="utf-8")
         write_stub(short, path)
         done += 1
     print("share button written to", done, "cards")
+    write_list_links()
     add_qr_codes_too()
 
 
